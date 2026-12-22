@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EBA — концепт A · Археологія</title>
+<title>Європейська Бізнес Асоціація</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght,FLAR@300..700,0..100&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -70,12 +70,17 @@ nav.stuck{border-color:var(--line);padding-top:10px;padding-bottom:10px}
 .brand{display:flex;align-items:center;gap:9px;margin-right:auto}
 .brand .logo{font-size:44px;letter-spacing:.015em;margin-right:-.015em;text-box:trim-both cap alphabetic}
 .brand .desc{font-size:10.5px;line-height:1.135;font-weight:600;letter-spacing:.08em;text-transform:uppercase;text-box:trim-both cap alphabetic}
-.burger{display:none;width:28px;height:28px}.burger svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2}
+.burger{display:none;width:28px;height:28px;padding:0;border:0;background:none;color:inherit;cursor:pointer}.burger svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2}
 .brand.big{gap:24px}.brand.big .logo{font-size:120px}.brand.big .desc{font-size:28.6px}
 nav a.l{position:relative;padding:4px 0}
 nav a.l:after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
 nav a.l:hover:after{transform:scaleX(1)}
 nav .star{color:var(--red)}
+nav a.l.on:after{transform:none}
+.menu{position:fixed;left:0;right:0;bottom:0;z-index:19;background:#fff;padding:20px 20px 32px;display:flex;flex-direction:column;align-items:flex-start;overflow:auto}
+.menu[hidden]{display:none}
+.menu .fl{font-size:32px;line-height:1.1;padding:10px 0;width:100%;border-bottom:1px solid var(--line)}
+.menu .btn{margin-top:24px}
 
 /* 1 новини */
 .hero{padding:28px 40px 24px;height:calc(100vh - var(--hh,126px));min-height:600px}
@@ -235,6 +240,7 @@ footer .legal{margin-top:40px;font-size:12px;color:rgba(255,255,255,.55);display
  .marq .tr,.map .pin:after{animation:none}
  .join h2 span{opacity:1}
 }
+
 </style>
 </head>
 <body>
@@ -345,14 +351,51 @@ window.EBA = {
 })();
 </script>
 <script>
+/* Спільне для всіх сторінок: іконки, шапка, футер, поява блоків */
 var E=window.EBA,h=window.$h;
+// сторінки, які вже зверстано; решта пунктів меню поки без посилань
+var PAGES={'Події':'events.html'};
+function link(n){return PAGES[n]?` href="${PAGES[n]}"`:''}
 var EYE='<span class="ico"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></svg></span>';
 var SEARCH='<span class="ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg></span>';
 var ARR='<span class="arr"><svg viewBox="0 0 48 48"><path d="M4 24h38M28 9l15 15-15 15"/></svg></span>';
-var TC={'Успіхи':'var(--g1)','Прогреси':'var(--blue)','Листи':'var(--bord)','Зустрічі':'var(--red)'};
 function img(src,alt){return src?`<img src="${src}" alt="${alt||''}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}
 function lg(l){return `<div class="lg" title="${l.n}">${img(l.src,l.n)}</div>`}
 function btn(t,c){return `<a class="btn ${c||''}"><span>${t}</span></a>`}
+function HEADER(active){return `<div class="util" id="util"><span>Місто: <b>Київ ▾</b></span><div class="r">${h(E.util,u=>`<a>${u}</a>`)}<a title="Пошук">${SEARCH}</a><a title="Налаштування версії сайту">${EYE}</a><span><b>Укр</b> / <a>Eng</a></span></div></div>
+<nav id="nav"><a class="brand" href="./"><span class="logo">EBA</span><span class="desc">European<br>Business<br>Association</span></a>${h(E.nav,(n,i)=>`<a class="l${i==8?' star':''}${n===active?' on':''}"${link(n)}>${n}</a>`)}${btn('Приєднатися до EBA')}<button class="burger" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 28 28"><path d="M3 9h22M3 19h22"/></svg></button></nav>
+<div class="menu" id="menu" hidden>${h(E.nav,n=>`<a class="fl"${link(n)}>${n}</a>`)}${btn('Приєднатися до EBA')}</div>`}
+function FOOTER(){return `<footer><div class="g">
+  <div class="span2"><div class="brand big"><span class="logo">EBA</span><span class="desc">European<br>Business<br>Association</span></div></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px"><div class="fnav">${h(E.nav.slice(0,4),n=>`<a${link(n)}>${n}</a>`)}</div><div class="fnav">${h(E.nav.slice(4,8),n=>`<a${link(n)}>${n}</a>`)}<a style="color:var(--sky)">Приєднатися до EBA</a></div></div>
+</div>
+<div class="offs">${h(E.offices,o=>`<div><b>${o.c}</b>${o.a?o.a+'<br>':''}${o.tel}<br>${o.m}</div>`)}</div>
+<div class="legal"><span>Концепт редизайну, не офіційний сайт Асоціації. ${E.legal}</span><span>${h(E.footLinks,l=>`<a style="margin-left:20px">${l}</a>`)}</span></div>
+</footer>`}
+function SHELL(){
+  var calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var nav=document.getElementById('nav'),util=document.getElementById('util'),bg=document.getElementById('burger'),menu=document.getElementById('menu');
+  function hh(){document.documentElement.style.setProperty('--hh',(util.offsetHeight+nav.offsetHeight)+'px')}
+  hh();addEventListener('resize',hh);if(document.fonts)document.fonts.ready.then(hh);
+  function stick(){nav.classList.toggle('stuck',nav.getBoundingClientRect().top<=0&&scrollY>60)}
+  addEventListener('scroll',stick,{passive:true});stick();
+  function toggle(open){menu.hidden=!open;bg.setAttribute('aria-expanded',open);document.documentElement.style.overflow=open?'hidden':'';
+    if(open)menu.style.top=nav.getBoundingClientRect().bottom+'px';bg.querySelector('path').setAttribute('d',open?'M5 5l18 18M23 5L5 23':'M3 9h22M3 19h22')}
+  bg.onclick=function(){toggle(menu.hidden)};
+  addEventListener('keydown',function(e){if(e.key==='Escape'&&!menu.hidden){toggle(false);bg.focus()}});
+  matchMedia('(min-width:901px)').addEventListener('change',function(e){if(e.matches)toggle(false)});
+  function count(el){
+    var n=+el.dataset.count,t0=performance.now();
+    (function step(t){var k=Math.min(1,(t-t0)/1400);k=1-Math.pow(1-k,3);el.textContent=Math.round(n*k);if(k<1)requestAnimationFrame(step)})(t0);
+  }
+  if(calm||!('IntersectionObserver' in window)){document.querySelectorAll('.rv').forEach(function(e){e.classList.add('in')});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target);
+    e.target.querySelectorAll('[data-count]').forEach(count);if(e.target.dataset.count)count(e.target)})},{threshold:.06});
+  document.querySelectorAll('.rv').forEach(function(e){io.observe(e)});
+}
+</script>
+<script>
+var TC={'Успіхи':'var(--g1)','Прогреси':'var(--blue)','Листи':'var(--bord)','Зустрічі':'var(--red)'};
 var EP=[['var(--bord)','var(--rose)','var(--bord)','Код<br>ресурсу'],['var(--blue)','var(--sky)','var(--blue)','URC<br>2027'],['var(--g1)','var(--g2)','var(--g1)','Інно-<br>вації'],['var(--red)','var(--rose)','var(--k)','Регіони<br>в дії'],['var(--k)','var(--sky)','var(--k)','Тиждень<br>з AI']];
 var VC=[['var(--g1)','var(--g2)','Друге життя ресурсів'],['var(--blue)','var(--sky)','Фінансові інструменти'],['var(--bord)','var(--rose)','ESG під час війни'],['var(--sky)','var(--blue)','ESG-ризики']];
 var W='https://upload.wikimedia.org/wikipedia/commons/';
@@ -361,8 +404,7 @@ var co=E.logos.slice(0,8), days=E.cal.filter(d=>d.items.length);
 
 document.getElementById('app').innerHTML=`
 
-<div class="util" id="util"><span>Місто: <b>Київ ▾</b></span><div class="r">${h(E.util,u=>`<a>${u}</a>`)}<a title="Пошук">${SEARCH}</a><a title="Налаштування версії сайту">${EYE}</a><span><b>Укр</b> / <a>Eng</a></span></div></div>
-<nav id="nav"><a class="brand"><span class="logo">EBA</span><span class="desc">European<br>Business<br>Association</span></a>${h(E.nav,(n,i)=>`<a class="l${i==8?' star':''}">${n}</a>`)}${btn('Приєднатися до EBA')}<a class="burger" title="Меню"><svg viewBox="0 0 28 28"><path d="M3 9h22M3 19h22"/></svg></a></nav>
+${HEADER()}
 
 <section class="hero"><div class="hg">
   <div class="lead rv"><div><span class="chip"><i style="background:var(--blue)"></i><span>${E.news[0].dl} · Новини Асоціації</span></span></div>
@@ -379,7 +421,7 @@ document.getElementById('app').innerHTML=`
 </section>
 
 <section class="sec cal" style="border:0"><div class="g rv">
-  <div class="meta"><h2>Календар подій</h2><a>Дивитися всі →</a></div>
+  <div class="meta"><h2>Календар подій</h2><a href="events.html">Дивитися всі →</a></div>
   <div class="span2">${h(days,d=>`<div class="day"><h4 class="fl">${d.day}</h4><div>${h(d.items,i=>`<p><span>${i.time}</span>${i.t}</p>`)}</div></div>`)}
     <p style="padding-top:16px;border-top:1px solid var(--line)"><a class="more">Більше →</a></p></div>
 </div>
@@ -440,43 +482,22 @@ document.getElementById('app').innerHTML=`
   <div><div class="n fl" data-count="${E.tg.n}">${E.tg.n}</div><p style="margin:8px 0 20px">${E.tg.s}</p>${btn(E.tg.cta)}</div>
 </div></section>
 
-<footer><div class="g">
-  <div class="span2"><div class="brand big"><span class="logo">EBA</span><span class="desc">European<br>Business<br>Association</span></div></div>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px"><div class="fnav">${h(E.nav.slice(0,4),n=>`<a>${n}</a>`)}</div><div class="fnav">${h(E.nav.slice(4,8),n=>`<a>${n}</a>`)}<a style="color:var(--sky)">Приєднатися до EBA</a></div></div>
-</div>
-<div class="offs">${h(E.offices,o=>`<div><b>${o.c}</b>${o.a?o.a+'<br>':''}${o.tel}<br>${o.m}</div>`)}</div>
-<div class="legal"><span>Концепт редизайну, не офіційний сайт Асоціації. ${E.legal}</span><span>${h(E.footLinks,l=>`<a style="margin-left:20px">${l}</a>`)}</span></div>
-</footer>`;
+${FOOTER()}`;
 
-/* мікроанімації */
+/* текст, що «проявляється» слово за словом під час скролу */
 (function(){
-  var calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  var nav=document.getElementById('nav'),util=document.getElementById('util');
-  function hh(){document.documentElement.style.setProperty('--hh',(util.offsetHeight+nav.offsetHeight)+'px')}
-  hh();addEventListener('resize',hh);if(document.fonts)document.fonts.ready.then(hh);
-  // текст, що «проявляється» слово за словом під час скролу
   var rv=document.getElementById('reveal');
-  var words=rv.textContent.split(' ');
-  rv.innerHTML=words.map(function(w){return '<span>'+w+'</span>'}).join(' ');
+  rv.innerHTML=rv.textContent.split(' ').map(function(w){return '<span>'+w+'</span>'}).join(' ');
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   var spans=rv.querySelectorAll('span');
-  function onScroll(){
-    nav.classList.toggle('stuck',nav.getBoundingClientRect().top<=0&&scrollY>60);
-    if(calm)return;
+  function on(){
     var r=rv.getBoundingClientRect(),p=(innerHeight*.9-r.top)/(innerHeight*.55);
     p=Math.max(0,Math.min(1,p))*spans.length;
     spans.forEach(function(s,i){s.style.opacity=.25+.75*Math.max(0,Math.min(1,p-i))});
   }
-  addEventListener('scroll',onScroll,{passive:true});onScroll();
-  // поява блоків і лічильники
-  function count(el){
-    var n=+el.dataset.count,t0=performance.now();
-    (function step(t){var k=Math.min(1,(t-t0)/1400);k=1-Math.pow(1-k,3);el.textContent=Math.round(n*k);if(k<1)requestAnimationFrame(step)})(t0);
-  }
-  if(calm||!('IntersectionObserver' in window)){document.querySelectorAll('.rv').forEach(function(e){e.classList.add('in')});return}
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target);
-    e.target.querySelectorAll('[data-count]').forEach(count);if(e.target.dataset.count)count(e.target)})},{threshold:.12});
-  document.querySelectorAll('.rv').forEach(function(e){io.observe(e)});
+  addEventListener('scroll',on,{passive:true});on();
 })();
+SHELL();
 </script>
 </body>
 </html>

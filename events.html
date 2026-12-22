@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Події — Європейська Бізнес Асоціація</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght,FLAR@300..700,0..100&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --k:#111111;--w:#ffffff;
+  --blue:#4a6fe6;--sky:#a6d3e4;
+  --g1:#4a7a2c;--g2:#b7d96b;
+  --bord:#5b1e36;--red:#c8482c;--rose:#f39478;
+  --line:rgba(17,17,17,.14);--mute:rgba(17,17,17,.58);
+  --ease:cubic-bezier(.2,.7,.2,1)
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Inter",system-ui,sans-serif;background:var(--w);color:var(--k);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none;cursor:pointer}
+ul{list-style:none}
+img{display:block;max-width:100%}
+.fl{font-family:"Commissioner",sans-serif;font-variation-settings:"FLAR" 100;font-weight:500;letter-spacing:-.01em}
+.logo{font-family:"Commissioner",sans-serif;font-variation-settings:"FLAR" 100;font-weight:600;letter-spacing:.06em;line-height:1}
+.concept{background:#111;color:#fff;font-size:12px;padding:7px 40px;display:flex;gap:20px}
+.concept span{opacity:.6}.concept a{margin-left:auto}.concept a+a{margin-left:0}
+.g{display:grid;grid-template-columns:1fr 3fr 2fr;gap:32px}
+.sec{padding:72px 40px;border-top:1px solid var(--line)}
+.meta{font-size:13px}
+.meta h2{font-size:13px;font-weight:500;margin-bottom:6px}
+.meta a,.more{font-size:13px;color:var(--mute);transition:color .2s}
+.meta a:hover,.more:hover{color:var(--blue)}
+.span2{grid-column:span 2}
+.tag{font-size:12px;color:var(--mute)}
+
+/* чіпси й кнопки: текст центрується по висоті великих літер */
+.chip,.btn,.pills a{display:inline-flex;align-items:center;justify-content:center;line-height:1;white-space:nowrap;border-radius:99px}
+.chip>span,.btn>span,.pills a>span{display:block;text-box:trim-both cap alphabetic}
+.chip{height:28px;padding:0 12px;font-size:12px;border:1px solid var(--line);gap:7px}
+.chip i{width:7px;height:7px;border-radius:50%;background:var(--k)}
+.btn{height:46px;padding:0 24px;font-size:14px;background:var(--blue);color:#fff;transition:background .25s,color .25s,transform .25s var(--ease)}
+.btn:hover{background:var(--k)}
+.btn.o{background:transparent;color:inherit;box-shadow:inset 0 0 0 1px currentColor}
+.btn.o:hover{background:var(--k);color:#fff;box-shadow:none}
+.pills{display:flex;gap:6px;flex-wrap:wrap}
+.pills a{height:36px;padding:0 16px;font-size:13px;border:1px solid var(--line);transition:border-color .2s}
+.pills a:hover{border-color:var(--k)}
+.pills a.on{background:var(--k);color:#fff;border-color:var(--k)}
+.pager{display:flex;gap:14px;font-size:13px;color:var(--mute);margin-top:22px}
+.pager b{color:var(--k);font-weight:500}
+.ph{background:repeating-linear-gradient(135deg,rgba(17,17,17,.06) 0 1px,transparent 1px 9px),#eef1f4;position:relative;overflow:hidden}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* поява при скролі */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+/* шапка */
+.util{display:flex;gap:24px;align-items:center;padding:9px 40px;font-size:12px;color:var(--mute);border-bottom:1px solid var(--line)}
+.util .r{margin-left:auto;display:flex;gap:22px;align-items:center}
+.util b{color:var(--k);font-weight:500}
+.util a{transition:color .2s}.util a:hover{color:var(--k)}
+.ico{display:inline-flex;width:18px;height:18px;color:var(--k)}
+.ico svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:flex;align-items:center;gap:24px;padding:16px 40px;font-size:14px;border-bottom:1px solid transparent;transition:border-color .3s,padding .3s}
+nav.stuck{border-color:var(--line);padding-top:10px;padding-bottom:10px}
+.brand{display:flex;align-items:center;gap:9px;margin-right:auto}
+.brand .logo{font-size:44px;letter-spacing:.015em;margin-right:-.015em;text-box:trim-both cap alphabetic}
+.brand .desc{font-size:10.5px;line-height:1.135;font-weight:600;letter-spacing:.08em;text-transform:uppercase;text-box:trim-both cap alphabetic}
+.burger{display:none;width:28px;height:28px;padding:0;border:0;background:none;color:inherit;cursor:pointer}.burger svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2}
+.brand.big{gap:24px}.brand.big .logo{font-size:120px}.brand.big .desc{font-size:28.6px}
+nav a.l{position:relative;padding:4px 0}
+nav a.l:after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+nav a.l:hover:after{transform:scaleX(1)}
+nav .star{color:var(--red)}
+nav a.l.on:after{transform:none}
+.menu{position:fixed;left:0;right:0;bottom:0;z-index:19;background:#fff;padding:20px 20px 32px;display:flex;flex-direction:column;align-items:flex-start;overflow:auto}
+.menu[hidden]{display:none}
+.menu .fl{font-size:32px;line-height:1.1;padding:10px 0;width:100%;border-bottom:1px solid var(--line)}
+.menu .btn{margin-top:24px}
+
+/* 1 новини */
+.hero{padding:28px 40px 24px;height:calc(100vh - var(--hh,126px));min-height:600px}
+.hero .hg{display:grid;grid-template-columns:2.7fr 1fr;gap:48px;height:100%}
+.hero .lead{display:flex;flex-direction:column;min-height:0}
+.hero h1{font-size:clamp(36px,4.5vw,66px);line-height:1.02;margin:18px 0 26px;white-space:nowrap}
+.poster{flex:1;min-height:0;display:grid;grid-template-columns:1.55fr 1fr;container-type:size;overflow:hidden}
+.poster>div{padding:5cqh 4.5cqh;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;min-width:0}
+.poster .l{background:var(--blue);color:var(--sky)}
+.poster .l small{font-size:max(11px,3.2cqh);color:#fff;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.poster .l b{font-size:min(19cqh,8.4cqw);line-height:.92;font-weight:600}
+.poster .r{background:var(--sky);color:var(--blue)}
+.poster .r b{font-size:min(34cqh,15cqw);line-height:.78;font-weight:600;letter-spacing:-.02em}
+.poster .r span{font-size:max(13px,4.4cqh);font-weight:600;color:var(--k);border:2px solid var(--k);padding:.45em .7em;line-height:1}
+.hero .list li a{padding:14px 0;border-top:1px solid var(--line);display:block}
+.hero .list .tag{display:block;margin-bottom:4px}
+.hero .list li:last-child a{border-bottom:1px solid var(--line)}
+.hero .list b{font-weight:500;font-size:15.5px;line-height:1.3;transition:color .2s}
+.hero .list a:hover b{color:var(--blue)}
+
+/* 2 основні заходи */
+.feat{background:var(--sky);border:0;margin-top:40px}
+.feat li a{position:relative;display:grid;grid-template-columns:1fr 2.6fr 2fr 48px;gap:32px;padding:24px 0;border-top:1px solid var(--line);align-items:start;transition:padding .35s var(--ease)}
+.feat li:last-child a{border-bottom:1px solid var(--line)}
+.feat .date{font-size:44px;line-height:1}
+.feat .sub{display:block;font-size:13px;color:var(--mute);margin-top:8px}
+.feat .cat{display:block;font-size:13px;line-height:1;color:var(--mute);text-box:trim-both cap alphabetic}
+.feat h3{font-size:22px;line-height:1.2;font-weight:500;margin-top:12px}
+.feat .place{font-size:14px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:-3px;max-width:210px}
+.feat .arr{width:48px;height:48px;justify-self:end;transition:transform .35s var(--ease)}
+.feat .arr svg{width:100%;height:100%;fill:none;stroke:var(--k);stroke-width:1.6}
+.feat li a:hover{padding-left:12px}
+.feat li a:hover .arr{transform:translateX(8px)}
+
+.ep{position:absolute;right:104px;top:50%;width:172px;height:120px;display:flex;flex-direction:column;opacity:0;pointer-events:none;z-index:3;transform:translateY(-46%) rotate(-2deg) scale(.94);transition:opacity .3s,transform .5s var(--ease);box-shadow:0 16px 30px -16px rgba(0,0,0,.4)}
+.feat li a:hover .ep{opacity:1;transform:translateY(-50%) rotate(-2deg)}
+.ep b{flex:1;padding:12px 13px;font-size:25px;line-height:.95;font-weight:600}
+.ep span{padding:8px 13px;font-size:11px;font-weight:600;line-height:1}
+/* 3 календар */
+.cal .day{display:grid;grid-template-columns:1fr 2fr;gap:24px;padding:20px 0;border-top:1px solid var(--line)}
+.cal .day h4{font-size:26px;line-height:1.1}
+.cal .day p{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:3px 0 9px;font-size:15px}
+.cal .day p span{color:var(--mute)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.cards a{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px;min-height:200px;display:flex;flex-direction:column;justify-content:space-between;transition:background .3s,color .3s}
+.cards .date{font-size:30px;line-height:1;color:var(--blue);transition:color .3s;margin-bottom:8px}
+.cards h4{font-size:15px;font-weight:500;line-height:1.3}
+.cards a:hover{background:var(--blue);color:#fff}
+.cards a:hover .date,.cards a:hover .tag{color:#fff}
+
+/* 4 карта */
+.map{background:#356712;color:var(--g2);border:0;position:relative;overflow:hidden;min-height:480px;display:flex;align-items:flex-end}
+.map .art{position:absolute;right:0;top:0;bottom:0;width:58%;background:var(--g1);isolation:isolate}
+.map .art img{position:absolute;inset:8% 6%;width:88%;height:84%;object-fit:contain;filter:brightness(0) invert(1)}
+.map .art:before{content:"";position:absolute;inset:0;z-index:1;background:var(--g2);mix-blend-mode:multiply}
+.map .art:after{content:"";position:absolute;inset:0;z-index:2;background:radial-gradient(circle,transparent 2.6px,#356712 3px) 0 0/10px 10px}
+.map .pin{position:absolute;z-index:3;width:12px;height:12px;border-radius:50%;background:#fff}
+.map .pin:after{content:"";position:absolute;inset:-9px;border-radius:50%;border:1px solid #fff;animation:pulse 2.6s var(--ease) infinite}
+@keyframes pulse{0%{transform:scale(.4);opacity:1}100%{transform:scale(1.6);opacity:0}}
+.map h2{font-size:56px;line-height:1.02;max-width:13ch}
+.map .btn{background:var(--g2);color:var(--k)}
+.map .btn:hover{background:#fff}
+.map .g{position:relative;z-index:4;width:100%}
+
+/* 5 приєднання */
+.join{background:var(--bord);color:var(--rose);border:0;padding-top:110px;padding-bottom:110px}
+.join h2{font-size:64px;line-height:1.04;max-width:20ch}
+.join h2 span{opacity:.25;transition:opacity .25s linear}
+.join .btn{background:var(--rose);color:var(--k)}
+.join .btn:hover{background:#fff}
+.join .btn.o{background:transparent;color:var(--rose)}
+.join .btn.o:hover{background:var(--rose);color:var(--k)}
+
+/* 6 компанії */
+.co .n{font-size:190px;line-height:.82;color:var(--blue)}
+.marq{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:56px;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marq .tr{display:flex;width:max-content;animation:marq 50s linear infinite}
+.marq:hover .tr{animation-play-state:paused}
+@keyframes marq{to{transform:translateX(-50%)}}
+.lg{flex:none;width:190px;height:96px;display:flex;align-items:center;justify-content:center;padding:22px 30px}
+.lg img{max-width:100%;max-height:100%;object-fit:contain;filter:url(#ink)}
+.logos{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.logos .lg{width:auto;height:110px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+/* 7–8 */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+.duo h2{font-size:13px;font-weight:500;display:flex;justify-content:space-between;margin-bottom:16px}
+.duo li a{display:block;padding:16px 0;border-top:1px solid var(--line)}
+.duo li b{display:block;font-weight:500;font-size:17px;line-height:1.3;margin-top:4px;transition:color .2s}
+.duo li a:hover b{color:var(--blue)}
+
+/* 9 колонки: портрети «під бюст», що розчиняються донизу */
+.cols4{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.cols4 a{display:block}
+.bust{width:150px;height:172px;overflow:hidden;-webkit-mask:linear-gradient(#000 58%,transparent);mask:linear-gradient(#000 58%,transparent)}
+.bust img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;filter:grayscale(1) contrast(1.03);transition:transform .6s var(--ease)}
+.cols4 a:hover .bust img{transform:scale(1.04)}
+.cols4 .txt{margin-top:-18px;position:relative}
+.cols4 h3{font-size:21px;line-height:1.2;margin-top:12px;transition:color .2s}
+.cols4 a:hover h3{color:var(--blue)}
+
+/* 10 захист бізнесу */
+.tbl li a{display:grid;grid-template-columns:100px 1.2fr 110px 3fr;gap:20px;padding:14px 0;border-top:1px solid var(--line);font-size:14px;align-items:center}
+.tbl li:last-child a{border-bottom:1px solid var(--line)}
+.tbl li b{font-weight:500;font-size:16px;line-height:1.3;transition:color .2s}
+.tbl li a:hover b{color:var(--blue)}
+.tbl .chip{justify-self:start}
+
+/* 11 офіси */
+.off{background:var(--g2);border:0;margin:0 40px}
+.off .coa{height:68px;width:auto;margin-bottom:22px}
+.off .five{display:grid;grid-template-columns:repeat(5,1fr);gap:24px}
+.off h3{font-size:40px;line-height:1;margin-bottom:16px}
+.off p{font-size:13px;line-height:1.5}
+
+/* 12 відео */
+.vid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.vc{aspect-ratio:16/9;position:relative;padding:16px 18px;overflow:hidden}
+.vc b{position:absolute;left:16px;bottom:14px;font-size:17px;line-height:1.05;font-weight:600;max-width:40%}
+.vid .play{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;transition:transform .35s var(--ease)}
+.vid .play:after{content:"";border-left:11px solid var(--k);border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
+.vid a:hover .play{transform:scale(1.12)}
+.vid b{display:block;font-weight:500;line-height:1.3;margin-top:4px}
+
+/* 14 телеграм */
+.tg{background:var(--blue);color:#fff;border:0}
+.tg h2{font-size:38px;line-height:1.08;max-width:22ch}
+.tg .n{font-size:84px;line-height:.9}
+.tg .btn{background:#fff;color:var(--k)}
+.tg .btn:hover{background:var(--k);color:#fff}
+.tg .meta{color:var(--sky)}
+
+footer{background:var(--k);color:#fff;padding:64px 40px 32px}
+footer .fnav{display:flex;flex-direction:column;gap:6px;font-size:14px}
+footer .fnav a:hover{color:var(--sky)}
+footer .offs{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;margin-top:56px;padding-top:28px;border-top:1px solid rgba(255,255,255,.2);font-size:12px;line-height:1.55;color:rgba(255,255,255,.75)}
+footer .offs b{display:block;font-size:14px;font-weight:500;margin-bottom:6px;color:#fff}
+footer .legal{margin-top:40px;font-size:12px;color:rgba(255,255,255,.55);display:flex;gap:24px;justify-content:space-between}
+
+@media(max-width:900px){
+ .hero{height:auto}.hero .hg{grid-template-columns:1fr}.hero h1{white-space:normal}.poster{min-height:260px}.poster .r span{font-size:11.5px;padding:.5em .55em}.ep{display:none}
+ .g,.duo,.cols4,.off .five,.vid,footer .offs,.cards,.cal .day{grid-template-columns:1fr}
+ .feat li a{grid-template-columns:1fr 40px}.feat .arr{grid-column:2;grid-row:1;width:36px;height:36px}.feat li a>div{grid-column:1}
+ .span2{grid-column:auto}
+ nav a.l{display:none}
+ .hero h1,.map h2,.join h2{font-size:38px}.co .n{font-size:120px}
+ .tbl li a{grid-template-columns:1fr;gap:6px}
+ .sec,.hero,nav,.util,footer{padding-left:20px;padding-right:20px}
+ .off{margin:0 20px}.off .five{gap:56px}
+ nav .btn,.util .r>a:not([title]){display:none}.burger{display:block}.util>span{white-space:nowrap}
+ .brand.big{gap:3.6vw}.brand.big .logo{font-size:19vw}.brand.big .desc{font-size:4.53vw}
+ .logos{grid-template-columns:repeat(2,1fr)}
+ .map .art{width:100%;opacity:.5}
+}
+@media(prefers-reduced-motion:reduce){
+ .rv{opacity:1;transform:none;transition:none}
+ .marq .tr,.map .pin:after{animation:none}
+ .join h2 span{opacity:1}
+}
+
+/* ---------- сторінка «Події» ---------- */
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.top{padding:36px 40px 40px}
+.top .hd{display:grid;grid-template-columns:2fr 1fr;gap:48px;align-items:end;margin-bottom:52px}
+.top h1{font-size:clamp(76px,12.5vw,184px);line-height:.86;margin-left:-.05em}
+.top .hd p{font-size:17px;line-height:1.45;max-width:40ch}
+
+/* афіші найближчих великих подій */
+.bill{display:grid;grid-template-columns:2fr 1fr 1fr;gap:16px}
+.bill a{display:grid;min-height:380px;overflow:hidden}
+.bill a>div{padding:20px 22px;display:flex;flex-direction:column;justify-content:space-between;gap:20px;align-items:flex-start}
+.bill .w{grid-template-columns:1.55fr 1fr}
+.bill .t{grid-template-rows:1.5fr 1fr}
+.bill small{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#fff}
+.bill .n{font-size:27px;line-height:1.02;font-weight:600}
+.bill .w .n{font-size:clamp(30px,3.3vw,48px);line-height:.98}
+.bill .d{font-size:64px;line-height:.8;font-weight:600;letter-spacing:-.02em}
+.bill .w .d{font-size:clamp(52px,6.3vw,92px)}
+.bill .b{font-size:14px;font-weight:600;line-height:1;color:var(--k);border:2px solid var(--k);padding:.55em .75em;transition:background .25s,color .25s}
+.bill a:hover .b{background:var(--k);color:#fff}
+
+/* розклад */
+.sch{display:grid;grid-template-columns:270px minmax(0,1fr);gap:64px;align-items:start}
+.flt{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 36px}
+.flt button{height:36px;padding:0 16px;font-size:13px;line-height:1;border-radius:99px;border:1px solid var(--line);display:inline-flex;align-items:center;gap:7px;transition:border-color .2s}
+.flt button:hover{border-color:var(--k)}
+.flt button[aria-pressed=true]{background:var(--k);color:#fff;border-color:var(--k)}
+.flt i,.kind i{width:8px;height:8px;border-radius:50%;flex:none}
+.flt small{font-size:12px;opacity:.6}
+.side{position:sticky;top:92px}
+.mh{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.mh b{font-size:22px;line-height:1}
+.mh button{width:36px;height:36px;font-size:18px;border-radius:50%}
+.mh button:hover:not(:disabled){background:var(--k);color:#fff}.mh button:disabled{opacity:.25;cursor:default}
+.mc{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:14px}
+.mc span{color:var(--mute);height:42px;display:grid;place-items:center;font-size:13px}
+.mc .wd{height:26px;font-size:11px}
+.mc button{height:42px;border-radius:8px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;line-height:1}
+.mc button em{display:flex;gap:2px;height:5px}.mc button em i{width:5px;height:5px;border-radius:50%}
+.mc button:hover{background:#f0f1ee}
+.mc button[aria-pressed=true]{background:var(--k);color:#fff}
+.tg2{display:flex;align-items:center;gap:10px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;cursor:pointer}
+.tg2 input{width:18px;height:18px;accent-color:var(--k)}
+.res{display:flex;gap:16px;align-items:center;font-size:14px;padding-bottom:20px;min-height:42px}
+.res button,.more2{color:var(--blue)}.res button:hover{color:var(--k)}
+.dg{display:grid;grid-template-columns:120px minmax(0,1fr);gap:24px;border-top:1px solid var(--line)}
+.dg>div:first-child{padding:22px 0;font-size:13px;color:var(--mute)}
+.dg .num{display:block;font-size:46px;line-height:.85;color:var(--k);margin-bottom:9px}
+.dg li{display:grid;grid-template-columns:100px minmax(0,1fr) 130px;gap:24px;padding:20px 0}
+.dg li+li{border-top:1px solid var(--line)}
+.dg .tm{font-size:14px;padding-top:1px}
+.kind{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--mute);margin-bottom:7px}
+.dg h3{font-size:18px;font-weight:500;line-height:1.3}
+.dg p{font-size:13px;color:var(--mute);margin-top:7px}
+.dg .fee{font-size:14px;text-align:right;padding-top:1px}
+.none{border-top:1px solid var(--line);padding:32px 0;font-size:16px}
+.more2{height:52px;width:100%;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:14px;margin-top:0}
+.more2:hover{background:var(--k);color:#fff}
+
+/* напрями */
+.dir{background:var(--bord);color:var(--rose);border:0}
+.dir h2.m{font-size:13px;font-weight:500;color:#fff}
+.dir details{border-top:1px solid rgba(243,148,120,.35)}
+.dir details:last-child{border-bottom:1px solid rgba(243,148,120,.35)}
+.dir summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:15px 0;font-size:40px;line-height:1.05;transition:color .2s,padding .35s var(--ease)}
+.dir summary::-webkit-details-marker{display:none}
+.dir summary:hover{color:#fff;padding-left:12px}
+.dir summary svg{width:26px;height:26px;flex:none;stroke:currentColor;stroke-width:1.6;fill:none}
+.dir details[open] summary .v{display:none}
+.dir details[open] summary{color:#fff}
+.dir details p{max-width:62ch;font-size:16px;color:#fff;margin-bottom:12px}
+.dir details .btn{background:var(--rose);color:var(--k);margin:10px 0 28px}.dir details .btn:hover{background:#fff}
+
+/* галерея */
+.gal{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:16px}
+.gal a:first-child{grid-row:span 2}
+.gal .ph{aspect-ratio:3/2}
+.gal a:first-child .ph{aspect-ratio:auto;height:calc(100% - 58px);min-height:300px}
+.gal a:first-child{display:flex;flex-direction:column}
+.gal img{filter:grayscale(1);transition:filter .5s,transform .7s var(--ease)}
+.gal a:hover img{filter:none;transform:scale(1.03)}
+.gal .tag{display:block;margin-top:10px}
+.gal b{font-weight:500;font-size:14px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.gal a:first-child b{font-size:17px}
+
+/* питання й підписка */
+.ask{background:var(--g2);border:0;margin:0 40px 40px;padding:48px 40px}
+.ask .two{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+.ask h2{font-size:38px;line-height:1.05;margin-bottom:20px}
+.ask form{display:flex;gap:8px;margin-top:20px}
+.ask input{flex:1;min-width:0;height:46px;border:1px solid var(--k);border-radius:99px;background:transparent;padding:0 20px;font:inherit;color:var(--k)}
+.ask input::placeholder{color:rgba(17,17,17,.65)}
+.ask button.btn{background:var(--k)}.ask button.btn:hover{background:var(--g1)}
+.ask .c a{border-bottom:1px solid currentColor}
+.ask .c a:hover{color:var(--g1)}
+.pt{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+@media(max-width:900px){
+ .top{padding:20px 20px 32px}.top .hd{grid-template-columns:1fr;gap:20px;margin-bottom:24px}
+ .top h1{font-size:25vw}
+ .bill{grid-template-columns:1fr;gap:12px}.bill a{min-height:300px}
+ .sch{grid-template-columns:minmax(0,1fr);gap:32px}.side{position:static}
+ .flt{flex-wrap:nowrap;overflow-x:auto;margin:0 -20px 28px;padding:2px 20px;scrollbar-width:none}.flt button{flex:none}
+ .mc button,.mc span{height:46px}.mc .wd{height:26px}
+ .dg{grid-template-columns:minmax(0,1fr);gap:0}
+ .dg>div:first-child{padding:22px 0 0;display:flex;align-items:baseline;gap:10px}.dg .num{margin:0}
+ .dg li{grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;padding:16px 0}
+ .dg .tm{grid-row:1}.dg .fee{grid-row:1;grid-column:2}.dg li>div:nth-child(2){grid-column:1/-1}
+ .dir summary{font-size:30px}
+ .gal{grid-template-columns:1fr 1fr;grid-template-rows:none}.gal a:first-child{grid-column:1/-1;grid-row:auto}.gal a:first-child .ph{height:auto;aspect-ratio:3/2;min-height:0}
+ .ask{margin:0 20px 20px;padding:36px 20px}.ask .two{grid-template-columns:minmax(0,1fr);gap:44px}.ask h2{font-size:30px}
+ .ask form{flex-direction:column}.ask input{font-size:16px;flex:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ink" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 .067  0 0 0 0 .067  0 0 0 0 .067  -1.18 -3.97 -.4 0 5"/><feComposite in2="SourceAlpha" operator="in"/></filter></svg>
+<div id="app"></div>
+<script>
+// Контент головної eba.com.ua станом на 20.12.2026 (зібрано зі сторінки)
+window.$h = function (arr, fn) { return arr.map(fn).join(''); };
+window.EBA = {
+  cities: ['Київ', 'Дніпро', 'Львів', 'Одеса', 'Харків'],
+  util: ['Компанії', 'Логін / Реєстрація'],
+  nav: ['Про нас', 'Захист бізнесу', 'Події', 'Розвиток', 'Малий бізнес', 'Офіси', 'Дослідження', 'Членам', 'Star Awards'],
+  news: [
+    { d: '17.12', dl: '17 грудня', t: 'Долучайтеся до опитування «Податковий Індекс 2026»' },
+    { d: '18.12', dl: '18 грудня', t: 'EBA проти чергового підвищення тарифів на вантажні залізничні перевезення' },
+    { d: '18.12', dl: '18 грудня', t: 'Україна та ЄС відкрили всі шість переговорних кластерів' },
+    { d: '15.12', dl: '15 грудня', t: 'EBA обговорила з Данилом Гетманцевим податкові пріоритети на 2027 та актуальні питання бізнесу' },
+    { d: '14.12', dl: '14 грудня', t: 'EBA та ARZINGER підготували посібник із впровадження політики безбар’єрності для бізнесу' },
+    { d: '08.12', dl: '08 грудня', t: 'Індекс настроїв малого бізнесу — 10-та хвиля опитування' }
+  ],
+  featured: [
+    { cat: 'Програми', d: '25.01', dl: '25 січня', time: '17:00', t: 'Online-Програма розвитку: Код ресурсу: тіло, мозок, психіка, енергія', place: 'Online' },
+    { cat: 'Бізнес', d: '27.01', dl: '27 січня', time: '13:30', t: 'Side Event URC 2027: Інвестиції задля стійкості України', place: 'Hilton Tallinn Park, Таллінн, Естонія' },
+    { cat: 'Бізнес', d: '27.01', dl: '27 січня', time: '16:00', t: 'Side Event URC 2027: Від стійкості до масштабування: українські інновації в охороні здоров’я, енергетиці та цифрових технологіях', place: 'Las Vegas room, Hilton Tallinn Park, Таллінн' },
+    { cat: 'Дніпро · Бізнес', d: '27.01', dl: '27 січня', time: '17:00', t: 'Side Event of URC27: Економіка прифронтових регіонів у дії: стійкість бізнесу та партнерства для відновлення', place: 'Таллінн, Естонія' },
+    { cat: 'Відкриті лекції', d: '10.02', dl: '10 лютого', time: '11:00', t: 'Online-лекція: Продавець 2027: як виглядає робочий тиждень з AI', place: 'Zoom' }
+  ],
+  cal: [
+    { day: '20 грудня', items: [] },
+    { day: '22 грудня', items: [
+      { time: '11:00 – 12:00', t: 'ESG в Україні: результати 2026 року, пріоритети 2027-го та нові правила для бізнесу' },
+      { time: '11:00 – 12:30', t: 'Online-лекція: Криза в агросекторі: як зберегти бізнес, землю й контроль над компанією у 2027 році' } ] },
+    { day: '12 січня', items: [
+      { time: '11:00 – 12:30', t: 'Міжнародна Online-лекція: Людський вимір: лідерство з емоційним інтелектом в епоху ШІ' },
+      { time: '16:00 – 19:00', t: 'Щорічна зустріч Комітету з охорони здоров’я' } ] },
+    { day: '13 січня', items: [
+      { time: '11:00 – 12:30', t: 'Online-лекція: Мислення зростання: як розвиватися та знаходити рішення в умовах змін' } ] }
+  ],
+  upcoming: [
+    { cat: 'Бізнес', d: '18.01', dl: '18 січня', time: '09:00', t: 'Бізнес та інвестиції в Україні в умовах війни' },
+    { cat: 'Програми', d: '18.01', dl: '18 січня', time: '17:00', t: 'Online-Програма розвитку: Мистецтво впевненого мовлення та імпровізації' },
+    { cat: 'Бізнес ігри', d: '19.01', dl: '19 січня', time: '17:00', t: 'Online-Майстер-клас: Мислення, що веде вперед: оптимізм як soft skill' },
+    { cat: 'Бізнес ігри', d: '25.01', dl: '25 січня', time: '00:00', t: 'Міжнародна сертифікація ICA у сфері KYC та належної перевірки клієнтів' },
+    { cat: 'Програми', d: '25.01', dl: '25 січня', time: '00:00', t: 'Міжнародна сертифікація ICA в сфері Бізнес Комплаєнсу' },
+    { cat: 'Бізнес ігри', d: '25.01', dl: '25 січня', time: '00:00', t: 'Міжнародна сертифікація ICA у сфері протидії відмиванню коштів' }
+  ],
+  map: { t: 'Бізнес та інвестиційна карта України', cta: 'Переглянути проєкти' },
+  join: { t: 'Приєднуйтесь до потужної бізнес-спільноти', s: 'Сприяємо захисту вашого бізнесу', cta: 'Долучитися', alt: 'Переваги Асоціації' },
+  companies: 949,
+  memberNews: [
+    { d: '18.12.2026', t: 'Global Ocean Link об’єднує міжнародні активи під управлінням литовської Vandenynų Holdingas' },
+    { d: '18.12.2026', t: 'Провідне ділове видання NV (New Voice) опублікувало бізнес-кейс ETL Group промислової СЕС на 2,41 МВт із новітніми модулями LONGi' },
+    { d: '18.12.2026', t: 'Altelaw&Sempra — серед лідерів юридичного ринку у сфері енергетики та будівництва' },
+    { d: '18.12.2026', t: 'Покупці Prom здійснили різдвяні мрії 14 630 дітей із родин, які були змушені залишити домівки через війну' }
+  ],
+  jobs: [
+    { co: 'Метро Кеш енд Кері Україна', t: 'Експерт із реалізації програм різноманітності, рівності, інклюзії та приналежності' },
+    { co: 'Порта Маріс Лоджистікс', t: 'Менеджер по роботі з клієнтами' },
+    { co: 'Цеппелін Україна', t: 'Фахівець з продажу с/г техніки' },
+    { co: 'СОС Дитячі Містечка Україна', t: 'Менеджер/ка з індивідуального фандрейзингу' }
+  ],
+  columns: [
+    { a: 'Вікторія Куликова', t: 'Рік легального лобіювання. Хто вже грає за правилами – і чого бракує решті' },
+    { a: 'Ганна Петькун', t: 'Європейська система GMP та її впровадження в Україні' },
+    { a: 'Світлана Михайловська', t: 'Рік закону про лобіювання: що показала практика і що варто змінити?' },
+    { a: 'Олександр Тихоненко', t: 'Фальсифіковані ЗЗР: скільки коштує «тінь» та чому це загроза для продбезпеки' }
+  ],
+  protectTabs: ['Успіхи', 'Прогреси', 'Листи', 'Зустрічі'],
+  protect: [
+    { d: '16.12.2026', com: 'Побутова електротехніка', type: 'Зустрічі', t: 'Засідання Комітету побутової електротехніки Асоціації: підсумкове засідання 16 грудня 2026 року' },
+    { d: '14.12.2026', com: 'Автомобільні питання', type: 'Успіхи', t: 'EBA підтримує детінізацію автомобільного ринку' },
+    { d: '08.12.2026', com: 'Побутова електротехніка', type: 'Успіхи', t: 'Держпродспоживслужба врахувала пропозиції Асоціації до Секторального плану державного ринкового нагляду на 2027 рік' },
+    { d: '03.12.2026', com: 'Одеса · Правові питання', type: 'Зустрічі', t: 'Як бізнесу працювати під час повітряних тривог: ЕВА провела вебінар спільно з Crowe Mikhailenko' },
+    { d: '02.12.2026', com: 'Імпорт та торгівля алкогольними напоями', type: 'Листи', t: 'Щодо проєкту Закону «Про внесення зміни до Закону України „Про виноград, вино та продукти виноградарства“»' },
+    { d: '30.11.2026', com: 'Охорона здоров’я', type: 'Зустрічі', t: 'Відбулося засідання Підкомітету з медичних виробів Європейської Бізнес Асоціації' },
+    { d: '13.11.2026', com: 'Логістичні питання', type: 'Успіхи', t: 'EBA підтримує доопрацювання законопроєкту №15584 про торговельне судно- та мореплавство' },
+    { d: '09.10.2026', com: 'Побутова електротехніка', type: 'Прогреси', t: 'Мінфін врахував пропозиції EBA щодо відтермінування вимог про зазначення IMEI у фіскальних чеках' }
+  ],
+  offices: [
+    { c: 'Київ', a: 'Creative State of Arsenal, вул. Князів Острозьких 8, 01029', tel: '+38 044 496 06 01', m: 'office@eba.com.ua' },
+    { c: 'Харків', a: '', tel: '+38 (067) 406 65 16', m: 'Kharkiv@eba.com.ua' },
+    { c: 'Львів', a: 'Nat Coworking, Futura Hub, вул. Кульпарківська 200а, 79071', tel: '+38 (067) 406 65 36', m: 'Lviv@eba.com.ua' },
+    { c: 'Одеса', a: 'пров. Топольського, 4А, офіс 126, 65023', tel: '+38 (048) 737 38 83', m: 'Odesa@eba.com.ua' },
+    { c: 'Дніпро', a: '', tel: '+38 (096) 505 13 11', m: 'Dnipro@eba.com.ua' }
+  ],
+  videos: [
+    { d: '08.12.2026', t: 'Друге життя ресурсів: електронні відходи, відповідальність бізнесу та циркулярна економіка' },
+    { d: '11.11.2026', t: 'Фінансові інструменти для розвитку бізнесу' },
+    { d: '10.11.2026', t: 'Дослідження «ESG під час війни»: як долучитися бізнесу та поділитися кейсом' },
+    { d: '03.11.2026', t: 'Практичні інструменти YouControl для оцінки ESG-ризиків і підготовки до залучення фінансування' }
+  ],
+  partnerTabs: ['Офіційні партнери', 'Партнери заходів', 'Партнери розвитку'],
+  tg: { t: 'Користуйтеся Telegram-ботом EBA, аби бути в курсі всіх подій Асоціації', n: '2051', s: 'людей вже використовують наш бот', cta: 'Стартуй в Telegram-боті' },
+  legal: '2026 © Європейська Бізнес Асоціація. При повному або частковому використанні матеріалів посилання на www.eba.com.ua обов’язкове.',
+  footLinks: ['Вакансії', 'Політика конфіденційності']
+};
+
+// Зображення підключено напряму з eba.com.ua (не копії)
+(function(){
+  var B='https://eba.com.ua/wp-content/uploads/';
+  var E=window.EBA;
+  E.heroImg=B+'2026/12/16x9_ua-1-1140x680.png';
+  E.mapImg=B+'2023/02/investment_map_tlo.png';
+  ['2026/09/Viktoriya-Kulykova-e1790153681668.jpg','2024/09/Hanna_Petkun.jpg','2021/12/Svitlana_Mykhailovska_2021_av.jpg','2023/01/Oleksandr_Tykhonenko.jpg'].forEach(function(u,i){E.columns[i].img=B+u;});
+  ['2026/12/maxresdefault-270x152.jpg','2026/11/16x9_eng-1-2-270x152.png','2026/11/impact_talks-youtube-2-270x152.png','2026/11/impact_talks-youtube--270x152.png'].forEach(function(u,i){E.videos[i].img=B+u;});
+  var L={kyivstar:['Kyivstar','2019/12/Kyivstar_logo.png'],ey:['EY','2017/09/EY_Logo_Beam_STFWC_Horizontal_Large_C_Spot_OffBlack_Yellow_EN.png'],bdo:['BDO','2024/03/BDO_logo_RGB_090723-1200px.png'],cchbc:['Coca-Cola HBC','2026/01/CCHBC-Logo-Ukraine_Color-Horizontal-2D-Ukraine-ENG.png'],metro:['METRO','2018/05/METRO_logotype_contained.jpg'],hyatt:['Hyatt Regency Kyiv','2026/04/Hyatt-Board_logo.jpg'],ids:['IDS Ukraine','2017/08/IDS_Ukraine_vert.png'],kyiavia:['Kiyavia','2026/09/KYJAVIA-Blue-1.png'],vgp:['VGP','2017/09/VGP-logo.svg'],looqme:['LOOQME','2025/03/66c5ab44ed651c78c04b319d_logo.svg'],ica:['ICA','2025/08/ICA_Logo_Primary.jpg'],figaro:['Figaro Catering','2018/09/Figaro_Catering_logo.png'],platforma:['Platforma','2025/07/logo_platforma.png'],forum:['Forum Group','2022/12/forum-group-e1670047743312.png'],vkp:['VKP','2023/05/VKP_ukr2.png'],printstore:['PrintStore','2019/12/PrintStore_logo.png'],racio:['Racio','2019/12/Racio-logo.png'],kuka:['Kuka','2023/12/1024h1024-bold-2.png']};
+  E.logos=Object.keys(L).map(function(k){return {id:k,n:L[k][0],src:B+L[k][1]};});
+})();
+</script>
+<script>
+/* Події з календаря eba.com.ua/zahody/, зібрано 22.12.2026. c категорія, t назва, k тип, on онлайн, sp спікери, fee вартість, s заняття */
+window.EV=[{"c":"Комітети","t":"ESG в Україні: результати 2026 року, пріоритети 2027-го та нові правила для бізнесу","sp":["Олександр Кава","Сергій Іващенко"],"fee":"","s":[["2026-12-22","11:00–12:00"]],"on":false,"k":""},{"c":"Відкриті лекції","t":"Криза в агросекторі: як зберегти бізнес, землю й контроль над компанією у 2027 році","sp":["Дмитро Мошенець"],"fee":"","s":[["2026-12-22","11:00–12:30"]],"on":true,"k":"Лекція"},{"c":"Бізнес","t":"Зустріч з представниками ДПС та БЕБ щодо запровадження IMEI-кодів у податкових накладних та фіскальних чеках","sp":[],"fee":"","s":[["2026-12-24","11:00–12:30"]],"on":false,"k":""},{"c":"Відкриті лекції","t":"Людський вимір: лідерство з емоційним інтелектом в епоху ШІ","sp":["Стів Ніл"],"fee":"","s":[["2027-01-12","11:00–12:30"]],"on":true,"k":"Міжнародна лекція"},{"c":"Комітети","t":"Щорічна зустріч Комітету з охорони здоров’я","sp":[],"fee":"","s":[["2027-01-12","16:00–19:00"]],"on":false,"k":""},{"c":"Відкриті лекції","t":"Мислення зростання: як розвиватися та знаходити рішення в умовах змін","sp":["Олена Сисоєва"],"fee":"","s":[["2027-01-13","11:00–12:30"]],"on":true,"k":"Лекція"},{"c":"Відкриті лекції","t":"Mind Hacking: як перепрограмувати мислення та розкрити свій потенціал","sp":["Валерія Кучма"],"fee":"","s":[["2027-01-14","11:00–12:30"]],"on":true,"k":"Лекція"},{"c":"Програми","t":"Програма розвитку для управлінців Pre-MBA","sp":["Михайло Крікунов","Євген Осьмак","Ольга Чекменьова","Наталія Лукаш","Іван Компан","Олексій Мінаков","Олександр Кучерук","Олександр Зайома","Олена Юзькова","Олег Балакін","Ганна Лукаш","Володимир Соболев"],"fee":"92000 грн","s":[["2027-01-16","10:00–18:00"],["2027-01-30","10:00–18:00"],["2027-02-20","12:00–17:00"]],"on":false,"k":""},{"c":"Бізнес","t":"Бізнес та інвестиції в Україні в умовах війни","sp":[],"fee":"","s":[["2027-01-18","09:00–12:00"]],"on":false,"k":""},{"c":"Програми","t":"Мистецтво впевненого мовлення та імпровізації","sp":["Єлизавета Кузьмічова"],"fee":"11500 грн","s":[["2027-01-18","17:00–19:00"],["2027-01-21","17:00–19:00"],["2027-01-25","17:00–19:00"],["2027-01-28","17:00–19:00"],["2027-02-01","17:00–19:00"]],"on":true,"k":"Програма розвитку"},{"c":"Бізнес ігри","t":"Мислення, що веде вперед: оптимізм як soft skill","sp":["Христина Винниченко"],"fee":"","s":[["2027-01-19","17:00–19:00"]],"on":true,"k":"Майстер-клас"},{"c":"Відкриті лекції","t":"Інвестиції з нуля: як почати та куди інвестувати українцю","sp":["Дмитро Шнайдер"],"fee":"","s":[["2027-01-21","11:00–12:30"]],"on":true,"k":"Лекція"},{"c":"Бізнес","t":"Ключові висновки ВЕФ для бізнесу","sp":[],"fee":"","s":[["2027-01-22","13:00–16:00"]],"on":false,"k":""},{"c":"Програми","t":"Міжнародна сертифікація ICA в сфері Бізнес Комплаєнсу","sp":[],"fee":"£459 для членів EBA","s":[["2027-01-25",""],["2027-07-24",""]],"on":false,"k":""},{"c":"Бізнес ігри","t":"Міжнародна сертифікація ICA у сфері KYC та належної перевірки клієнтів","sp":[],"fee":"£459 для членів EBA","s":[["2027-01-25",""],["2027-07-24",""]],"on":false,"k":""},{"c":"Бізнес ігри","t":"Міжнародна сертифікація ICA у сфері протидії відмиванню коштів","sp":[],"fee":"£459 для членів EBA","s":[["2027-01-25",""],["2027-07-24",""]],"on":false,"k":""},{"c":"Програми","t":"Код ресурсу: тіло, мозок, психіка, енергія","sp":["В’ячеслав Смирнов","Олена Смирнова"],"fee":"13800 грн","s":[["2027-01-25","17:00–20:00"],["2027-02-01","17:00–20:00"],["2027-02-08","17:00–20:00"],["2027-02-15","17:00–20:00"],["2027-02-22","17:00–20:00"]],"on":true,"k":"Програма розвитку"},{"c":"Відкриті лекції","t":"Стійке лідерство, концентрація уваги та прийняття рішень в умовах тиску","sp":["Бенджамін Б. Баргетці"],"fee":"","s":[["2027-01-26","11:00–12:00"]],"on":true,"k":"Міжнародна лекція"},{"c":"Програми","t":"Програма розвитку з податків","sp":["Нікіта Ларіонов","Денис Ерсой","Ірина Літвінчук","Вікторія Бубліченко","Роман Корень","Марія Тащі","Геннадій Войціцький","Олена Самарченко","Віталій Смердов","Вікторія Власенко"],"fee":"10900 грн","s":[["2027-01-26","17:00–19:00"],["2027-01-28","17:00–19:00"],["2027-02-02","17:00–19:00"],["2027-02-04","17:00–19:00"],["2027-02-09","17:00–19:00"]],"on":true,"k":""},{"c":"Відкриті лекції","t":"Ринок праці 2027: де бізнесу брати людей?","sp":["Тамара Матюх"],"fee":"","s":[["2027-01-27","11:00–12:30"]],"on":true,"k":"Лекція"},{"c":"Бізнес","t":"Side Event URC 2027: Інвестиції задля стійкості України","sp":[],"fee":"","s":[["2027-01-27","13:30–15:00"]],"on":false,"k":""},{"c":"Бізнес","t":"Side Event URC 2027: Від стійкості до масштабування: Українські інновації в охороні здоров’я, енергетиці та цифрових технологіях","sp":[],"fee":"","s":[["2027-01-27","16:00–17:30"]],"on":false,"k":""},{"c":"Відкриті лекції","t":"Статус критично важливого підприємства у 2027 році може стати для бізнесу ще більш чутливим питанням","sp":["Аліна Яковлєва"],"fee":"","s":[["2027-01-28","11:00–12:30"]],"on":true,"k":"Лекція"},{"c":"Відкриті лекції","t":"Психо-код компанії: вплив прихованих процесів на рівень доходів бізнесу","sp":["Юлія Гончар"],"fee":"","s":[["2027-02-02","11:00–12:30"]],"on":true,"k":"Лекція"},{"c":"Програми","t":"Особиста ефективність лідера під час змін та невизначеності","sp":["Алла Ідобаєва"],"fee":"22900 грн","s":[["2027-02-03","17:00–20:00"],["2027-02-10","17:00–20:00"],["2027-02-17","17:00–20:00"],["2027-02-24","17:00–20:00"],["2027-03-03","17:00–20:00"],["2027-03-10","17:00–20:00"],["2027-03-17","17:00–20:00"]],"on":true,"k":"Програма розвитку"},{"c":"Відкриті лекції","t":"Аутплейсмент як практика відповідального роботодавця та допомога співробітникам зробити наступний крок у кар'єрі","sp":["Вікторія Сафронова"],"fee":"","s":[["2027-02-04","16:00–17:30"]],"on":true,"k":"Лекція"},{"c":"Відкриті лекції","t":"Продавець 2027: як виглядає робочий тиждень з AI","sp":["Андрій Хромець"],"fee":"","s":[["2027-02-10","11:00–12:30"]],"on":true,"k":"Лекція"},{"c":"Відкриті лекції","t":"Функціональне завмирання: як зберігати ефективність і ресурс у часи війни","sp":["Наталія Слободянник"],"fee":"","s":[["2027-02-11","11:00–12:30"]],"on":true,"k":"Лекція"},{"c":"Бізнес ігри","t":"Люди Х","sp":["Наталія Аверіна"],"fee":"","s":[["2027-02-11","17:00–19:00"]],"on":true,"k":"Бізнес-гра"},{"c":"Відкриті лекції","t":"Спротив змінам: чому люди саботують AI і як перетворити їх на авторів змін","sp":["Сергій Ященко"],"fee":"","s":[["2027-02-16","11:00–12:30"]],"on":true,"k":"Лекція"},{"c":"Програми","t":"Професійна сила та вплив: мистецтво бути почутим","sp":["Альона Щербюк"],"fee":"14400 грн","s":[["2027-02-16","17:00–19:00"],["2027-02-18","17:00–19:00"],["2027-02-23","17:00–19:00"],["2027-02-25","17:00–19:00"],["2027-03-02","17:00–19:00"],["2027-03-04","17:00–19:00"]],"on":true,"k":"Програма розвитку"},{"c":"Розвиток","t":"Когнітивна гігієна менеджера в епоху AI: від промптів до персональних AI-агентів","sp":["Олеся Ульянова"],"fee":"8650 грн","s":[["2027-02-17","17:00–19:30"],["2027-03-03","17:00–19:30"]],"on":true,"k":"Тренінг"},{"c":"Відкриті лекції","t":"Чому команда не бере відповідальність: діагностика причин та управлінські рішення","sp":["Анна Найданова"],"fee":"","s":[["2027-02-18","11:00–12:30"]],"on":true,"k":"Лекція"},{"c":"Розвиток","t":"Мислення зростання в умовах змін","sp":["Олена Сисоєва"],"fee":"9000 грн","s":[["2027-02-19","10:00–17:30"]],"on":false,"k":"Тренінг"},{"c":"Відкриті лекції","t":"Професійна деформація: її вплив на прийняття рішень і розвиток бізнесу","sp":["Альона Дураєва"],"fee":"","s":[["2027-02-23","11:00–12:30"]],"on":true,"k":"Лекція"},{"c":"Програми","t":"Управління майбутнім: Стратегія і мислення в період глобальних трансформацій","sp":["Андрій Длігач"],"fee":"12100 грн","s":[["2027-02-23","17:00–19:00"],["2027-02-25","17:00–19:00"],["2027-03-02","17:00–19:00"],["2027-03-04","17:00–19:00"],["2027-03-11","17:00–19:00"]],"on":true,"k":"Програма розвитку"},{"c":"Відкриті лекції","t":"Після Google: нова стратегія зростання. Не тільки ШІ, а й вага бренду","sp":["Анна Ніколаєва"],"fee":"","s":[["2027-02-25","11:00–12:30"]],"on":true,"k":"Лекція"},{"c":"Бізнес ігри","t":"Гроші як система рішень: психологія, стратегія, поведінка","sp":["Юлія Велішаєва"],"fee":"","s":[["2027-02-25","17:00–19:30"]],"on":false,"k":"Бізнес-гра"},{"c":"Розвиток","t":"Операційна ефективність менеджера: від управління задачами до вимірюваних результатів","sp":["Людмила Струк"],"fee":"9200 грн","s":[["2027-03-02","10:00–14:00"],["2027-03-05","10:00–14:00"]],"on":true,"k":"Тренінг"},{"c":"Відкриті лекції","t":"Мультиканальний маркетинг: як поєднати канали просування в єдину систему","sp":["Ксенія Зіненко"],"fee":"","s":[["2027-03-02","11:00–12:30"]],"on":true,"k":"Лекція"},{"c":"Програми","t":"Психологічний аспект комунікацій","sp":["Анна Тєтєріна","Олена Маркіна","Тетяна Хамрай","Тетяна Спіріна","Анна Красильник","Ірина Клішина"],"fee":"20000 грн","s":[["2027-03-02","17:00–19:00"],["2027-03-04","17:00–19:00"],["2027-03-11","17:00–19:00"],["2027-03-16","17:00–19:00"],["2027-03-18","17:00–19:00"],["2027-03-23","17:00–19:00"],["2027-03-25","17:00–19:00"],["2027-03-30","17:00–19:00"]],"on":true,"k":"Програма розвитку"},{"c":"Відкриті лекції","t":"Люди та AI-агенти: нова архітектура бізнесу","sp":["Ірина Гнутова"],"fee":"","s":[["2027-03-04","11:00–12:30"]],"on":true,"k":"Лекція"},{"c":"Відкриті лекції","t":"Мотиваційне лідерство в прийнятті рішень та управлінні командою","sp":["В’ячеслав Ковальов"],"fee":"","s":[["2027-03-10","11:00–12:30"]],"on":true,"k":"Лекція"},{"c":"Відкриті лекції","t":"Персональна стратегія керівника: від власної професійної ідентичності до стратегії компанії","sp":["Юлія Ляховенко"],"fee":"","s":[["2027-03-11","11:00–12:30"]],"on":true,"k":"Лекція"},{"c":"Програми","t":"AI-напарник менеджера з продажу, акаунт-менеджера та КАМа. Як готуватися швидше, переконувати точніше та розвивати клієнтів за допомогою ШІ","sp":["Андрій Хромець"],"fee":"9800 грн","s":[["2027-03-11","17:00–19:00"],["2027-03-16","17:00–19:00"],["2027-03-18","17:00–19:00"],["2027-03-24","17:00–19:00"]],"on":true,"k":"Програма розвитку"},{"c":"Відкриті лекції","t":"10 навичок 2027, завдяки яким сервіс не залежить від обставин","sp":["Тетяна Петруха"],"fee":"","s":[["2027-03-23","11:00–12:00"]],"on":true,"k":"Лекція"},{"c":"Програми","t":"Архітектура асиметричного результату: виконання стратегії в умовах обмежених ресурсів і мінливих пріоритетів","sp":["Юлія Гончар"],"fee":"14500 грн","s":[["2027-03-23","17:00–19:30"],["2027-03-30","17:00–19:30"],["2027-04-06","17:00–19:30"],["2027-04-13","17:00–19:30"],["2027-04-20","17:00–19:30"],["2027-04-27","17:00–19:30"]],"on":true,"k":"Програма розвитку"},{"c":"Відкриті лекції","t":"Комунікації ESG: як важливе робити цікавим і чому це must have у 2027?","sp":["Уляна Колодій"],"fee":"","s":[["2027-03-24","11:00–12:30"]],"on":true,"k":"Лекція"},{"c":"Відкриті лекції","t":"Харизма: вроджений дар чи навичка, яку можна розвинути?","sp":["Олена Лисенко"],"fee":"","s":[["2027-03-25","11:00–12:30"]],"on":true,"k":"Лекція"},{"c":"Відкриті лекції","t":"Договори, листи, звірка з джерелами: ШІ в щоденній роботі юриста компанії","sp":["Богдан Щербаков"],"fee":"","s":[["2027-03-30","11:00–12:30"]],"on":true,"k":"Лекція"},{"c":"Програми","t":"Менторство в компанії: від запуску до результату","sp":["Ольга Добровольська"],"fee":"17250 грн","s":[["2027-04-05","18:00–20:30"],["2027-04-07","18:00–20:30"],["2027-04-12","18:00–20:30"],["2027-04-14","18:00–20:30"],["2027-04-19","18:00–20:30"],["2027-04-21","18:00–20:30"]],"on":true,"k":"Програма розвитку"},{"c":"Відкриті лекції","t":"Стратегічне передбачення майбутнього: що чекає нас після нинішньої хвилі ШІ та як зберегти стійкість?","sp":["Яко Фок"],"fee":"","s":[["2027-04-06","11:00–12:30"]],"on":true,"k":"Міжнародна лекція"},{"c":"Програми","t":"Школа тренера","sp":["Наталія Семитоцька"],"fee":"13500 грн","s":[["2027-04-06","17:00–19:30"],["2027-04-08","17:00–19:30"],["2027-04-13","17:00–19:30"],["2027-04-15","17:00–19:30"],["2027-04-20","17:00–19:30"],["2027-04-22","17:00–19:30"],["2027-04-27","17:00–19:30"],["2027-04-29","17:00–19:30"],["2027-05-11","17:00–19:30"],["2027-05-13","17:00–19:30"],["2027-05-18","17:00–19:30"],["2027-05-20","17:00–19:30"],["2027-05-25","17:00–19:30"],["2027-05-27","17:00–19:30"]],"on":true,"k":"Програма розвитку"},{"c":"Відкриті лекції","t":"Що бізнес може дати культурі, а культура — бізнесу?","sp":["Катерина Філь"],"fee":"","s":[["2027-04-08","11:00–12:30"]],"on":true,"k":"Лекція"},{"c":"Відкриті лекції","t":"Фракційний менеджмент: за і проти","sp":["Людмила Каплій"],"fee":"","s":[["2027-04-15","11:00–12:30"]],"on":true,"k":"Лекція"},{"c":"Відкриті лекції","t":"Контекстуальний інтелект: чому best practices руйнують бізнеси і чим їх замінити?","sp":["Олена Єгорова"],"fee":"","s":[["2027-04-21","11:00–12:30"]],"on":true,"k":"Лекція"},{"c":"Відкриті лекції","t":"Рішення без гарантій: як діяти, коли інформації недостатньо","sp":["Дарина Мартиненко"],"fee":"","s":[["2027-04-29","11:00–12:30"]],"on":true,"k":"Лекція"},{"c":"Відкриті лекції","t":"З чого починається автоматизація і діджиталізація закупівельного процесу?","sp":["Марина Трепова"],"fee":"","s":[["2027-05-11","11:00–12:30"]],"on":true,"k":"Лекція"},{"c":"Відкриті лекції","t":"Аналітика зворотнього зв'язку: приймати фідбек, не втрачаючи себе","sp":["Анастасія Паньковецька"],"fee":"","s":[["2027-05-12","11:00–12:30"]],"on":true,"k":"Лекція"},{"c":"Відкриті лекції","t":"Уміння тримати увагу. Як залишатися продуктивним, коли все навколо відволікає?","sp":["Людмила Черненко"],"fee":"","s":[["2027-05-13","11:00–12:30"]],"on":true,"k":"Лекція"},{"c":"Розвиток","t":"Розвиток інноваційного мислення за методологією дизайн-мислення","sp":["Олена Хайловська"],"fee":"9000 грн","s":[["2027-05-14","10:00–18:00"]],"on":false,"k":"Тренінг-практикум"},{"c":"Програми","t":"3D-професіонал майбутнього: Мисліть. Адаптуйтесь. Поєднуйте","sp":["Валерія Кучма","Анастасія Карнидал","Юлія Литвиненко","Наталія Павлова","Катерина Копил","Юлія Конупа"],"fee":"17 500 грн","s":[["2027-05-18","17:00–19:00"],["2027-05-20","17:00–20:00"],["2027-05-25","17:00–19:00"],["2027-05-27","17:00–20:00"],["2027-06-01","17:00–19:00"],["2027-06-03","17:00–20:00"]],"on":false,"k":"Програма розвитку"},{"c":"Відкриті лекції","t":"Анатомія незручної розмови: чому складні діалоги йдуть не так і як це виправити?","sp":["Анна Тєтєріна"],"fee":"","s":[["2027-05-19","11:00–12:30"]],"on":true,"k":"Лекція"},{"c":"Програми","t":"Ораторська майстерність. Business edition","sp":["Олександр Якименко","Інга Кирилюк"],"fee":"16100 грн","s":[["2027-05-20","10:00–18:00"],["2027-05-27","10:00–18:00"]],"on":false,"k":"Програма розвитку"},{"c":"Відкриті лекції","t":"Керівник, який усе тримає на собі: як змінити цю модель","sp":["Марія Кот","Олександра Альхімович"],"fee":"","s":[["2027-05-25","11:00–12:30"]],"on":true,"k":"Практичний воркшоп"},{"c":"Програми","t":"Основи корпоративного кар'єрного консультування","sp":["Вікторія Сафронова","Лана Солнцева"],"fee":"9500 грн","s":[["2027-06-02","17:00–19:00"],["2027-06-09","17:00–19:00"],["2027-06-16","17:00–19:00"],["2027-06-23","17:00–19:00"]],"on":true,"k":"Програма розвитку"},{"c":"Відкриті лекції","t":"Креатив як система: від бізнес-цілі до ідеї, що дає результат","sp":["Анастасія Рогоза"],"fee":"","s":[["2027-06-10","17:00–18:30"]],"on":true,"k":"Лекція"},{"c":"Відкриті лекції","t":"Метакогніція як навичка сучасного лідера: як мислити про власне мислення","sp":["Юлія Гріщенко"],"fee":"","s":[["2027-06-22","11:00–12:30"]],"on":true,"k":"Лекція"},{"c":"Розвиток","t":"Особиста результативність: самоменеджмент і самодисципліна в дії","sp":["Оксана Войтович"],"fee":"9200 грн","s":[["2027-10-13","17:00–20:00"],["2027-10-20","17:00–20:00"],["2027-10-27","17:00–19:00"]],"on":true,"k":"Практикум"},{"c":"Програми","t":"Управління складністю: проєктний менеджмент у бізнесі","sp":["Олена Єгорова"],"fee":"17250 грн","s":[["2027-11-01","17:00–19:00"],["2027-11-03","17:00–19:00"],["2027-11-08","17:00–19:00"],["2027-11-10","17:00–19:00"],["2027-11-15","17:00–19:00"],["2027-11-17","17:00–19:00"],["2027-11-22","17:00–19:00"],["2027-11-24","16:00–20:00"]],"on":true,"k":"Програма розвитку"}];
+</script>
+<script>
+/* Спільне для всіх сторінок: іконки, шапка, футер, поява блоків */
+var E=window.EBA,h=window.$h;
+// сторінки, які вже зверстано; решта пунктів меню поки без посилань
+var PAGES={'Події':'events.html'};
+function link(n){return PAGES[n]?` href="${PAGES[n]}"`:''}
+var EYE='<span class="ico"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></svg></span>';
+var SEARCH='<span class="ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg></span>';
+var ARR='<span class="arr"><svg viewBox="0 0 48 48"><path d="M4 24h38M28 9l15 15-15 15"/></svg></span>';
+function img(src,alt){return src?`<img src="${src}" alt="${alt||''}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}
+function lg(l){return `<div class="lg" title="${l.n}">${img(l.src,l.n)}</div>`}
+function btn(t,c){return `<a class="btn ${c||''}"><span>${t}</span></a>`}
+function HEADER(active){return `<div class="util" id="util"><span>Місто: <b>Київ ▾</b></span><div class="r">${h(E.util,u=>`<a>${u}</a>`)}<a title="Пошук">${SEARCH}</a><a title="Налаштування версії сайту">${EYE}</a><span><b>Укр</b> / <a>Eng</a></span></div></div>
+<nav id="nav"><a class="brand" href="./"><span class="logo">EBA</span><span class="desc">European<br>Business<br>Association</span></a>${h(E.nav,(n,i)=>`<a class="l${i==8?' star':''}${n===active?' on':''}"${link(n)}>${n}</a>`)}${btn('Приєднатися до EBA')}<button class="burger" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 28 28"><path d="M3 9h22M3 19h22"/></svg></button></nav>
+<div class="menu" id="menu" hidden>${h(E.nav,n=>`<a class="fl"${link(n)}>${n}</a>`)}${btn('Приєднатися до EBA')}</div>`}
+function FOOTER(){return `<footer><div class="g">
+  <div class="span2"><div class="brand big"><span class="logo">EBA</span><span class="desc">European<br>Business<br>Association</span></div></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px"><div class="fnav">${h(E.nav.slice(0,4),n=>`<a${link(n)}>${n}</a>`)}</div><div class="fnav">${h(E.nav.slice(4,8),n=>`<a${link(n)}>${n}</a>`)}<a style="color:var(--sky)">Приєднатися до EBA</a></div></div>
+</div>
+<div class="offs">${h(E.offices,o=>`<div><b>${o.c}</b>${o.a?o.a+'<br>':''}${o.tel}<br>${o.m}</div>`)}</div>
+<div class="legal"><span>Концепт редизайну, не офіційний сайт Асоціації. ${E.legal}</span><span>${h(E.footLinks,l=>`<a style="margin-left:20px">${l}</a>`)}</span></div>
+</footer>`}
+function SHELL(){
+  var calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var nav=document.getElementById('nav'),util=document.getElementById('util'),bg=document.getElementById('burger'),menu=document.getElementById('menu');
+  function hh(){document.documentElement.style.setProperty('--hh',(util.offsetHeight+nav.offsetHeight)+'px')}
+  hh();addEventListener('resize',hh);if(document.fonts)document.fonts.ready.then(hh);
+  function stick(){nav.classList.toggle('stuck',nav.getBoundingClientRect().top<=0&&scrollY>60)}
+  addEventListener('scroll',stick,{passive:true});stick();
+  function toggle(open){menu.hidden=!open;bg.setAttribute('aria-expanded',open);document.documentElement.style.overflow=open?'hidden':'';
+    if(open)menu.style.top=nav.getBoundingClientRect().bottom+'px';bg.querySelector('path').setAttribute('d',open?'M5 5l18 18M23 5L5 23':'M3 9h22M3 19h22')}
+  bg.onclick=function(){toggle(menu.hidden)};
+  addEventListener('keydown',function(e){if(e.key==='Escape'&&!menu.hidden){toggle(false);bg.focus()}});
+  matchMedia('(min-width:901px)').addEventListener('change',function(e){if(e.matches)toggle(false)});
+  function count(el){
+    var n=+el.dataset.count,t0=performance.now();
+    (function step(t){var k=Math.min(1,(t-t0)/1400);k=1-Math.pow(1-k,3);el.textContent=Math.round(n*k);if(k<1)requestAnimationFrame(step)})(t0);
+  }
+  if(calm||!('IntersectionObserver' in window)){document.querySelectorAll('.rv').forEach(function(e){e.classList.add('in')});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target);
+    e.target.querySelectorAll('[data-count]').forEach(count);if(e.target.dataset.count)count(e.target)})},{threshold:.06});
+  document.querySelectorAll('.rv').forEach(function(e){io.observe(e)});
+}
+</script>
+<script>
+var TODAY='2026-12-22', U='https://eba.com.ua/wp-content/uploads/';
+var CAT={'Бізнес':'var(--blue)','Комітети':'var(--bord)','Відкриті лекції':'var(--g1)','Програми':'var(--red)','Розвиток':'var(--rose)','Бізнес ігри':'var(--sky)'};
+var DIR=[
+ ['Бізнес',['Для того, щоб залишатися завжди в курсі всіх останніх новин розвитку бізнесу, ми пропонуємо стати активним учасником форумів, загальних зустрічей з високопосадовцями та засідань комітетів.','Ми пишаємося тим, що офіційні представники уряду України завжди відкриті до розмови з компаніями, – таким чином створюється платформа для постійного діалогу між бізнесом та владою.']],
+ ['Взаємини',['Важко розказати про себе лише даючи візитівку. Неформальне спілкування дозволяє краще познайомитись з людиною та не вдаватися в шаблони.','Цікаві прийоми та спільні зустрічі дозволять знайти однодумців та друзів. Приходьте з колегами та розширюйте коло спілкування.']],
+ ['Розвиток',['Світ рухається дуже швидко і, щоб не втратити темпу, варто завжди вчитись чомусь новому.','Центр професійного розвитку – проект, що покликаний допомогти в кар’єрному та особистому зростанні. Відкриті лекції, тренінги та програми розвитку допоможуть завжди бути на гребні хвилі.']],
+ ['Регіональні події',['Долучайтесь до життя Асоціації в вашому місті. Наші офіси проводять низку цікавих заходів, серед них і зустрічі з високопосадовцями, і в рамках комітетів, соціальні та розвитку.','Офіси Асоціації, окрім головного в Києві, також розміщуються в Дніпрі, Львові, Одесі, Харкові.']],
+ ['Жіночий клуб',['В рамках Асоціації з 2009 року існує Жіночий Клуб, що покликаний допомогти жінці знайти сили та впевненість поєднувати роботу та піклування про сім’ю.','Клуб дає можливість взяти активну участь у формуванні та розвитку міцної жіночої бізнес-спільноти.']],
+ ['Unlimit Ukraine',['Події для малого бізнесу задля розвитку та зростання. Дані заходи проводяться в рамках проекту Unlimit Ukraine.','Не бійтесь зробити перший крок на початку відкриття власної справи. Кожна велика корпорація починала свою історію з невеличкого офісу.']],
+ ['Банк Другий Шанс',['Повторне використання – це свідоме споживання речей та стиль життя з турботою про нашу планету. Платформа Банк Другий Шанс дає «друге життя» речам, що більше вам не потрібні, але можуть бути знахідкою для інших.']]
+];
+var GAL=[['18 грудня','Інфраструктурний день 2026','2026/12/153A0621-780x540.jpg'],['11 грудня','EBA Lviv: Щорічні Загальні Збори Членів Західноукраїнського офісу','2026/12/018-665x540.jpg'],['30 листопада','Публічно-приватне партнерство в Україні: від інфраструктурних потреб до приватних інвестицій','2026/11/Photo_057-780x540.jpg'],['26 листопада','Конференція щодо реалізації санкційних активів через «Прозорро»','2026/11/IMG_2530-780x540.jpg'],['24 листопада','Energy Day 2026','2026/11/photo-124-780x540.jpg']];
+var REP=[['22.12','EBA Odesa долучилася до відкриття Почесного консульства Естонії в Одесі'],['21.12','Безпека портів, приватна тяга та транспортна інтеграція з ЄС: про що був Інфраструктурний день EBA'],['04.12','Бізнес обговорив розвиток публічно-приватного партнерства'],['04.12','ЕВА долучилася до конференції ТПП щодо реалізації санкційних активів'],['03.12','Як бізнесу працювати під час повітряних тривог: ЕВА провела вебінар спільно з Crowe Mikhailenko'],['02.12','Energy Day 2026 – енергетична стійкість, реформа ринку та залучення інвестицій']];
+var INF=[['24.12','Святкові подарунки від Très Français — мистецтво дарувати радість та смак життя попри все!'],['22.12','Вебінар: новий Закон України «Про лікарські засоби»: контрольна звірка годинників'],['22.12','Вебінар «Крипта в Україні за новими правилами: що зміниться для власників криптовалюти та бізнесу»'],['21.12','Понад 7 000 кв. м у центрі Києва: Укрексімбанк виставив нерухомість на відкритий аукціон'],['18.12','Тренінг «Запобігання шахрайству»'],['18.12','«Лідери змін 2026»: в Україні відзначать компанії та фахівців, які формують нову культуру безпеки']];
+var news=l=>`<ul>${h(l,n=>`<li><a><span class="tag">${n[0]}</span><b>${n[1]}</b></a></li>`)}</ul>`;
+
+document.getElementById('app').innerHTML=`
+${HEADER('Події')}
+<header class="top"><div class="hd rv"><h1 class="fl">Події</h1><p>Форуми, зустрічі з високопосадовцями, засідання комітетів, відкриті лекції та програми розвитку.</p></div>
+ <div class="bill rv">
+  <a class="w" href="#d-2027-01-27"><div style="background:var(--blue);color:var(--sky)"><small>Side Event URC 2027</small><b class="n fl">Інвестиції<br>задля стійкості<br>України</b></div><div style="background:var(--sky);color:var(--blue)"><b class="d fl">27.01</b><span class="b">Таллінн, 13:30</span></div></a>
+  <a class="t" href="#d-2027-01-22"><div style="background:var(--bord);color:var(--rose)"><small>Бізнес</small><b class="n fl">Ключові висновки ВЕФ для бізнесу</b></div><div style="background:var(--rose);color:var(--bord)"><b class="d fl">22.01</b><span class="b">Початок 13:00</span></div></a>
+  <a class="t" href="#d-2027-01-12"><div style="background:var(--g1);color:var(--g2)"><small>Комітети</small><b class="n fl">Щорічна зустріч Комітету з охорони здоров’я</b></div><div style="background:var(--g2);color:var(--g1)"><b class="d fl">12.01</b><span class="b">Початок 16:00</span></div></a>
+ </div></header>
+
+<section class="sec" id="schedule"><div class="flt" id="flt" role="group" aria-label="Категорія події"></div>
+ <div class="sch"><aside class="side"><div id="cal"></div><label class="tg2"><input type="checkbox" id="onl">Лише онлайн</label></aside>
+ <div><div class="res" id="res" aria-live="polite"></div><div id="list"></div></div></div></section>
+
+<section class="sec dir"><div class="g rv"><h2 class="m">Напрями</h2><div class="span2">${h(DIR,(d,i)=>`<details name="dir"${i?'':' open'}><summary class="fl">${d[0]}<svg viewBox="0 0 26 26"><path d="M3 13h20"/><path class="v" d="M13 3v20"/></svg></summary>${h(d[1],p=>`<p>${p}</p>`)}${btn('Дізнатися більше')}</details>`)}</div></div></section>
+
+<section class="sec" style="border:0"><div class="g rv" style="margin-bottom:28px"><div class="meta"><h2>Фотогалерея</h2><a>Дивитися всі →</a></div></div>
+ <div class="gal rv">${h(GAL,g=>`<a><div class="ph">${img(U+g[2],g[1])}</div><span class="tag">${g[0]}</span><b>${g[1]}</b></a>`)}</div></section>
+
+<section class="sec"><div class="duo rv"><div><h2><span>Звіти з подій</span><a class="more">Всі звіти →</a></h2>${news(REP)}</div>
+ <div><h2><span>Інформаційна підтримка</span><a class="more">Всі події →</a></h2>${news(INF)}</div></div></section>
+
+<section class="sec"><div class="g rv" style="align-items:center"><div class="meta"><h2 style="margin:0">Партнери подій</h2></div><div class="pt span2">${h(E.logos.filter(l=>l.id==='ids'||l.id==='cchbc'),lg)}</div></div></section>
+
+<section class="ask"><div class="two rv"><div class="c"><h2 class="fl">Питання щодо подій?</h2><p><b style="font-weight:600">Юлія Мельник</b><br>Заступник директора з корпоративного розвитку</p><p style="margin-top:14px"><a href="tel:+380444960601">044 496 06 01</a><br><a href="mailto:Yuliya.Melnyk@eba.com.ua">Yuliya.Melnyk@eba.com.ua</a></p></div>
+ <div><h2 class="fl">Отримуйте анонси на пошту</h2><p>Події, новини, лобіювання, розвиток, медіа.</p><form id="sub"><input type="email" required placeholder="Корпоративний e-mail" aria-label="Корпоративний e-mail" autocomplete="email"><button class="btn"><span>Підписатись</span></button></form><p id="subm" role="status" style="font-size:13px;margin-top:10px"></p></div></div></section>
+${FOOTER()}`;
+
+/* ---------- розклад ---------- */
+(function(){
+  var M=['січень','лютий','березень','квітень','травень','червень','липень','серпень','вересень','жовтень','листопад','грудень'],
+      G=['січня','лютого','березня','квітня','травня','червня','липня','серпня','вересня','жовтня','листопада','грудня'],
+      D=['неділя','понеділок','вівторок','середа','четвер','п’ятниця','субота'];
+  var $=function(i){return document.getElementById(i)}, STEP=8;
+  var st={cat:'',on:false,day:'',n:STEP,mon:TODAY.slice(0,7)};
+  var p2=function(n){return (n<10?'0':'')+n}, dm=function(s){return +s.slice(8)+' '+G[+s.slice(5,7)-1]};
+  var pl=function(n,a,b,c){var t=n%100,o=n%10;return n+' '+(t>10&&t<15?c:o===1?a:o>1&&o<5?b:c)};
+  var pass=function(e,noCat){return (noCat||!st.cat||e.c===st.cat)&&(!st.on||e.on)};
+  // «21, 25 і 28 січня», а коли дат багато, лише кількість і остання
+  function dates(e){
+    var s=[...new Set(e.s.map(function(x){return x[0]}))]; if(s.length<2)return '';
+    if(s.length>5)return pl(s.length,'заняття','заняття','занять')+', останнє '+dm(s[s.length-1]);
+    var by={};s.forEach(function(d){(by[d.slice(0,7)]=by[d.slice(0,7)]||[]).push(+d.slice(8))});
+    return 'Дати: '+Object.keys(by).map(function(m){return by[m].join(', ')+' '+G[+m.slice(5)-1]}).join('; ');
+  }
+  function row(e,t){
+    var k=[e.k.toLowerCase(),e.on?'онлайн':''].filter(Boolean).join(', '),sp=e.sp.length>3?e.sp.slice(0,2).join(', ')+' та ще '+pl(e.sp.length-2,'спікер','спікери','спікерів'):e.sp.join(', ');
+    return '<li><div class="tm">'+(t||'Початок навчання')+'</div><div><div class="kind"><i style="background:'+CAT[e.c]+'"></i><span>'+e.c+(k?' · '+k:'')+'</span></div><h3>'+e.t+'</h3>'+(sp?'<p>'+sp+'</p>':'')+(dates(e)?'<p>'+dates(e)+'</p>':'')+'</div><div class="fee">'+e.fee.replace(/(\d+)(\d{3}) грн/,'$1 $2 грн')+'</div></li>';
+  }
+  function list(){
+    var g={};
+    EV.forEach(function(e){if(!pass(e))return;e.s.forEach(function(s,i){if(st.day?s[0]===st.day:i===0)(g[s[0]]=g[s[0]]||[]).push([e,s[1]])})});
+    var ks=Object.keys(g).sort(),tot=ks.reduce(function(a,k){return a+g[k].length},0),sh=ks.slice(0,st.n);
+    $('res').innerHTML='<span>'+(st.day?dm(st.day)+': ':'')+pl(tot,'подія','події','подій')+'</span>'+(st.day||st.cat||st.on?'<button type="button" id="rst">Скинути фільтри</button>':'');
+    if($('rst'))$('rst').onclick=function(){st.cat='';st.on=false;st.day='';st.n=STEP;$('onl').checked=false;all()};
+    $('list').innerHTML=(tot?sh.map(function(k){var d=new Date(k+'T12:00');return '<div class="dg" id="d-'+k+'"><div><span class="num fl">'+d.getDate()+'</span><span>'+G[d.getMonth()]+', '+(k===TODAY?'сьогодні':D[d.getDay()])+'</span></div><ul>'+g[k].sort(function(a,b){return a[1]<b[1]?-1:1}).map(function(x){return row(x[0],x[1])}).join('')+'</ul></div>'}).join(''):'<p class="none">За цими фільтрами подій немає.</p>')+(ks.length>st.n?'<button type="button" class="more2" id="mr">Показати ще</button>':'');
+    if($('mr'))$('mr').onclick=function(){st.n+=STEP;list()};
+  }
+  var mons=[...new Set(EV.flatMap(function(e){return e.s.map(function(s){return s[0].slice(0,7)})}))].sort();
+  function cal(){
+    var y=+st.mon.slice(0,4),m=+st.mon.slice(5)-1,i=mons.indexOf(st.mon),off=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate(),by={};
+    EV.forEach(function(e){if(pass(e))e.s.forEach(function(s){(by[s[0]]=by[s[0]]||new Set()).add(e.c)})});
+    var o='<div class="mh"><button type="button" id="mp" aria-label="Попередній місяць"'+(i<1?' disabled':'')+'>←</button><b class="fl">'+M[m][0].toUpperCase()+M[m].slice(1)+' '+y+'</b><button type="button" id="mn" aria-label="Наступний місяць"'+(i>mons.length-2?' disabled':'')+'>→</button></div><div class="mc">'+['Пн','Вт','Ср','Чт','Пт','Сб','Нд'].map(function(w){return '<span class="wd">'+w+'</span>'}).join('');
+    for(var a=0;a<off;a++)o+='<span></span>';
+    for(var d=1;d<=n;d++){var k=st.mon+'-'+p2(d),c=by[k];o+=c?'<button type="button" data-d="'+k+'" aria-pressed="'+(st.day===k)+'" aria-label="'+dm(k)+', є події">'+d+'<em>'+[...c].slice(0,3).map(function(x){return '<i style="background:'+CAT[x]+'"></i>'}).join('')+'</em></button>':'<span>'+d+'</span>'}
+    $('cal').innerHTML=o+'</div>';
+    $('mp').onclick=function(){st.mon=mons[i-1];cal();($('mp').disabled?$('mn'):$('mp')).focus()};$('mn').onclick=function(){st.mon=mons[i+1];cal();($('mn').disabled?$('mp'):$('mn')).focus()};
+    $('cal').querySelectorAll('[data-d]').forEach(function(b){b.onclick=function(){st.day=st.day===b.dataset.d?'':b.dataset.d;st.n=STEP;all();var q=$('cal').querySelector('[data-d="'+b.dataset.d+'"]');if(q)q.focus()}});
+  }
+  function flt(){
+    $('flt').innerHTML=[''].concat(Object.keys(CAT)).map(function(c){var n=EV.filter(function(e){return pass(e,true)&&(!c||e.c===c)}).length;return '<button type="button" data-c="'+c+'" aria-pressed="'+(st.cat===c)+'">'+(c?'<i style="background:'+CAT[c]+'"></i>':'')+(c||'Усі')+' <small>'+n+'</small></button>'}).join('');
+    $('flt').querySelectorAll('button').forEach(function(b){b.onclick=function(){st.cat=b.dataset.c;st.day='';st.n=STEP;all();$('flt').querySelector('[data-c="'+st.cat+'"]').focus({preventScroll:true})}});
+  }
+  function all(){flt();cal();list()}
+  $('onl').onchange=function(){st.on=this.checked;st.day='';st.n=STEP;all()};
+  // афіша веде до свого дня в розкладі
+  document.querySelectorAll('.bill a').forEach(function(a){a.onclick=function(ev){ev.preventDefault();var d=a.getAttribute('href').slice(3);st.cat='';st.on=false;$('onl').checked=false;st.day=d;st.mon=d.slice(0,7);all();$('schedule').scrollIntoView()}});
+  $('sub').onsubmit=function(ev){ev.preventDefault();$('subm').textContent='Це макет: підписка поки не надсилається.'};
+  all();
+})();
+SHELL();
+</script>
+</body>
+</html>
