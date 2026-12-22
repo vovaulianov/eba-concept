@@ -233,7 +233,9 @@ footer .legal{margin-top:40px;font-size:12px;color:rgba(255,255,255,.55);display
 footer .fl2{display:flex;gap:20px;flex:none;white-space:nowrap}
 footer .fl2 a:hover{color:#fff}
 
+@media(max-width:1240px){nav a.l{display:none}nav .btn{margin-left:auto}.burger{display:block}.menu{padding-left:40px;padding-right:40px}}
 @media(max-width:900px){
+ .menu{padding-left:20px;padding-right:20px}
  footer .legal{flex-direction:column;gap:16px}
  .hero{height:auto}.hero .hg{grid-template-columns:1fr}.hero h1{white-space:normal}.poster{min-height:260px}.poster .r span{font-size:11.5px;padding:.5em .55em}.ep{display:none}
  .g,.duo,.cols4,.off .five,.vid,footer .offs,.cards,.cal .day{grid-template-columns:1fr}
@@ -514,7 +516,7 @@ window.REG=[
 /* Спільне для всіх сторінок: іконки, шапка, футер, поява блоків */
 var E=window.EBA,h=window.$h;
 // сторінки, які вже зверстано; решта пунктів меню поки без посилань
-var PAGES={'Про нас':'about.html','Захист бізнесу':'advocacy.html','Події':'events.html','Розвиток':'development.html','Малий бізнес':'small-business.html','Дослідження':'research.html','Офіси':'offices.html','Членам':'members.html'};
+var PAGES={'Про нас':'about.html','Захист бізнесу':'advocacy.html','Події':'events.html','Розвиток':'development.html','Малий бізнес':'small-business.html','Дослідження':'research.html','Офіси':'offices.html','Членам':'members.html','Star Awards':'star-awards.html'};
 function link(n){return PAGES[n]?` href="${PAGES[n]}"`:''}
 var EYE='<span class="ico"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></svg></span>';
 var SEARCH='<span class="ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg></span>';
@@ -529,7 +531,7 @@ function HEADER(active){return `<div class="util" id="util"><span>Місто: <b
 <div class="menu" id="menu" hidden>${h(E.nav,n=>`<a class="fl"${link(n)}>${n}</a>`)}${btn('Приєднатися до EBA')}</div>`}
 function FOOTER(){return `<footer><div class="g">
   <div class="span2"><div class="brand big"><span class="logo">EBA</span><span class="desc">European<br>Business<br>Association</span></div></div>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px"><div class="fnav">${h(E.nav.slice(0,4),n=>`<a${link(n)}>${n}</a>`)}</div><div class="fnav">${h(E.nav.slice(4,8),n=>`<a${link(n)}>${n}</a>`)}<a style="color:var(--yel)">Приєднатися до EBA</a></div></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px"><div class="fnav">${h(E.nav.slice(0,4),n=>`<a${link(n)}>${n}</a>`)}</div><div class="fnav">${h(E.nav.slice(4),n=>`<a${link(n)}>${n}</a>`)}<a style="color:var(--yel)">Приєднатися до EBA</a></div></div>
 </div>
 <div class="offs">${h(E.offices,o=>`<div><b>${o.c}</b>${o.a?o.a+'<br>':''}${o.tel}<br>${o.m}</div>`)}</div>
 <div class="legal"><span>Концепт редизайну, не офіційний сайт Асоціації. ${E.legal}</span><span class="fl2">${h(E.footLinks,l=>`<a>${l}</a>`)}</span></div>
@@ -545,7 +547,7 @@ function SHELL(){
     if(open)menu.style.top=nav.getBoundingClientRect().bottom+'px';bg.querySelector('path').setAttribute('d',open?'M5 5l18 18M23 5L5 23':'M3 9h22M3 19h22')}
   bg.onclick=function(){toggle(menu.hidden)};
   addEventListener('keydown',function(e){if(e.key==='Escape'&&!menu.hidden){toggle(false);bg.focus()}});
-  matchMedia('(min-width:901px)').addEventListener('change',function(e){if(e.matches)toggle(false)});
+  matchMedia('(min-width:1241px)').addEventListener('change',function(e){if(e.matches)toggle(false)});
   function count(el){
     var n=+el.dataset.count,t0=performance.now();
     (function step(t){var k=Math.min(1,(t-t0)/1400);k=1-Math.pow(1-k,3);el.textContent=Math.round(n*k);if(k<1)requestAnimationFrame(step)})(t0);
