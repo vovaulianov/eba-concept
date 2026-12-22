@@ -11,10 +11,11 @@
 <style>
 :root{
   --k:#111111;--w:#ffffff;
-  --blue:#4a6fe6;--sky:#a6d3e4;
+  --navy:#1c2a5c;--blue:#4a6fe6;--sky:#a6d3e4;
   --g1:#4a7a2c;--g2:#b7d96b;
   --bord:#5b1e36;--red:#c8482c;--rose:#f39478;
   --line:rgba(17,17,17,.14);--mute:rgba(17,17,17,.58);
+  --h:clamp(38px,4.5vw,66px); /* єдиний розмір головних заголовків */
   --ease:cubic-bezier(.2,.7,.2,1)
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -25,6 +26,7 @@ ul{list-style:none}
 img{display:block;max-width:100%}
 .fl{font-family:"Commissioner",sans-serif;font-variation-settings:"FLAR" 100;font-weight:500;letter-spacing:-.01em}
 .logo{font-family:"Commissioner",sans-serif;font-variation-settings:"FLAR" 100;font-weight:600;letter-spacing:.06em;line-height:1}
+.ttl{font-size:var(--h);line-height:1.02}
 .concept{background:#111;color:#fff;font-size:12px;padding:7px 40px;display:flex;gap:20px}
 .concept span{opacity:.6}.concept a{margin-left:auto}.concept a+a{margin-left:0}
 .g{display:grid;grid-template-columns:1fr 3fr 2fr;gap:32px}
@@ -53,6 +55,13 @@ img{display:block;max-width:100%}
 .pager b{color:var(--k);font-weight:500}
 .ph{background:repeating-linear-gradient(135deg,rgba(17,17,17,.06) 0 1px,transparent 1px 9px),#eef1f4;position:relative;overflow:hidden}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* фото: кольорові, але зведені до одного тону: трохи менше насиченості, тіні йдуть у темно-синій, світла злегка холодніші */
+.ph,.bust,.brd .pt,.av{position:relative;isolation:isolate}
+.ph img,.bust img,.brd .pt img,.av img{filter:saturate(.8) contrast(1.03) brightness(1.03)}
+:is(.ph,.bust,.brd .pt,.av):has(img)::before,:is(.ph,.bust,.brd .pt,.av):has(img)::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none}
+:is(.ph,.bust,.brd .pt,.av)::before{background:#6f9fc4;mix-blend-mode:color;opacity:.2}
+:is(.ph,.bust,.brd .pt,.av)::after{background:var(--navy);mix-blend-mode:lighten;opacity:.6}
 
 /* поява при скролі */
 .rv{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
@@ -86,7 +95,7 @@ nav a.l.on:after{transform:none}
 .hero{padding:28px 40px 24px;height:calc(100vh - var(--hh,126px));min-height:600px}
 .hero .hg{display:grid;grid-template-columns:2.7fr 1fr;gap:48px;height:100%}
 .hero .lead{display:flex;flex-direction:column;min-height:0}
-.hero h1{font-size:clamp(36px,4.5vw,66px);line-height:1.02;margin:18px 0 26px;white-space:nowrap}
+.hero h1{font-size:var(--h);line-height:1.02;margin:18px 0 26px;white-space:nowrap}
 .poster{flex:1;min-height:0;display:grid;grid-template-columns:1.55fr 1fr;container-type:size;overflow:hidden}
 .poster>div{padding:5cqh 4.5cqh;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;min-width:0}
 .poster .l{background:var(--blue);color:var(--sky)}
@@ -140,14 +149,14 @@ nav a.l.on:after{transform:none}
 .map .pin{position:absolute;z-index:3;width:12px;height:12px;border-radius:50%;background:#fff}
 .map .pin:after{content:"";position:absolute;inset:-9px;border-radius:50%;border:1px solid #fff;animation:pulse 2.6s var(--ease) infinite}
 @keyframes pulse{0%{transform:scale(.4);opacity:1}100%{transform:scale(1.6);opacity:0}}
-.map h2{font-size:56px;line-height:1.02;max-width:13ch}
+.map h2{font-size:var(--h);line-height:1.02;max-width:13ch}
 .map .btn{background:var(--g2);color:var(--k)}
 .map .btn:hover{background:#fff}
 .map .g{position:relative;z-index:4;width:100%}
 
 /* 5 приєднання */
 .join{background:var(--bord);color:var(--rose);border:0;padding-top:110px;padding-bottom:110px}
-.join h2{font-size:64px;line-height:1.04;max-width:20ch}
+.join h2{font-size:var(--h);line-height:1.02;max-width:20ch}
 .join h2 span{opacity:.25;transition:opacity .25s linear}
 .join .btn{background:var(--rose);color:var(--k)}
 .join .btn:hover{background:#fff}
@@ -176,7 +185,7 @@ nav a.l.on:after{transform:none}
 .cols4{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
 .cols4 a{display:block}
 .bust{width:150px;height:172px;overflow:hidden;-webkit-mask:linear-gradient(#000 58%,transparent);mask:linear-gradient(#000 58%,transparent)}
-.bust img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;filter:grayscale(1) contrast(1.03);transition:transform .6s var(--ease)}
+.bust img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;transition:transform .6s var(--ease)}
 .cols4 a:hover .bust img{transform:scale(1.04)}
 .cols4 .txt{margin-top:-18px;position:relative}
 .cols4 h3{font-size:21px;line-height:1.2;margin-top:12px;transition:color .2s}
@@ -207,7 +216,7 @@ nav a.l.on:after{transform:none}
 
 /* 14 телеграм */
 .tg{background:var(--blue);color:#fff;border:0}
-.tg h2{font-size:38px;line-height:1.08;max-width:22ch}
+.tg h2{font-size:var(--h);line-height:1.02;max-width:22ch}
 .tg .n{font-size:84px;line-height:.9}
 .tg .btn{background:#fff;color:var(--k)}
 .tg .btn:hover{background:var(--k);color:#fff}
@@ -230,7 +239,7 @@ footer .fl2 a:hover{color:#fff}
  .feat li a{grid-template-columns:1fr 40px}.feat .arr{grid-column:2;grid-row:1;width:36px;height:36px}.feat li a>div{grid-column:1}
  .span2{grid-column:auto}
  nav a.l{display:none}
- .hero h1,.map h2,.join h2{font-size:38px}.co .n{font-size:120px}
+ .co .n{font-size:120px}
  .tbl li a{grid-template-columns:1fr;gap:6px}
  .sec,.hero,nav,.util,footer{padding-left:20px;padding-right:20px}
  .off{margin:0 20px}.off .five{gap:56px}
@@ -358,7 +367,7 @@ window.EBA = {
 /* Спільне для всіх сторінок: іконки, шапка, футер, поява блоків */
 var E=window.EBA,h=window.$h;
 // сторінки, які вже зверстано; решта пунктів меню поки без посилань
-var PAGES={'Про нас':'about.html','Події':'events.html'};
+var PAGES={'Про нас':'about.html','Захист бізнесу':'advocacy.html','Події':'events.html'};
 function link(n){return PAGES[n]?` href="${PAGES[n]}"`:''}
 var EYE='<span class="ico"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></svg></span>';
 var SEARCH='<span class="ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg></span>';
@@ -403,7 +412,7 @@ function SHELL(){
 <script>
 var TC={'Успіхи':'var(--g1)','Прогреси':'var(--blue)','Листи':'var(--bord)','Зустрічі':'var(--red)'};
 var EP=[['var(--bord)','var(--rose)','var(--bord)','Код<br>ресурсу'],['var(--blue)','var(--sky)','var(--blue)','URC<br>2027'],['var(--g1)','var(--g2)','var(--g1)','Інно-<br>вації'],['var(--red)','var(--rose)','var(--k)','Регіони<br>в дії'],['var(--k)','var(--sky)','var(--k)','Тиждень<br>з AI']];
-var VC=[['var(--g1)','var(--g2)','Друге життя ресурсів'],['var(--blue)','var(--sky)','Фінансові інструменти'],['var(--bord)','var(--rose)','ESG під час війни'],['var(--sky)','var(--blue)','ESG-ризики']];
+var VC=[['var(--navy)','var(--sky)','Друге життя ресурсів'],['var(--sky)','var(--navy)','Фінансові інструменти'],['var(--navy)','var(--sky)','ESG під час війни'],['var(--sky)','var(--navy)','ESG-ризики']];
 var co=E.logos.slice(0,8), days=E.cal.filter(d=>d.items.length);
 
 document.getElementById('app').innerHTML=`
@@ -418,7 +427,7 @@ ${HEADER()}
     <p style="margin-top:18px"><a class="more">Усі новини Асоціації →</a></p></div>
 </div></section>
 
-<section class="sec feat"><div class="g rv" style="margin-bottom:32px"><div class="meta"><h2>Основні заходи</h2></div><h2 class="fl span2" style="font-size:44px;line-height:1.05">Не пропустіть основні заходи в EBA</h2></div>
+<section class="sec feat"><div class="g rv" style="margin-bottom:32px"><div class="meta"><h2>Основні заходи</h2></div><h2 class="fl span2 ttl">Не пропустіть основні заходи в EBA</h2></div>
   <ul class="rv">${h(E.featured,(e,i)=>`<li><a title="Зареєструватися"><div><div class="date fl">${e.d}</div><span class="sub">Початок ${e.time}</span></div>
     <div><span class="cat">${e.cat}</span><h3>${e.t}</h3></div>
     <div class="place">${e.place}</div><div class="ep" style="background:${EP[i][0]};color:${EP[i][1]}"><b class="fl">${EP[i][3]}</b><span style="background:${EP[i][1]};color:${EP[i][2]}">${e.dl} · ${e.time}</span></div>${ARR}</a></li>`)}</ul>
@@ -461,7 +470,7 @@ ${HEADER()}
   <div class="cols4 rv">${h(E.columns,c=>`<a><div class="bust">${img(c.img,c.a)}</div><div class="txt"><span class="chip" style="background:#fff;margin-left:72px"><span>${c.a}</span></span><h3 class="fl">${c.t}</h3></div></a>`)}</div>
 </section>
 
-<section class="sec"><div class="g rv" style="margin-bottom:24px"><div class="meta"><h2>Новини Захисту бізнесу</h2><a>Дивитися всі →</a></div>
+<section class="sec"><div class="g rv" style="margin-bottom:24px"><div class="meta"><h2>Новини Захисту бізнесу</h2><a href="advocacy.html#diary">Дивитися всі →</a></div>
   <div class="pills span2"><a class="on"><span>Усі</span></a>${h(E.protectTabs,t=>`<a><span>${t}</span></a>`)}</div></div>
   <ul class="tbl rv">${h(E.protect,p=>`<li><a><span class="tag">${p.d}</span><span>${p.com}</span><span class="chip"><i style="background:${TC[p.type]}"></i><span>${p.type}</span></span><b>${p.t}</b></a></li>`)}</ul>
   <div class="pager"><b>1</b><a>2</a><a>3</a><a>4</a><a>Наступна →</a></div>

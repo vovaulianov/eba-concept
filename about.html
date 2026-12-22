@@ -11,10 +11,11 @@
 <style>
 :root{
   --k:#111111;--w:#ffffff;
-  --blue:#4a6fe6;--sky:#a6d3e4;
+  --navy:#1c2a5c;--blue:#4a6fe6;--sky:#a6d3e4;
   --g1:#4a7a2c;--g2:#b7d96b;
   --bord:#5b1e36;--red:#c8482c;--rose:#f39478;
   --line:rgba(17,17,17,.14);--mute:rgba(17,17,17,.58);
+  --h:clamp(38px,4.5vw,66px); /* єдиний розмір головних заголовків */
   --ease:cubic-bezier(.2,.7,.2,1)
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -25,6 +26,7 @@ ul{list-style:none}
 img{display:block;max-width:100%}
 .fl{font-family:"Commissioner",sans-serif;font-variation-settings:"FLAR" 100;font-weight:500;letter-spacing:-.01em}
 .logo{font-family:"Commissioner",sans-serif;font-variation-settings:"FLAR" 100;font-weight:600;letter-spacing:.06em;line-height:1}
+.ttl{font-size:var(--h);line-height:1.02}
 .concept{background:#111;color:#fff;font-size:12px;padding:7px 40px;display:flex;gap:20px}
 .concept span{opacity:.6}.concept a{margin-left:auto}.concept a+a{margin-left:0}
 .g{display:grid;grid-template-columns:1fr 3fr 2fr;gap:32px}
@@ -53,6 +55,13 @@ img{display:block;max-width:100%}
 .pager b{color:var(--k);font-weight:500}
 .ph{background:repeating-linear-gradient(135deg,rgba(17,17,17,.06) 0 1px,transparent 1px 9px),#eef1f4;position:relative;overflow:hidden}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* фото: кольорові, але зведені до одного тону: трохи менше насиченості, тіні йдуть у темно-синій, світла злегка холодніші */
+.ph,.bust,.brd .pt,.av{position:relative;isolation:isolate}
+.ph img,.bust img,.brd .pt img,.av img{filter:saturate(.8) contrast(1.03) brightness(1.03)}
+:is(.ph,.bust,.brd .pt,.av):has(img)::before,:is(.ph,.bust,.brd .pt,.av):has(img)::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none}
+:is(.ph,.bust,.brd .pt,.av)::before{background:#6f9fc4;mix-blend-mode:color;opacity:.2}
+:is(.ph,.bust,.brd .pt,.av)::after{background:var(--navy);mix-blend-mode:lighten;opacity:.6}
 
 /* поява при скролі */
 .rv{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
@@ -86,7 +95,7 @@ nav a.l.on:after{transform:none}
 .hero{padding:28px 40px 24px;height:calc(100vh - var(--hh,126px));min-height:600px}
 .hero .hg{display:grid;grid-template-columns:2.7fr 1fr;gap:48px;height:100%}
 .hero .lead{display:flex;flex-direction:column;min-height:0}
-.hero h1{font-size:clamp(36px,4.5vw,66px);line-height:1.02;margin:18px 0 26px;white-space:nowrap}
+.hero h1{font-size:var(--h);line-height:1.02;margin:18px 0 26px;white-space:nowrap}
 .poster{flex:1;min-height:0;display:grid;grid-template-columns:1.55fr 1fr;container-type:size;overflow:hidden}
 .poster>div{padding:5cqh 4.5cqh;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;min-width:0}
 .poster .l{background:var(--blue);color:var(--sky)}
@@ -140,14 +149,14 @@ nav a.l.on:after{transform:none}
 .map .pin{position:absolute;z-index:3;width:12px;height:12px;border-radius:50%;background:#fff}
 .map .pin:after{content:"";position:absolute;inset:-9px;border-radius:50%;border:1px solid #fff;animation:pulse 2.6s var(--ease) infinite}
 @keyframes pulse{0%{transform:scale(.4);opacity:1}100%{transform:scale(1.6);opacity:0}}
-.map h2{font-size:56px;line-height:1.02;max-width:13ch}
+.map h2{font-size:var(--h);line-height:1.02;max-width:13ch}
 .map .btn{background:var(--g2);color:var(--k)}
 .map .btn:hover{background:#fff}
 .map .g{position:relative;z-index:4;width:100%}
 
 /* 5 приєднання */
 .join{background:var(--bord);color:var(--rose);border:0;padding-top:110px;padding-bottom:110px}
-.join h2{font-size:64px;line-height:1.04;max-width:20ch}
+.join h2{font-size:var(--h);line-height:1.02;max-width:20ch}
 .join h2 span{opacity:.25;transition:opacity .25s linear}
 .join .btn{background:var(--rose);color:var(--k)}
 .join .btn:hover{background:#fff}
@@ -176,7 +185,7 @@ nav a.l.on:after{transform:none}
 .cols4{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
 .cols4 a{display:block}
 .bust{width:150px;height:172px;overflow:hidden;-webkit-mask:linear-gradient(#000 58%,transparent);mask:linear-gradient(#000 58%,transparent)}
-.bust img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;filter:grayscale(1) contrast(1.03);transition:transform .6s var(--ease)}
+.bust img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;transition:transform .6s var(--ease)}
 .cols4 a:hover .bust img{transform:scale(1.04)}
 .cols4 .txt{margin-top:-18px;position:relative}
 .cols4 h3{font-size:21px;line-height:1.2;margin-top:12px;transition:color .2s}
@@ -207,7 +216,7 @@ nav a.l.on:after{transform:none}
 
 /* 14 телеграм */
 .tg{background:var(--blue);color:#fff;border:0}
-.tg h2{font-size:38px;line-height:1.08;max-width:22ch}
+.tg h2{font-size:var(--h);line-height:1.02;max-width:22ch}
 .tg .n{font-size:84px;line-height:.9}
 .tg .btn{background:#fff;color:var(--k)}
 .tg .btn:hover{background:var(--k);color:#fff}
@@ -230,7 +239,7 @@ footer .fl2 a:hover{color:#fff}
  .feat li a{grid-template-columns:1fr 40px}.feat .arr{grid-column:2;grid-row:1;width:36px;height:36px}.feat li a>div{grid-column:1}
  .span2{grid-column:auto}
  nav a.l{display:none}
- .hero h1,.map h2,.join h2{font-size:38px}.co .n{font-size:120px}
+ .co .n{font-size:120px}
  .tbl li a{grid-template-columns:1fr;gap:6px}
  .sec,.hero,nav,.util,footer{padding-left:20px;padding-right:20px}
  .off{margin:0 20px}.off .five{gap:56px}
@@ -250,7 +259,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 [id]{scroll-margin-top:66px}
 .top{padding:44px 40px 40px}
-.top h1{font-size:clamp(46px,8.3vw,124px);line-height:.92;margin:0 0 40px -.04em}
+.top h1{font-size:var(--h);line-height:1.02;margin:0 0 28px}
 .top .hd{display:grid;grid-template-columns:2fr 1fr;gap:48px;align-items:end;margin-bottom:32px}
 .top .hd p{font-size:17px;line-height:1.45;max-width:36ch}
 .film{display:grid;grid-template-columns:2fr 1fr;min-height:360px}
@@ -272,19 +281,19 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .about h3+ul{margin-top:14px}
 
 /* цінності */
-.val{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.val>*{padding:24px 26px 28px;min-height:400px;display:flex;flex-direction:column}
+.vs{background:var(--navy);color:var(--sky);border:0}
+.val{display:grid;grid-template-columns:repeat(3,1fr);gap:56px 32px;margin-top:44px}
+.val>*{border-top:2px solid var(--sky);padding-top:18px;display:flex;flex-direction:column}
 .val h3{font-size:33px;line-height:1.02;font-weight:600;margin-bottom:14px}
 .val p{font-size:16px;line-height:1.38;font-weight:500;color:#fff}
-.val ul{margin-top:auto;padding-top:28px;font-size:14px;line-height:1.4}
-.val li{padding:7px 0;border-top:1px solid color-mix(in srgb,currentColor 35%,transparent)}
-.val .dk p{color:var(--k)}
-.val .btn{margin-top:auto;align-self:flex-start;background:var(--k)}.val .btn:hover{background:var(--blue)}
+.val ul{margin-top:24px;font-size:14px;line-height:1.4}
+.val li{padding:7px 0;border-top:1px solid color-mix(in srgb,currentColor 30%,transparent)}
+.val .btn{margin-top:24px;align-self:flex-start;background:var(--sky);color:var(--navy)}.val .btn:hover{background:#fff}
 
 /* правління: портрети друкуються одним кольором */
 .brd{display:grid;grid-template-columns:repeat(5,1fr);gap:28px 16px}
 .brd .pt{aspect-ratio:1;background:var(--sky);overflow:hidden}
-.brd .pt img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;filter:grayscale(1) brightness(1.18);mix-blend-mode:multiply;transition:transform .7s var(--ease)}
+.brd .pt img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;transition:transform .7s var(--ease)}
 .brd li:hover .pt img{transform:scale(1.04)}
 .brd .one{grid-column:span 2;grid-row:span 2;display:flex;flex-direction:column}
 .brd .one .pt{flex:1;aspect-ratio:auto;min-height:0;position:relative}
@@ -292,16 +301,16 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .brd h3{font-size:19px;line-height:1.12;margin-top:12px}
 .brd .one h3{font-size:38px;line-height:1;margin-top:16px}
 .brd p{font-size:13px;line-height:1.4;color:var(--mute);margin-top:5px}
-.brd .note{background:var(--g2);padding:16px 18px;display:flex;align-items:flex-end;aspect-ratio:1;align-self:start}
+.brd .note{background:var(--sky);padding:16px 18px;display:flex;align-items:flex-end;aspect-ratio:1;align-self:start}
 .brd .note p{color:var(--k);font-size:14px;margin:0}
 
 /* президенти на осі часу */
 .prs{background:var(--bord);color:var(--rose);border:0}
-.prs h2{font-size:clamp(38px,5vw,72px);line-height:1;margin-bottom:44px}
+.prs h2{font-size:var(--h);line-height:1.02;margin-bottom:44px}
 .prs li{display:grid;grid-template-columns:52px 250px 1fr;gap:16px;align-items:center;border-top:1px solid rgba(243,148,120,.3);padding:9px 0}
 .prs li:last-child{border-bottom:1px solid rgba(243,148,120,.3)}
 .prs .av{width:52px;height:52px;background:var(--rose);overflow:hidden}
-.prs .av img{width:100%;height:100%;object-fit:cover;object-position:50% 15%;filter:grayscale(1) brightness(1.35);mix-blend-mode:multiply}
+.prs .av img{width:100%;height:100%;object-fit:cover;object-position:50% 15%}
 .prs b{display:block;font-size:18px;line-height:1.15;color:#fff}
 .prs small{font-size:13px}
 .prs .ax{position:relative;height:34px}
@@ -315,7 +324,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .tabs button:hover{border-color:var(--k)}
 .tabs button[aria-pressed=true]{background:var(--k);color:#fff;border-color:var(--k)}
 .tabs small{font-size:12px;opacity:.6;margin-left:4px}
-.ttl{font-size:clamp(38px,5vw,72px);line-height:1;margin-bottom:28px}
+.ttl{margin-bottom:28px}
 .tm{display:grid;grid-template-columns:repeat(6,1fr);gap:32px 16px}
 .tm .bust{width:100%;height:auto;aspect-ratio:1}
 .tm h3{font-size:18px;line-height:1.12;margin-top:-8px;position:relative}
@@ -325,10 +334,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* кар'єра */
 .job{background:var(--sky);border:0}
 .job .two{display:grid;grid-template-columns:1fr 1fr;gap:64px}
-.job h2{font-size:clamp(38px,5vw,72px);line-height:1;margin-bottom:24px}
+.job h2{font-size:var(--h);line-height:1.02;margin-bottom:24px}
 .job .two>div>p{font-size:16px;margin-bottom:14px;max-width:54ch}
 .job details{border-top:1px solid var(--line)}
-.vac{display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center;background:var(--blue);color:#fff;padding:22px 26px;margin-top:48px}
+.vac{display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center;background:var(--navy);color:#fff;padding:22px 26px;margin-top:48px}
 .vac .d{font-size:44px;line-height:.9;font-weight:600;color:var(--sky)}
 .vac b{font-size:20px;font-weight:500;line-height:1.25}
 .vac .btn{background:#fff;color:var(--k)}.vac .btn:hover{background:var(--k);color:#fff}
@@ -355,15 +364,15 @@ details[open]{padding-bottom:14px}
 .faq .to{margin-top:20px;font-size:14px}.faq .to a{border-bottom:1px solid currentColor}
 .faq details:last-of-type{border-bottom:1px solid var(--line)}.faq details{border-top:1px solid var(--line)}
 .off{margin-bottom:40px}
-.off h2{font-size:clamp(38px,5vw,72px);line-height:1;margin-bottom:44px}
+.off h2{font-size:var(--h);line-height:1.02;margin-bottom:44px}
 .off .note{margin-top:40px;font-size:13px}
 .off a:hover{text-decoration:underline}
 
 @media(max-width:900px){
- .top{padding:24px 20px 32px}.top h1{font-size:13.4vw;margin-bottom:24px}.top .hd{grid-template-columns:1fr;gap:20px}
+ .top{padding:24px 20px 32px}.top h1{margin-bottom:24px}.top .hd{grid-template-columns:1fr;gap:20px}
  .film{grid-template-columns:1fr}.film .a{min-height:240px;padding:20px}.film .b{padding:20px;flex-direction:row;align-items:center}.film i{width:72px;height:72px;align-self:center}.film i:after{border-left-width:18px;border-top-width:11px;border-bottom-width:11px;margin-left:5px}
  .about .big{font-size:22px}.about ul{grid-template-columns:1fr}
- .val{grid-template-columns:1fr;gap:12px}.val>*{min-height:320px;padding:20px}
+ .val{grid-template-columns:1fr;gap:44px}
  .brd,.tm,.tm.few{grid-template-columns:1fr 1fr;gap:28px 12px}.brd .one{grid-row:auto}.brd .one .pt{flex:none;aspect-ratio:1}
  .brd .note{aspect-ratio:auto;grid-column:1/-1}.tm.few h3{font-size:18px}
  .prs li{grid-template-columns:52px 1fr;gap:10px 14px;padding:14px 0}.prs .ax{grid-column:1/-1;height:40px}.prs .ax span{bottom:22px}.prs .ax em{left:0!important;right:auto!important;top:22px;line-height:18px}
@@ -490,7 +499,7 @@ window.FAQ=[{"t": "Членство", "q": [["Чому варто вступат
 /* Спільне для всіх сторінок: іконки, шапка, футер, поява блоків */
 var E=window.EBA,h=window.$h;
 // сторінки, які вже зверстано; решта пунктів меню поки без посилань
-var PAGES={'Про нас':'about.html','Події':'events.html'};
+var PAGES={'Про нас':'about.html','Захист бізнесу':'advocacy.html','Події':'events.html'};
 function link(n){return PAGES[n]?` href="${PAGES[n]}"`:''}
 var EYE='<span class="ico"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></svg></span>';
 var SEARCH='<span class="ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg></span>';
@@ -536,13 +545,13 @@ function SHELL(){
 var U='https://eba.com.ua/wp-content/uploads/';
 var PLUS='<svg viewBox="0 0 20 20"><path d="M2 10h16"/><path class="v" d="M10 2v16"/></svg>';
 var ACT=['Захист інтересів іноземних та вітчизняних інвесторів на найвищому державному рівні','Сприяння співпраці компаній-членів і налагодження тісних контактів між ними','Допомога підприємствам у розвитку на українському ринку, включаючи можливості PR','Забезпечення компаній-членів комплексною інформацією про те, що відбувається в країні та її регуляторному полі'];
-// [назва, теза, пункти, тло, колір, світле тло]
+// [назва, теза, пункти]
 var VAL=[
- ['Турбота про наших членів','Ми допомагаємо голосу бізнесу звучати ще гучніше в Україні',['Захист як колективних, так і індивідуальних інтересів членських компаній','Діалог найвищого рівня з представниками влади','Якісні події та зустрічі, в тому числі і в регіонах','Ефективні комунікації','B2B підтримка','Нетворкінг'],'--blue','--sky'],
- ['Глобальний підхід','Ми розкриваємо Україну світові як привабливе місце для ведення бізнесу',['Сприяння міжнародній співпраці та партнерству','Широке медіа охоплення','Просування українського експорту в рамках топових світових подій'],'--sky','--blue',1],
- ['Сприяння сталому розвитку','Ми створюємо, просуваємо, впроваджуємо та підтримуємо проєкти зі сталого розвитку',['Агро Варта','UNLIMIT Ukraine (підтримка малого бізнесу)','Різноманіття та інклюзія'],'--g1','--g2'],
- ['Майстерня знань','Ми створюємо можливості для професійної освіти',['Освітні програми для співробітників членських компаній','Надихаючі лекції з визнаними експертами та лідерами думок','Програми для формування навичок майбутнього'],'--rose','--bord',1],
- ['Потужний бренд роботодавця','У нас працюють найкращі таланти, аби надавати сервіс найвищого рівня для мемберів',['Планування розвитку персоналу та підвищення кваліфікації','Цікаві комунікаційні кампанії'],'--bord','--rose']
+ ['Турбота про наших членів','Ми допомагаємо голосу бізнесу звучати ще гучніше в Україні',['Захист як колективних, так і індивідуальних інтересів членських компаній','Діалог найвищого рівня з представниками влади','Якісні події та зустрічі, в тому числі і в регіонах','Ефективні комунікації','B2B підтримка','Нетворкінг']],
+ ['Глобальний підхід','Ми розкриваємо Україну світові як привабливе місце для ведення бізнесу',['Сприяння міжнародній співпраці та партнерству','Широке медіа охоплення','Просування українського експорту в рамках топових світових подій']],
+ ['Сприяння сталому розвитку','Ми створюємо, просуваємо, впроваджуємо та підтримуємо проєкти зі сталого розвитку',['Агро Варта','UNLIMIT Ukraine (підтримка малого бізнесу)','Різноманіття та інклюзія']],
+ ['Майстерня знань','Ми створюємо можливості для професійної освіти',['Освітні програми для співробітників членських компаній','Надихаючі лекції з визнаними експертами та лідерами думок','Програми для формування навичок майбутнього']],
+ ['Потужний бренд роботодавця','У нас працюють найкращі таланти, аби надавати сервіс найвищого рівня для мемберів',['Планування розвитку персоналу та підвищення кваліфікації','Цікаві комунікаційні кампанії']]
 ];
 var BRD=[
  ['Хокан Йюде','Президент Асоціації','Scania Ukraine','2023/11/Scania-2-scaled-e1700241173503.jpg'],
@@ -571,7 +580,7 @@ var JOB=[
  ['Робота зі студентами та школярами','З 2011 року студенти 3–5 курсів ВУЗів України мають можливість проходити практику в Асоціації. Чверть наших практикантів успішно працює в ЕВА. Якщо ви бажаєте проходити практику в нас, напишіть нам: career@eba.com.ua. Асоціація також має навчальні програми для студентів («Успішний старт») та школярів (Coaching teens project “My future profession”).'],
  ['ЕВА Alumni','Наш девіз: «Один раз в ЕВА, назавжди з ЕВА». З колишніми працівниками ми залишаємось на зв’язку незалежно від географії завдяки платформі ЕВА Alumni. А ще надаємо можливість відвідувати засідання комітетів, загальні зустрічі Асоціації та освітні програми для дорослих та дітей.']
 ];
-var REP=[['2026','Піврічний звіт','--blue','--sky'],['2025','Річний звіт','--sky','--blue'],['2024','Річний звіт','--g1','--g2'],['2023','Річний звіт','--g2','--g1'],['2022','Річний звіт','--bord','--rose'],['2021','Піврічний звіт','--rose','--bord',U+'2022/05/EBA-Annual-Activity-Chart-2021.pdf']];
+var REP=[['2026','Піврічний звіт','--navy','--sky'],['2025','Річний звіт','--sky','--navy'],['2024','Річний звіт','--sky','--navy'],['2023','Річний звіт','--sky','--navy'],['2022','Річний звіт','--sky','--navy'],['2021','Піврічний звіт','--sky','--navy',U+'2022/05/EBA-Annual-Activity-Chart-2021.pdf']];
 var COD=[['Кодекс поведінки','2025/12/EBA_CODE_Conduct_UKR.pdf'],['Кодекс стандартів та етики зв’язків з громадськістю','2025/12/EBA_CODE_PR_UKR.pdf'],['Антикорупційна політика','2025/12/EBA_-Anti-corruption_Policy_UKR.pdf']];
 var ANC=[['Цінності','val'],['Правління','board'],['Команда','team'],['Кар’єра','job'],['Звіти','rep'],['Запитання','faq'],['Контакти','offices']];
 var ext=' target="_blank" rel="noopener"';
@@ -592,10 +601,10 @@ ${HEADER('Про нас')}
  <p>Ми допомагаємо бізнесу охопити всю країну завдяки зв’язкам між офісами, що розташовані в Дніпрі, Києві, Львові, Одесі та Харкові, та активно сприяємо розвитку співробітництва між Україною та ЄС.</p>
  <p>Серед наших переваг – можливості першокласного розвитку вас і ваших співробітників: найкращі тренери та ментори допоможуть розвивати професійні таланти та зростати в кар’єрі.</p></div></div></section>
 
-<section class="sec" id="val"><h2 class="ttl fl rv">Цінності Асоціації</h2><div class="val rv">${h(VAL,v=>`<article class="${v[5]?'dk':''}" style="background:var(${v[3]});color:var(${v[4]})"><h3 class="fl">${v[0]}</h3><p>${v[1]}</p><ul>${h(v[2],x=>`<li>${x}</li>`)}</ul></article>`)}
- <article class="dk" style="background:var(--g2);color:var(--k)"><h3 class="fl">Книга корпоративної культури</h3><p>Ми багато часу приділили тому, щоб сформувати книгу культури Асоціації. Пропонуємо вам ознайомитись з нашими ключовими цінностями, які нас надихають та спонукають до нових прагнень.</p><a class="btn" href="${U}2023/07/EBA_Culture_Book.pdf"${ext}><span>Читати (PDF)</span></a></article></div></section>
+<section class="sec vs" id="val"><h2 class="ttl fl rv">Цінності Асоціації</h2><div class="val rv">${h(VAL,v=>`<article><h3 class="fl">${v[0]}</h3><p>${v[1]}</p><ul>${h(v[2],x=>`<li>${x}</li>`)}</ul></article>`)}
+ <article><h3 class="fl">Книга корпоративної культури</h3><p>Ми багато часу приділили тому, щоб сформувати книгу культури Асоціації. Пропонуємо вам ознайомитись з нашими ключовими цінностями, які нас надихають та спонукають до нових прагнень.</p><a class="btn" href="${U}2023/07/EBA_Culture_Book.pdf"${ext}><span>Читати (PDF)</span></a></article></div></section>
 
-<section class="sec" id="board"><div class="g rv" style="margin-bottom:36px;align-items:end"><h2 class="ttl fl span2" style="margin:0">Правління</h2><p>Несе загальну відповідальність за стратегію. На засіданнях раз на місяць затверджує прийняття нових членів та обговорює інші рішення щодо діяльності Асоціації.</p></div>
+<section class="sec" id="board" style="border:0"><div class="g rv" style="margin-bottom:36px;align-items:end"><h2 class="ttl fl span2" style="margin:0">Правління</h2><p>Несе загальну відповідальність за стратегію. На засіданнях раз на місяць затверджує прийняття нових членів та обговорює інші рішення щодо діяльності Асоціації.</p></div>
  <ul class="brd rv">${h(BRD,(b,i)=>`<li class="${i?'':'one'}"><div class="pt">${img(U+b[3],b[0])}</div><h3 class="fl">${b[0]}</h3><p>${b[1]?b[1]+'<br>':''}${b[2]}</p></li>`)}<li class="note"><p>Вибори Правління та Президента відбуваються на щорічних Загальних зборах членів Асоціації.</p></li></ul></section>
 
 <section class="sec prs"><h2 class="fl rv">Президенти Асоціації</h2><ul class="rv">${h(PRS,p=>`<li><div class="av">${img(U+p[3],p[0])}</div><div><b class="fl">${p[0]}</b><small>${p[1]}</small></div><div class="ax">${bar(p)}</div></li>`)}</ul></section>

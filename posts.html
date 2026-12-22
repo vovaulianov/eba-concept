@@ -96,11 +96,11 @@ summary{cursor:pointer;color:var(--mute)}summary:hover{color:var(--k)}
 </aside>
 <script>
 const $=i=>document.getElementById(i), cv=$('c'), x=cv.getContext('2d');
-const C={blue:['#4a6fe6','Синій'],sky:['#a6d3e4','Блакитний'],g1:['#4a7a2c','Зелений'],g2:['#b7d96b','Салатовий'],bord:['#5b1e36','Бордовий'],red:['#c8482c','Червоний'],rose:['#f39478','Світло-червоний'],w:['#ffffff','Білий'],k:['#111111','Чорний']};
+const C={navy:['#1c2a5c','Темно-синій'],blue:['#4a6fe6','Синій'],sky:['#a6d3e4','Блакитний'],g1:['#4a7a2c','Зелений'],g2:['#b7d96b','Салатовий'],bord:['#5b1e36','Бордовий'],red:['#c8482c','Червоний'],rose:['#f39478','Світло-червоний'],w:['#ffffff','Білий'],k:['#111111','Чорний']};
 const FMT={sq:['Квадрат 1:1',1080,1080],pt:['Пост 4:5',1080,1350],st:['Сторіз 9:16',1080,1920],ls:['Банер 16:9',1920,1080]};
 const LAY={cols:['Колонки','<path d="M0 0h23v28H0z"/><path opacity=".35" d="M23 0h15v28H23z"/>'],rows:['Смуги','<path d="M0 0h38v17H0z"/><path opacity=".35" d="M0 17h38v11H0z"/>'],three:['Три блоки','<path d="M0 0h38v17H0z"/><path opacity=".35" d="M0 17h19v11H0z"/><path opacity=".6" d="M19 17h19v11H19z"/>'],solid:['Суцільний','<path d="M0 0h38v28H0z"/>']};
 // [фон A, текст A, фон B, текст B, фон C, текст C]
-const PAL=[['blue','sky','sky','blue','k','w'],['bord','rose','rose','bord','red','w'],['g1','g2','g2','g1','k','g2'],['red','w','rose','k','bord','rose'],['sky','blue','blue','sky','w','k'],['g2','k','g1','g2','w','k'],['k','sky','sky','k','blue','w'],['w','k','blue','w','sky','k']];
+const PAL=[['blue','sky','sky','blue','k','w'],['bord','rose','rose','bord','red','w'],['g1','g2','g2','g1','k','g2'],['red','w','rose','k','bord','rose'],['sky','blue','blue','sky','w','k'],['g2','k','g1','g2','w','k'],['k','sky','sky','k','blue','w'],['w','k','blue','w','sky','k'],['navy','sky','sky','navy','k','w'],['blue','w','navy','sky','w','sky']];
 const SLOT=['Головний блок','Текст на ньому','Другий блок','Текст на ньому','Третій блок','Текст на ньому'];
 const TPL={
  'Опитування':{title:'Податковий\nІндекс',accent:'2026',cta:'Пройти опитування →',pal:0,lay:'cols'},
