@@ -342,12 +342,16 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 /* питання й підписка */
 .ask{background:var(--g2);border:0;margin:0 40px 40px;padding:48px 40px}
-.ask .two{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+.ask .two{display:grid;grid-template-columns:3fr 2fr;gap:96px}
 .ask h2{font-size:var(--h);line-height:1.02;margin-bottom:20px}
 .ask form{display:flex;gap:8px;margin-top:20px}
 .ask input{flex:1;min-width:0;height:46px;border:1px solid var(--k);border-radius:99px;background:transparent;padding:0 20px;font:inherit;color:var(--k)}
 .ask input::placeholder{color:rgba(17,17,17,.65)}
 .ask button.btn{background:var(--k)}.ask button.btn:hover{background:var(--g1)}
+.ask h3{font-size:15px;font-weight:600;line-height:1.3;padding-top:10px;margin-bottom:20px}
+.ask .who{display:grid;grid-template-columns:104px minmax(0,1fr);gap:18px;align-items:start;font-size:14px}
+.ask .who b{font-size:17px;font-weight:600;line-height:1.2}.ask .who p{margin-top:3px}
+.ask .av{width:104px;height:120px;overflow:hidden}.ask .av img{width:100%;height:100%;object-fit:cover}
 .ask .c a{border-bottom:1px solid currentColor}
 .ask .c a:hover{color:var(--g1)}
 .pt{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -459,7 +463,7 @@ window.EBA = {
     { d: '03.11.2026', t: 'Практичні інструменти YouControl для оцінки ESG-ризиків і підготовки до залучення фінансування' }
   ],
   partnerTabs: ['Офіційні партнери', 'Партнери заходів', 'Партнери розвитку'],
-  tg: { t: 'Користуйтеся Telegram-ботом EBA, аби бути в курсі всіх подій Асоціації', n: '2051', s: 'людей вже використовують наш бот', cta: 'Стартуй в Telegram-боті' },
+  tg: { t: 'Користуйтеся Telegram-ботом EBA, аби бути в курсі всіх подій Асоціації', n: '2053', s: 'людей вже використовують наш бот', cta: 'Стартуй в Telegram-боті' },
   legal: '2026 © Європейська Бізнес Асоціація. При повному або частковому використанні матеріалів посилання на www.eba.com.ua обов’язкове.',
   footLinks: ['Вакансії', 'Політика конфіденційності']
 };
@@ -484,7 +488,7 @@ window.EV=[{"c":"Комітети","t":"ESG в Україні: результа�
 /* Спільне для всіх сторінок: іконки, шапка, футер, поява блоків */
 var E=window.EBA,h=window.$h;
 // сторінки, які вже зверстано; решта пунктів меню поки без посилань
-var PAGES={'Про нас':'about.html','Захист бізнесу':'advocacy.html','Події':'events.html'};
+var PAGES={'Про нас':'about.html','Захист бізнесу':'advocacy.html','Події':'events.html','Розвиток':'development.html'};
 function link(n){return PAGES[n]?` href="${PAGES[n]}"`:''}
 var EYE='<span class="ico"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></svg></span>';
 var SEARCH='<span class="ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg></span>';
@@ -566,8 +570,8 @@ ${HEADER('Події')}
 
 <section class="sec"><div class="g rv" style="align-items:center"><div class="meta"><h2 style="margin:0">Партнери подій</h2></div><div class="pt span2">${h(E.logos.filter(l=>l.id==='ids'||l.id==='cchbc'),lg)}</div></div></section>
 
-<section class="ask"><div class="two rv"><div class="c"><h2 class="fl">Питання щодо подій?</h2><p><b style="font-weight:600">Юлія Мельник</b><br>Заступник директора з корпоративного розвитку</p><p style="margin-top:14px"><a href="tel:+380444960601">044 496 06 01</a><br><a href="mailto:Yuliya.Melnyk@eba.com.ua">Yuliya.Melnyk@eba.com.ua</a></p></div>
- <div><h2 class="fl">Отримуйте анонси на пошту</h2><p>Події, новини, лобіювання, розвиток, медіа.</p><form id="sub"><input type="email" required placeholder="Корпоративний e-mail" aria-label="Корпоративний e-mail" autocomplete="email"><button class="btn"><span>Підписатись</span></button></form><p id="subm" role="status" style="font-size:13px;margin-top:10px"></p></div></div></section>
+<section class="ask"><div class="two rv"><div><h2 class="fl">Отримуйте анонси на&nbsp;пошту</h2><p>Події, новини, лобіювання, розвиток, медіа.</p><form id="sub"><input type="email" required placeholder="Корпоративний e-mail" aria-label="Корпоративний e-mail" autocomplete="email"><button class="btn"><span>Підписатись</span></button></form><p id="subm" role="status" style="font-size:13px;margin-top:10px"></p></div>
+ <div class="c"><h3>Питання щодо подій?</h3><div class="who"><div class="av">${img(U+'2017/08/Yuliya_Melnyk-183x213.jpg','Юлія Мельник')}</div><div><b>Юлія Мельник</b><p>Заступниця директорки з корпоративного розвитку</p><p style="margin-top:10px"><a href="tel:+380444960601">044 496 06 01</a><br><a href="mailto:Yuliya.Melnyk@eba.com.ua">Yuliya.Melnyk@eba.com.ua</a></p></div></div></div></div></section>
 ${FOOTER()}`;
 
 /* ---------- розклад ---------- */

@@ -337,10 +337,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .job h2{font-size:var(--h);line-height:1.02;margin-bottom:24px}
 .job .two>div>p{font-size:16px;margin-bottom:14px;max-width:54ch}
 .job details{border-top:1px solid var(--line)}
-.vac{display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center;background:var(--navy);color:#fff;padding:22px 26px;margin-top:48px}
-.vac .d{font-size:44px;line-height:.9;font-weight:600;color:var(--sky)}
+.vac{display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center;background:#fff;color:var(--k);padding:22px 26px;margin-top:48px}
+.vac .d{font-size:44px;line-height:.9;font-weight:600;color:var(--blue)}
 .vac b{font-size:20px;font-weight:500;line-height:1.25}
-.vac .btn{background:#fff;color:var(--k)}.vac .btn:hover{background:var(--k);color:#fff}
 
 details summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:flex-start;padding:18px 0;font-size:18px;font-weight:500;line-height:1.3;transition:color .2s}
 details summary::-webkit-details-marker{display:none}
@@ -351,11 +350,17 @@ details p{font-size:15px;max-width:68ch;margin-bottom:12px}
 details[open]{padding-bottom:14px}
 
 /* звіти й кодекси */
-.rep{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
-.rep a{aspect-ratio:3/4;padding:16px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .4s var(--ease)}
-.rep a:hover{transform:translateY(-6px)}
-.rep b{font-size:clamp(40px,4.4vw,64px);line-height:.8;font-weight:600;letter-spacing:-.02em}
-.rep span{font-size:14px;font-weight:600;line-height:1.2}
+.rep{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+.rep .cv{background:var(--g1);color:var(--g2);padding:24px 28px 26px;min-height:440px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;overflow:hidden}
+.rep .cv b{font-size:clamp(120px,17.6vw,270px);line-height:.72;font-weight:600;letter-spacing:-.04em;margin-left:-.05em;transition:transform .6s var(--ease)}
+.rep .cv:hover b{transform:translateX(10px)}
+.rep .cv span{font-size:17px;font-weight:600;color:#fff}
+.rep ul{display:flex;flex-direction:column}
+.rep li{flex:1;border-top:1px solid var(--line);display:flex}.rep li:last-child{border-bottom:1px solid var(--line)}
+.rep li a{flex:1;display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px;padding:14px 0;transition:padding .35s var(--ease),color .2s}
+.rep li a:hover{padding-left:12px;color:var(--g1)}
+.rep li b{font-size:44px;line-height:1}
+.rep li span{font-size:14px;color:var(--mute)}
 .cod li a{display:flex;justify-content:space-between;gap:24px;align-items:center;padding:20px 0;border-top:1px solid var(--line);font-size:22px;line-height:1.2;transition:color .2s}
 .cod li:last-child a{border-bottom:1px solid var(--line)}
 .cod li a:hover{color:var(--blue)}
@@ -379,7 +384,7 @@ details[open]{padding-bottom:14px}
  .tabs{flex-wrap:nowrap;overflow-x:auto;margin:0 -20px 28px;padding:2px 20px;scrollbar-width:none}.tabs button{flex:none}
  .job .two{grid-template-columns:minmax(0,1fr);gap:32px}
  .vac{grid-template-columns:1fr;gap:14px;padding:20px}.vac .btn{justify-self:start}
- .rep{grid-template-columns:1fr 1fr;gap:12px}.rep a{aspect-ratio:1}.rep b{font-size:15vw}
+ .rep{grid-template-columns:minmax(0,1fr);gap:20px}.rep .cv{min-height:270px;padding:20px}.rep .cv b{font-size:35vw}.rep li b{font-size:34px}
  .cod li a{font-size:19px}.off{margin-bottom:20px}
 }
 </style>
@@ -473,7 +478,7 @@ window.EBA = {
     { d: '03.11.2026', t: 'Практичні інструменти YouControl для оцінки ESG-ризиків і підготовки до залучення фінансування' }
   ],
   partnerTabs: ['Офіційні партнери', 'Партнери заходів', 'Партнери розвитку'],
-  tg: { t: 'Користуйтеся Telegram-ботом EBA, аби бути в курсі всіх подій Асоціації', n: '2051', s: 'людей вже використовують наш бот', cta: 'Стартуй в Telegram-боті' },
+  tg: { t: 'Користуйтеся Telegram-ботом EBA, аби бути в курсі всіх подій Асоціації', n: '2053', s: 'людей вже використовують наш бот', cta: 'Стартуй в Telegram-боті' },
   legal: '2026 © Європейська Бізнес Асоціація. При повному або частковому використанні матеріалів посилання на www.eba.com.ua обов’язкове.',
   footLinks: ['Вакансії', 'Політика конфіденційності']
 };
@@ -499,7 +504,7 @@ window.FAQ=[{"t": "Членство", "q": [["Чому варто вступат
 /* Спільне для всіх сторінок: іконки, шапка, футер, поява блоків */
 var E=window.EBA,h=window.$h;
 // сторінки, які вже зверстано; решта пунктів меню поки без посилань
-var PAGES={'Про нас':'about.html','Захист бізнесу':'advocacy.html','Події':'events.html'};
+var PAGES={'Про нас':'about.html','Захист бізнесу':'advocacy.html','Події':'events.html','Розвиток':'development.html'};
 function link(n){return PAGES[n]?` href="${PAGES[n]}"`:''}
 var EYE='<span class="ico"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></svg></span>';
 var SEARCH='<span class="ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg></span>';
@@ -580,7 +585,7 @@ var JOB=[
  ['Робота зі студентами та школярами','З 2011 року студенти 3–5 курсів ВУЗів України мають можливість проходити практику в Асоціації. Чверть наших практикантів успішно працює в ЕВА. Якщо ви бажаєте проходити практику в нас, напишіть нам: career@eba.com.ua. Асоціація також має навчальні програми для студентів («Успішний старт») та школярів (Coaching teens project “My future profession”).'],
  ['ЕВА Alumni','Наш девіз: «Один раз в ЕВА, назавжди з ЕВА». З колишніми працівниками ми залишаємось на зв’язку незалежно від географії завдяки платформі ЕВА Alumni. А ще надаємо можливість відвідувати засідання комітетів, загальні зустрічі Асоціації та освітні програми для дорослих та дітей.']
 ];
-var REP=[['2026','Піврічний звіт','--navy','--sky'],['2025','Річний звіт','--sky','--navy'],['2024','Річний звіт','--sky','--navy'],['2023','Річний звіт','--sky','--navy'],['2022','Річний звіт','--sky','--navy'],['2021','Піврічний звіт','--sky','--navy',U+'2022/05/EBA-Annual-Activity-Chart-2021.pdf']];
+var REP=[['2026','Піврічний звіт'],['2025','Річний звіт'],['2024','Річний звіт'],['2023','Річний звіт'],['2022','Річний звіт'],['2021','Піврічний звіт',U+'2022/05/EBA-Annual-Activity-Chart-2021.pdf']];
 var COD=[['Кодекс поведінки','2025/12/EBA_CODE_Conduct_UKR.pdf'],['Кодекс стандартів та етики зв’язків з громадськістю','2025/12/EBA_CODE_PR_UKR.pdf'],['Антикорупційна політика','2025/12/EBA_-Anti-corruption_Policy_UKR.pdf']];
 var ANC=[['Цінності','val'],['Правління','board'],['Команда','team'],['Кар’єра','job'],['Звіти','rep'],['Запитання','faq'],['Контакти','offices']];
 var ext=' target="_blank" rel="noopener"';
@@ -615,7 +620,7 @@ ${HEADER('Про нас')}
  <div>${h(JOB,j=>`<details name="job"><summary>${j[0]}${PLUS}</summary><p>${j[1]}</p></details>`)}</div></div>
  <div class="vac rv"><span class="d fl">11.08</span><b>Координатор/ка з розвитку бізнесу у м. Львів</b>${btn('Переглянути вакансію')}</div></section>
 
-<section class="sec" id="rep" style="border:0"><h2 class="ttl fl rv">Річні звіти</h2><div class="rep rv">${h(REP,r=>`<a style="background:var(${r[2]});color:var(${r[3]})"${r[4]?` href="${r[4]}"${ext}`:''}><b class="fl">${r[0]}</b><span>${r[1]}</span></a>`)}</div></section>
+<section class="sec" id="rep" style="border:0"><h2 class="ttl fl rv">Річні звіти</h2><div class="rep rv"><a class="cv"><span>${REP[0][1]}</span><b class="fl">${REP[0][0]}</b></a><ul>${h(REP.slice(1),r=>`<li><a${r[2]?` href="${r[2]}"${ext}`:''}><b class="fl">${r[0]}</b><span>${r[1]}</span></a></li>`)}</ul></div></section>
 
 <section class="sec cod"><div class="g rv"><div class="meta"><h2>Кодекс роботи</h2><a>Всі кодекси →</a></div><div class="span2"><p>Обов’язковою умовою членства в Європейській Бізнес Асоціації є дотримання трьох документів.</p><ul>${h(COD,c=>`<li><a class="fl" href="${U+c[1]}"${ext}>${c[0]}<small>PDF</small></a></li>`)}</ul></div></div></section>
 
