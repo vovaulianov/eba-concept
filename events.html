@@ -220,7 +220,11 @@ footer .offs{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;margin-to
 footer .offs b{display:block;font-size:14px;font-weight:500;margin-bottom:6px;color:#fff}
 footer .legal{margin-top:40px;font-size:12px;color:rgba(255,255,255,.55);display:flex;gap:24px;justify-content:space-between}
 
+footer .fl2{display:flex;gap:20px;flex:none;white-space:nowrap}
+footer .fl2 a:hover{color:#fff}
+
 @media(max-width:900px){
+ footer .legal{flex-direction:column;gap:16px}
  .hero{height:auto}.hero .hg{grid-template-columns:1fr}.hero h1{white-space:normal}.poster{min-height:260px}.poster .r span{font-size:11.5px;padding:.5em .55em}.ep{display:none}
  .g,.duo,.cols4,.off .five,.vid,footer .offs,.cards,.cal .day{grid-template-columns:1fr}
  .feat li a{grid-template-columns:1fr 40px}.feat .arr{grid-column:2;grid-row:1;width:36px;height:36px}.feat li a>div{grid-column:1}
@@ -472,11 +476,13 @@ window.EV=[{"c":"Комітети","t":"ESG в Україні: результа�
 /* Спільне для всіх сторінок: іконки, шапка, футер, поява блоків */
 var E=window.EBA,h=window.$h;
 // сторінки, які вже зверстано; решта пунктів меню поки без посилань
-var PAGES={'Події':'events.html'};
+var PAGES={'Про нас':'about.html','Події':'events.html'};
 function link(n){return PAGES[n]?` href="${PAGES[n]}"`:''}
 var EYE='<span class="ico"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></svg></span>';
 var SEARCH='<span class="ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg></span>';
 var ARR='<span class="arr"><svg viewBox="0 0 48 48"><path d="M4 24h38M28 9l15 15-15 15"/></svg></span>';
+var W='https://upload.wikimedia.org/wikipedia/commons/';
+var COA=[W+'1/1a/COA_of_Kyiv_Kurovskyi.svg',W+'7/71/Coat_of_arms_of_Kharkiv.svg',W+'7/79/Coat_of_arms_of_Lviv.svg',W+'4/49/Coat_of_Arms_of_Odesa.svg',W+'2/21/Coat_of_arms_of_Dnipro.svg'];
 function img(src,alt){return src?`<img src="${src}" alt="${alt||''}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}
 function lg(l){return `<div class="lg" title="${l.n}">${img(l.src,l.n)}</div>`}
 function btn(t,c){return `<a class="btn ${c||''}"><span>${t}</span></a>`}
@@ -488,7 +494,7 @@ function FOOTER(){return `<footer><div class="g">
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px"><div class="fnav">${h(E.nav.slice(0,4),n=>`<a${link(n)}>${n}</a>`)}</div><div class="fnav">${h(E.nav.slice(4,8),n=>`<a${link(n)}>${n}</a>`)}<a style="color:var(--sky)">Приєднатися до EBA</a></div></div>
 </div>
 <div class="offs">${h(E.offices,o=>`<div><b>${o.c}</b>${o.a?o.a+'<br>':''}${o.tel}<br>${o.m}</div>`)}</div>
-<div class="legal"><span>Концепт редизайну, не офіційний сайт Асоціації. ${E.legal}</span><span>${h(E.footLinks,l=>`<a style="margin-left:20px">${l}</a>`)}</span></div>
+<div class="legal"><span>Концепт редизайну, не офіційний сайт Асоціації. ${E.legal}</span><span class="fl2">${h(E.footLinks,l=>`<a>${l}</a>`)}</span></div>
 </footer>`}
 function SHELL(){
   var calm=matchMedia('(prefers-reduced-motion:reduce)').matches;

@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Про нас — Європейська Бізнес Асоціація</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght,FLAR@300..700,0..100&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --k:#111111;--w:#ffffff;
+  --blue:#4a6fe6;--sky:#a6d3e4;
+  --g1:#4a7a2c;--g2:#b7d96b;
+  --bord:#5b1e36;--red:#c8482c;--rose:#f39478;
+  --line:rgba(17,17,17,.14);--mute:rgba(17,17,17,.58);
+  --ease:cubic-bezier(.2,.7,.2,1)
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Inter",system-ui,sans-serif;background:var(--w);color:var(--k);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none;cursor:pointer}
+ul{list-style:none}
+img{display:block;max-width:100%}
+.fl{font-family:"Commissioner",sans-serif;font-variation-settings:"FLAR" 100;font-weight:500;letter-spacing:-.01em}
+.logo{font-family:"Commissioner",sans-serif;font-variation-settings:"FLAR" 100;font-weight:600;letter-spacing:.06em;line-height:1}
+.concept{background:#111;color:#fff;font-size:12px;padding:7px 40px;display:flex;gap:20px}
+.concept span{opacity:.6}.concept a{margin-left:auto}.concept a+a{margin-left:0}
+.g{display:grid;grid-template-columns:1fr 3fr 2fr;gap:32px}
+.sec{padding:72px 40px;border-top:1px solid var(--line)}
+.meta{font-size:13px}
+.meta h2{font-size:13px;font-weight:500;margin-bottom:6px}
+.meta a,.more{font-size:13px;color:var(--mute);transition:color .2s}
+.meta a:hover,.more:hover{color:var(--blue)}
+.span2{grid-column:span 2}
+.tag{font-size:12px;color:var(--mute)}
+
+/* чіпси й кнопки: текст центрується по висоті великих літер */
+.chip,.btn,.pills a{display:inline-flex;align-items:center;justify-content:center;line-height:1;white-space:nowrap;border-radius:99px}
+.chip>span,.btn>span,.pills a>span{display:block;text-box:trim-both cap alphabetic}
+.chip{height:28px;padding:0 12px;font-size:12px;border:1px solid var(--line);gap:7px}
+.chip i{width:7px;height:7px;border-radius:50%;background:var(--k)}
+.btn{height:46px;padding:0 24px;font-size:14px;background:var(--blue);color:#fff;transition:background .25s,color .25s,transform .25s var(--ease)}
+.btn:hover{background:var(--k)}
+.btn.o{background:transparent;color:inherit;box-shadow:inset 0 0 0 1px currentColor}
+.btn.o:hover{background:var(--k);color:#fff;box-shadow:none}
+.pills{display:flex;gap:6px;flex-wrap:wrap}
+.pills a{height:36px;padding:0 16px;font-size:13px;border:1px solid var(--line);transition:border-color .2s}
+.pills a:hover{border-color:var(--k)}
+.pills a.on{background:var(--k);color:#fff;border-color:var(--k)}
+.pager{display:flex;gap:14px;font-size:13px;color:var(--mute);margin-top:22px}
+.pager b{color:var(--k);font-weight:500}
+.ph{background:repeating-linear-gradient(135deg,rgba(17,17,17,.06) 0 1px,transparent 1px 9px),#eef1f4;position:relative;overflow:hidden}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* поява при скролі */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+/* шапка */
+.util{display:flex;gap:24px;align-items:center;padding:9px 40px;font-size:12px;color:var(--mute);border-bottom:1px solid var(--line)}
+.util .r{margin-left:auto;display:flex;gap:22px;align-items:center}
+.util b{color:var(--k);font-weight:500}
+.util a{transition:color .2s}.util a:hover{color:var(--k)}
+.ico{display:inline-flex;width:18px;height:18px;color:var(--k)}
+.ico svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:flex;align-items:center;gap:24px;padding:16px 40px;font-size:14px;border-bottom:1px solid transparent;transition:border-color .3s,padding .3s}
+nav.stuck{border-color:var(--line);padding-top:10px;padding-bottom:10px}
+.brand{display:flex;align-items:center;gap:9px;margin-right:auto}
+.brand .logo{font-size:44px;letter-spacing:.015em;margin-right:-.015em;text-box:trim-both cap alphabetic}
+.brand .desc{font-size:10.5px;line-height:1.135;font-weight:600;letter-spacing:.08em;text-transform:uppercase;text-box:trim-both cap alphabetic}
+.burger{display:none;width:28px;height:28px;padding:0;border:0;background:none;color:inherit;cursor:pointer}.burger svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2}
+.brand.big{gap:24px}.brand.big .logo{font-size:120px}.brand.big .desc{font-size:28.6px}
+nav a.l{position:relative;padding:4px 0}
+nav a.l:after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+nav a.l:hover:after{transform:scaleX(1)}
+nav .star{color:var(--red)}
+nav a.l.on:after{transform:none}
+.menu{position:fixed;left:0;right:0;bottom:0;z-index:19;background:#fff;padding:20px 20px 32px;display:flex;flex-direction:column;align-items:flex-start;overflow:auto}
+.menu[hidden]{display:none}
+.menu .fl{font-size:32px;line-height:1.1;padding:10px 0;width:100%;border-bottom:1px solid var(--line)}
+.menu .btn{margin-top:24px}
+
+/* 1 новини */
+.hero{padding:28px 40px 24px;height:calc(100vh - var(--hh,126px));min-height:600px}
+.hero .hg{display:grid;grid-template-columns:2.7fr 1fr;gap:48px;height:100%}
+.hero .lead{display:flex;flex-direction:column;min-height:0}
+.hero h1{font-size:clamp(36px,4.5vw,66px);line-height:1.02;margin:18px 0 26px;white-space:nowrap}
+.poster{flex:1;min-height:0;display:grid;grid-template-columns:1.55fr 1fr;container-type:size;overflow:hidden}
+.poster>div{padding:5cqh 4.5cqh;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;min-width:0}
+.poster .l{background:var(--blue);color:var(--sky)}
+.poster .l small{font-size:max(11px,3.2cqh);color:#fff;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.poster .l b{font-size:min(19cqh,8.4cqw);line-height:.92;font-weight:600}
+.poster .r{background:var(--sky);color:var(--blue)}
+.poster .r b{font-size:min(34cqh,15cqw);line-height:.78;font-weight:600;letter-spacing:-.02em}
+.poster .r span{font-size:max(13px,4.4cqh);font-weight:600;color:var(--k);border:2px solid var(--k);padding:.45em .7em;line-height:1}
+.hero .list li a{padding:14px 0;border-top:1px solid var(--line);display:block}
+.hero .list .tag{display:block;margin-bottom:4px}
+.hero .list li:last-child a{border-bottom:1px solid var(--line)}
+.hero .list b{font-weight:500;font-size:15.5px;line-height:1.3;transition:color .2s}
+.hero .list a:hover b{color:var(--blue)}
+
+/* 2 основні заходи */
+.feat{background:var(--sky);border:0;margin-top:40px}
+.feat li a{position:relative;display:grid;grid-template-columns:1fr 2.6fr 2fr 48px;gap:32px;padding:24px 0;border-top:1px solid var(--line);align-items:start;transition:padding .35s var(--ease)}
+.feat li:last-child a{border-bottom:1px solid var(--line)}
+.feat .date{font-size:44px;line-height:1}
+.feat .sub{display:block;font-size:13px;color:var(--mute);margin-top:8px}
+.feat .cat{display:block;font-size:13px;line-height:1;color:var(--mute);text-box:trim-both cap alphabetic}
+.feat h3{font-size:22px;line-height:1.2;font-weight:500;margin-top:12px}
+.feat .place{font-size:14px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:-3px;max-width:210px}
+.feat .arr{width:48px;height:48px;justify-self:end;transition:transform .35s var(--ease)}
+.feat .arr svg{width:100%;height:100%;fill:none;stroke:var(--k);stroke-width:1.6}
+.feat li a:hover{padding-left:12px}
+.feat li a:hover .arr{transform:translateX(8px)}
+
+.ep{position:absolute;right:104px;top:50%;width:172px;height:120px;display:flex;flex-direction:column;opacity:0;pointer-events:none;z-index:3;transform:translateY(-46%) rotate(-2deg) scale(.94);transition:opacity .3s,transform .5s var(--ease);box-shadow:0 16px 30px -16px rgba(0,0,0,.4)}
+.feat li a:hover .ep{opacity:1;transform:translateY(-50%) rotate(-2deg)}
+.ep b{flex:1;padding:12px 13px;font-size:25px;line-height:.95;font-weight:600}
+.ep span{padding:8px 13px;font-size:11px;font-weight:600;line-height:1}
+/* 3 календар */
+.cal .day{display:grid;grid-template-columns:1fr 2fr;gap:24px;padding:20px 0;border-top:1px solid var(--line)}
+.cal .day h4{font-size:26px;line-height:1.1}
+.cal .day p{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:3px 0 9px;font-size:15px}
+.cal .day p span{color:var(--mute)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.cards a{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px;min-height:200px;display:flex;flex-direction:column;justify-content:space-between;transition:background .3s,color .3s}
+.cards .date{font-size:30px;line-height:1;color:var(--blue);transition:color .3s;margin-bottom:8px}
+.cards h4{font-size:15px;font-weight:500;line-height:1.3}
+.cards a:hover{background:var(--blue);color:#fff}
+.cards a:hover .date,.cards a:hover .tag{color:#fff}
+
+/* 4 карта */
+.map{background:#356712;color:var(--g2);border:0;position:relative;overflow:hidden;min-height:480px;display:flex;align-items:flex-end}
+.map .art{position:absolute;right:0;top:0;bottom:0;width:58%;background:var(--g1);isolation:isolate}
+.map .art img{position:absolute;inset:8% 6%;width:88%;height:84%;object-fit:contain;filter:brightness(0) invert(1)}
+.map .art:before{content:"";position:absolute;inset:0;z-index:1;background:var(--g2);mix-blend-mode:multiply}
+.map .art:after{content:"";position:absolute;inset:0;z-index:2;background:radial-gradient(circle,transparent 2.6px,#356712 3px) 0 0/10px 10px}
+.map .pin{position:absolute;z-index:3;width:12px;height:12px;border-radius:50%;background:#fff}
+.map .pin:after{content:"";position:absolute;inset:-9px;border-radius:50%;border:1px solid #fff;animation:pulse 2.6s var(--ease) infinite}
+@keyframes pulse{0%{transform:scale(.4);opacity:1}100%{transform:scale(1.6);opacity:0}}
+.map h2{font-size:56px;line-height:1.02;max-width:13ch}
+.map .btn{background:var(--g2);color:var(--k)}
+.map .btn:hover{background:#fff}
+.map .g{position:relative;z-index:4;width:100%}
+
+/* 5 приєднання */
+.join{background:var(--bord);color:var(--rose);border:0;padding-top:110px;padding-bottom:110px}
+.join h2{font-size:64px;line-height:1.04;max-width:20ch}
+.join h2 span{opacity:.25;transition:opacity .25s linear}
+.join .btn{background:var(--rose);color:var(--k)}
+.join .btn:hover{background:#fff}
+.join .btn.o{background:transparent;color:var(--rose)}
+.join .btn.o:hover{background:var(--rose);color:var(--k)}
+
+/* 6 компанії */
+.co .n{font-size:190px;line-height:.82;color:var(--blue)}
+.marq{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:56px;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marq .tr{display:flex;width:max-content;animation:marq 50s linear infinite}
+.marq:hover .tr{animation-play-state:paused}
+@keyframes marq{to{transform:translateX(-50%)}}
+.lg{flex:none;width:190px;height:96px;display:flex;align-items:center;justify-content:center;padding:22px 30px}
+.lg img{max-width:100%;max-height:100%;object-fit:contain;filter:url(#ink)}
+.logos{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.logos .lg{width:auto;height:110px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+/* 7–8 */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+.duo h2{font-size:13px;font-weight:500;display:flex;justify-content:space-between;margin-bottom:16px}
+.duo li a{display:block;padding:16px 0;border-top:1px solid var(--line)}
+.duo li b{display:block;font-weight:500;font-size:17px;line-height:1.3;margin-top:4px;transition:color .2s}
+.duo li a:hover b{color:var(--blue)}
+
+/* 9 колонки: портрети «під бюст», що розчиняються донизу */
+.cols4{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.cols4 a{display:block}
+.bust{width:150px;height:172px;overflow:hidden;-webkit-mask:linear-gradient(#000 58%,transparent);mask:linear-gradient(#000 58%,transparent)}
+.bust img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;filter:grayscale(1) contrast(1.03);transition:transform .6s var(--ease)}
+.cols4 a:hover .bust img{transform:scale(1.04)}
+.cols4 .txt{margin-top:-18px;position:relative}
+.cols4 h3{font-size:21px;line-height:1.2;margin-top:12px;transition:color .2s}
+.cols4 a:hover h3{color:var(--blue)}
+
+/* 10 захист бізнесу */
+.tbl li a{display:grid;grid-template-columns:100px 1.2fr 110px 3fr;gap:20px;padding:14px 0;border-top:1px solid var(--line);font-size:14px;align-items:center}
+.tbl li:last-child a{border-bottom:1px solid var(--line)}
+.tbl li b{font-weight:500;font-size:16px;line-height:1.3;transition:color .2s}
+.tbl li a:hover b{color:var(--blue)}
+.tbl .chip{justify-self:start}
+
+/* 11 офіси */
+.off{background:var(--g2);border:0;margin:0 40px}
+.off .coa{height:68px;width:auto;margin-bottom:22px}
+.off .five{display:grid;grid-template-columns:repeat(5,1fr);gap:24px}
+.off h3{font-size:40px;line-height:1;margin-bottom:16px}
+.off p{font-size:13px;line-height:1.5}
+
+/* 12 відео */
+.vid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.vc{aspect-ratio:16/9;position:relative;padding:16px 18px;overflow:hidden}
+.vc b{position:absolute;left:16px;bottom:14px;font-size:17px;line-height:1.05;font-weight:600;max-width:40%}
+.vid .play{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;transition:transform .35s var(--ease)}
+.vid .play:after{content:"";border-left:11px solid var(--k);border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
+.vid a:hover .play{transform:scale(1.12)}
+.vid b{display:block;font-weight:500;line-height:1.3;margin-top:4px}
+
+/* 14 телеграм */
+.tg{background:var(--blue);color:#fff;border:0}
+.tg h2{font-size:38px;line-height:1.08;max-width:22ch}
+.tg .n{font-size:84px;line-height:.9}
+.tg .btn{background:#fff;color:var(--k)}
+.tg .btn:hover{background:var(--k);color:#fff}
+.tg .meta{color:var(--sky)}
+
+footer{background:var(--k);color:#fff;padding:64px 40px 32px}
+footer .fnav{display:flex;flex-direction:column;gap:6px;font-size:14px}
+footer .fnav a:hover{color:var(--sky)}
+footer .offs{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;margin-top:56px;padding-top:28px;border-top:1px solid rgba(255,255,255,.2);font-size:12px;line-height:1.55;color:rgba(255,255,255,.75)}
+footer .offs b{display:block;font-size:14px;font-weight:500;margin-bottom:6px;color:#fff}
+footer .legal{margin-top:40px;font-size:12px;color:rgba(255,255,255,.55);display:flex;gap:24px;justify-content:space-between}
+
+footer .fl2{display:flex;gap:20px;flex:none;white-space:nowrap}
+footer .fl2 a:hover{color:#fff}
+
+@media(max-width:900px){
+ footer .legal{flex-direction:column;gap:16px}
+ .hero{height:auto}.hero .hg{grid-template-columns:1fr}.hero h1{white-space:normal}.poster{min-height:260px}.poster .r span{font-size:11.5px;padding:.5em .55em}.ep{display:none}
+ .g,.duo,.cols4,.off .five,.vid,footer .offs,.cards,.cal .day{grid-template-columns:1fr}
+ .feat li a{grid-template-columns:1fr 40px}.feat .arr{grid-column:2;grid-row:1;width:36px;height:36px}.feat li a>div{grid-column:1}
+ .span2{grid-column:auto}
+ nav a.l{display:none}
+ .hero h1,.map h2,.join h2{font-size:38px}.co .n{font-size:120px}
+ .tbl li a{grid-template-columns:1fr;gap:6px}
+ .sec,.hero,nav,.util,footer{padding-left:20px;padding-right:20px}
+ .off{margin:0 20px}.off .five{gap:56px}
+ nav .btn,.util .r>a:not([title]){display:none}.burger{display:block}.util>span{white-space:nowrap}
+ .brand.big{gap:3.6vw}.brand.big .logo{font-size:19vw}.brand.big .desc{font-size:4.53vw}
+ .logos{grid-template-columns:repeat(2,1fr)}
+ .map .art{width:100%;opacity:.5}
+}
+@media(prefers-reduced-motion:reduce){
+ .rv{opacity:1;transform:none;transition:none}
+ .marq .tr,.map .pin:after{animation:none}
+ .join h2 span{opacity:1}
+}
+
+/* ---------- сторінка «Про нас» ---------- */
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+[id]{scroll-margin-top:66px}
+.top{padding:44px 40px 40px}
+.top h1{font-size:clamp(46px,8.3vw,124px);line-height:.92;margin:0 0 40px -.04em}
+.top .hd{display:grid;grid-template-columns:2fr 1fr;gap:48px;align-items:end;margin-bottom:32px}
+.top .hd p{font-size:17px;line-height:1.45;max-width:36ch}
+.film{display:grid;grid-template-columns:2fr 1fr;min-height:360px}
+.film>span{padding:26px 28px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start}
+.film .a{background:var(--blue);color:var(--sky)}
+.film .a b{font-size:clamp(32px,5.1vw,76px);line-height:.96;font-weight:600}
+.film small{font-size:13px;font-weight:600;color:#fff}
+.film .b{background:var(--sky);color:var(--k)}
+.film .b small{color:var(--k)}
+.film i{width:104px;height:104px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;align-self:flex-end;transition:transform .35s var(--ease)}
+.film i:after{content:"";border-left:26px solid #fff;border-top:16px solid transparent;border-bottom:16px solid transparent;margin-left:7px}
+.film:hover i{transform:scale(1.08)}
+
+.about .big{font-size:27px;line-height:1.28;margin-bottom:28px}
+.about .span2>p:not(.big){max-width:66ch;font-size:16px;margin-bottom:14px}
+.about ul{display:grid;grid-template-columns:1fr 1fr;column-gap:32px;margin:30px 0}
+.about li{border-top:1px solid var(--line);padding:16px 0 22px;font-size:16px;line-height:1.4}
+.about h3{font-size:16px;font-weight:600;margin-top:36px}
+.about h3+ul{margin-top:14px}
+
+/* цінності */
+.val{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.val>*{padding:24px 26px 28px;min-height:400px;display:flex;flex-direction:column}
+.val h3{font-size:33px;line-height:1.02;font-weight:600;margin-bottom:14px}
+.val p{font-size:16px;line-height:1.38;font-weight:500;color:#fff}
+.val ul{margin-top:auto;padding-top:28px;font-size:14px;line-height:1.4}
+.val li{padding:7px 0;border-top:1px solid color-mix(in srgb,currentColor 35%,transparent)}
+.val .dk p{color:var(--k)}
+.val .btn{margin-top:auto;align-self:flex-start;background:var(--k)}.val .btn:hover{background:var(--blue)}
+
+/* правління: портрети друкуються одним кольором */
+.brd{display:grid;grid-template-columns:repeat(5,1fr);gap:28px 16px}
+.brd .pt{aspect-ratio:1;background:var(--sky);overflow:hidden}
+.brd .pt img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;filter:grayscale(1) brightness(1.18);mix-blend-mode:multiply;transition:transform .7s var(--ease)}
+.brd li:hover .pt img{transform:scale(1.04)}
+.brd .one{grid-column:span 2;grid-row:span 2;display:flex;flex-direction:column}
+.brd .one .pt{flex:1;aspect-ratio:auto;min-height:0;position:relative}
+.brd .one .pt img{position:absolute;inset:0}
+.brd h3{font-size:19px;line-height:1.12;margin-top:12px}
+.brd .one h3{font-size:38px;line-height:1;margin-top:16px}
+.brd p{font-size:13px;line-height:1.4;color:var(--mute);margin-top:5px}
+.brd .note{background:var(--g2);padding:16px 18px;display:flex;align-items:flex-end;aspect-ratio:1;align-self:start}
+.brd .note p{color:var(--k);font-size:14px;margin:0}
+
+/* президенти на осі часу */
+.prs{background:var(--bord);color:var(--rose);border:0}
+.prs h2{font-size:clamp(38px,5vw,72px);line-height:1;margin-bottom:44px}
+.prs li{display:grid;grid-template-columns:52px 250px 1fr;gap:16px;align-items:center;border-top:1px solid rgba(243,148,120,.3);padding:9px 0}
+.prs li:last-child{border-bottom:1px solid rgba(243,148,120,.3)}
+.prs .av{width:52px;height:52px;background:var(--rose);overflow:hidden}
+.prs .av img{width:100%;height:100%;object-fit:cover;object-position:50% 15%;filter:grayscale(1) brightness(1.35);mix-blend-mode:multiply}
+.prs b{display:block;font-size:18px;line-height:1.15;color:#fff}
+.prs small{font-size:13px}
+.prs .ax{position:relative;height:34px}
+.prs .ax span{position:absolute;top:0;bottom:0;background:var(--rose);transition:background .25s}
+.prs .ax em{position:absolute;top:0;line-height:34px;font-style:normal;font-size:13px;white-space:nowrap}
+.prs li:hover .ax span{background:#fff}
+
+/* команда */
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:36px}
+.tabs button{min-height:36px;padding:8px 16px;font-size:13px;line-height:1.2;border-radius:99px;border:1px solid var(--line);transition:border-color .2s}
+.tabs button:hover{border-color:var(--k)}
+.tabs button[aria-pressed=true]{background:var(--k);color:#fff;border-color:var(--k)}
+.tabs small{font-size:12px;opacity:.6;margin-left:4px}
+.ttl{font-size:clamp(38px,5vw,72px);line-height:1;margin-bottom:28px}
+.tm{display:grid;grid-template-columns:repeat(6,1fr);gap:32px 16px}
+.tm .bust{width:100%;height:auto;aspect-ratio:1}
+.tm h3{font-size:18px;line-height:1.12;margin-top:-8px;position:relative}
+.tm p{font-size:13px;line-height:1.38;color:var(--mute);margin-top:6px}
+.tm.few{grid-template-columns:repeat(4,1fr)}.tm.few h3{font-size:23px}
+
+/* кар'єра */
+.job{background:var(--sky);border:0}
+.job .two{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+.job h2{font-size:clamp(38px,5vw,72px);line-height:1;margin-bottom:24px}
+.job .two>div>p{font-size:16px;margin-bottom:14px;max-width:54ch}
+.job details{border-top:1px solid var(--line)}
+.vac{display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center;background:var(--blue);color:#fff;padding:22px 26px;margin-top:48px}
+.vac .d{font-size:44px;line-height:.9;font-weight:600;color:var(--sky)}
+.vac b{font-size:20px;font-weight:500;line-height:1.25}
+.vac .btn{background:#fff;color:var(--k)}.vac .btn:hover{background:var(--k);color:#fff}
+
+details summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:flex-start;padding:18px 0;font-size:18px;font-weight:500;line-height:1.3;transition:color .2s}
+details summary::-webkit-details-marker{display:none}
+details summary:hover{color:var(--blue)}
+details summary svg{width:20px;height:20px;flex:none;margin-top:2px;stroke:currentColor;stroke-width:1.5;fill:none}
+details[open] summary .v{display:none}
+details p{font-size:15px;max-width:68ch;margin-bottom:12px}
+details[open]{padding-bottom:14px}
+
+/* звіти й кодекси */
+.rep{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.rep a{aspect-ratio:3/4;padding:16px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .4s var(--ease)}
+.rep a:hover{transform:translateY(-6px)}
+.rep b{font-size:clamp(40px,4.4vw,64px);line-height:.8;font-weight:600;letter-spacing:-.02em}
+.rep span{font-size:14px;font-weight:600;line-height:1.2}
+.cod li a{display:flex;justify-content:space-between;gap:24px;align-items:center;padding:20px 0;border-top:1px solid var(--line);font-size:22px;line-height:1.2;transition:color .2s}
+.cod li:last-child a{border-bottom:1px solid var(--line)}
+.cod li a:hover{color:var(--blue)}
+.cod small{font-size:13px;color:var(--mute);font-family:"Inter",sans-serif}
+.cod p{max-width:62ch;margin-bottom:24px;font-size:16px}
+.faq .to{margin-top:20px;font-size:14px}.faq .to a{border-bottom:1px solid currentColor}
+.faq details:last-of-type{border-bottom:1px solid var(--line)}.faq details{border-top:1px solid var(--line)}
+.off{margin-bottom:40px}
+.off h2{font-size:clamp(38px,5vw,72px);line-height:1;margin-bottom:44px}
+.off .note{margin-top:40px;font-size:13px}
+.off a:hover{text-decoration:underline}
+
+@media(max-width:900px){
+ .top{padding:24px 20px 32px}.top h1{font-size:13.4vw;margin-bottom:24px}.top .hd{grid-template-columns:1fr;gap:20px}
+ .film{grid-template-columns:1fr}.film .a{min-height:240px;padding:20px}.film .b{padding:20px;flex-direction:row;align-items:center}.film i{width:72px;height:72px;align-self:center}.film i:after{border-left-width:18px;border-top-width:11px;border-bottom-width:11px;margin-left:5px}
+ .about .big{font-size:22px}.about ul{grid-template-columns:1fr}
+ .val{grid-template-columns:1fr;gap:12px}.val>*{min-height:320px;padding:20px}
+ .brd,.tm,.tm.few{grid-template-columns:1fr 1fr;gap:28px 12px}.brd .one{grid-row:auto}.brd .one .pt{flex:none;aspect-ratio:1}
+ .brd .note{aspect-ratio:auto;grid-column:1/-1}.tm.few h3{font-size:18px}
+ .prs li{grid-template-columns:52px 1fr;gap:10px 14px;padding:14px 0}.prs .ax{grid-column:1/-1;height:40px}.prs .ax span{bottom:22px}.prs .ax em{left:0!important;right:auto!important;top:22px;line-height:18px}
+ .tabs{flex-wrap:nowrap;overflow-x:auto;margin:0 -20px 28px;padding:2px 20px;scrollbar-width:none}.tabs button{flex:none}
+ .job .two{grid-template-columns:minmax(0,1fr);gap:32px}
+ .vac{grid-template-columns:1fr;gap:14px;padding:20px}.vac .btn{justify-self:start}
+ .rep{grid-template-columns:1fr 1fr;gap:12px}.rep a{aspect-ratio:1}.rep b{font-size:15vw}
+ .cod li a{font-size:19px}.off{margin-bottom:20px}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+// Контент головної eba.com.ua станом на 20.12.2026 (зібрано зі сторінки)
+window.$h = function (arr, fn) { return arr.map(fn).join(''); };
+window.EBA = {
+  cities: ['Київ', 'Дніпро', 'Львів', 'Одеса', 'Харків'],
+  util: ['Компанії', 'Логін / Реєстрація'],
+  nav: ['Про нас', 'Захист бізнесу', 'Події', 'Розвиток', 'Малий бізнес', 'Офіси', 'Дослідження', 'Членам', 'Star Awards'],
+  news: [
+    { d: '17.12', dl: '17 грудня', t: 'Долучайтеся до опитування «Податковий Індекс 2026»' },
+    { d: '18.12', dl: '18 грудня', t: 'EBA проти чергового підвищення тарифів на вантажні залізничні перевезення' },
+    { d: '18.12', dl: '18 грудня', t: 'Україна та ЄС відкрили всі шість переговорних кластерів' },
+    { d: '15.12', dl: '15 грудня', t: 'EBA обговорила з Данилом Гетманцевим податкові пріоритети на 2027 та актуальні питання бізнесу' },
+    { d: '14.12', dl: '14 грудня', t: 'EBA та ARZINGER підготували посібник із впровадження політики безбар’єрності для бізнесу' },
+    { d: '08.12', dl: '08 грудня', t: 'Індекс настроїв малого бізнесу — 10-та хвиля опитування' }
+  ],
+  featured: [
+    { cat: 'Програми', d: '25.01', dl: '25 січня', time: '17:00', t: 'Online-Програма розвитку: Код ресурсу: тіло, мозок, психіка, енергія', place: 'Online' },
+    { cat: 'Бізнес', d: '27.01', dl: '27 січня', time: '13:30', t: 'Side Event URC 2027: Інвестиції задля стійкості України', place: 'Hilton Tallinn Park, Таллінн, Естонія' },
+    { cat: 'Бізнес', d: '27.01', dl: '27 січня', time: '16:00', t: 'Side Event URC 2027: Від стійкості до масштабування: українські інновації в охороні здоров’я, енергетиці та цифрових технологіях', place: 'Las Vegas room, Hilton Tallinn Park, Таллінн' },
+    { cat: 'Дніпро · Бізнес', d: '27.01', dl: '27 січня', time: '17:00', t: 'Side Event of URC27: Економіка прифронтових регіонів у дії: стійкість бізнесу та партнерства для відновлення', place: 'Таллінн, Естонія' },
+    { cat: 'Відкриті лекції', d: '10.02', dl: '10 лютого', time: '11:00', t: 'Online-лекція: Продавець 2027: як виглядає робочий тиждень з AI', place: 'Zoom' }
+  ],
+  cal: [
+    { day: '20 грудня', items: [] },
+    { day: '22 грудня', items: [
+      { time: '11:00 – 12:00', t: 'ESG в Україні: результати 2026 року, пріоритети 2027-го та нові правила для бізнесу' },
+      { time: '11:00 – 12:30', t: 'Online-лекція: Криза в агросекторі: як зберегти бізнес, землю й контроль над компанією у 2027 році' } ] },
+    { day: '12 січня', items: [
+      { time: '11:00 – 12:30', t: 'Міжнародна Online-лекція: Людський вимір: лідерство з емоційним інтелектом в епоху ШІ' },
+      { time: '16:00 – 19:00', t: 'Щорічна зустріч Комітету з охорони здоров’я' } ] },
+    { day: '13 січня', items: [
+      { time: '11:00 – 12:30', t: 'Online-лекція: Мислення зростання: як розвиватися та знаходити рішення в умовах змін' } ] }
+  ],
+  upcoming: [
+    { cat: 'Бізнес', d: '18.01', dl: '18 січня', time: '09:00', t: 'Бізнес та інвестиції в Україні в умовах війни' },
+    { cat: 'Програми', d: '18.01', dl: '18 січня', time: '17:00', t: 'Online-Програма розвитку: Мистецтво впевненого мовлення та імпровізації' },
+    { cat: 'Бізнес ігри', d: '19.01', dl: '19 січня', time: '17:00', t: 'Online-Майстер-клас: Мислення, що веде вперед: оптимізм як soft skill' },
+    { cat: 'Бізнес ігри', d: '25.01', dl: '25 січня', time: '00:00', t: 'Міжнародна сертифікація ICA у сфері KYC та належної перевірки клієнтів' },
+    { cat: 'Програми', d: '25.01', dl: '25 січня', time: '00:00', t: 'Міжнародна сертифікація ICA в сфері Бізнес Комплаєнсу' },
+    { cat: 'Бізнес ігри', d: '25.01', dl: '25 січня', time: '00:00', t: 'Міжнародна сертифікація ICA у сфері протидії відмиванню коштів' }
+  ],
+  map: { t: 'Бізнес та інвестиційна карта України', cta: 'Переглянути проєкти' },
+  join: { t: 'Приєднуйтесь до потужної бізнес-спільноти', s: 'Сприяємо захисту вашого бізнесу', cta: 'Долучитися', alt: 'Переваги Асоціації' },
+  companies: 949,
+  memberNews: [
+    { d: '18.12.2026', t: 'Global Ocean Link об’єднує міжнародні активи під управлінням литовської Vandenynų Holdingas' },
+    { d: '18.12.2026', t: 'Провідне ділове видання NV (New Voice) опублікувало бізнес-кейс ETL Group промислової СЕС на 2,41 МВт із новітніми модулями LONGi' },
+    { d: '18.12.2026', t: 'Altelaw&Sempra — серед лідерів юридичного ринку у сфері енергетики та будівництва' },
+    { d: '18.12.2026', t: 'Покупці Prom здійснили різдвяні мрії 14 630 дітей із родин, які були змушені залишити домівки через війну' }
+  ],
+  jobs: [
+    { co: 'Метро Кеш енд Кері Україна', t: 'Експерт із реалізації програм різноманітності, рівності, інклюзії та приналежності' },
+    { co: 'Порта Маріс Лоджистікс', t: 'Менеджер по роботі з клієнтами' },
+    { co: 'Цеппелін Україна', t: 'Фахівець з продажу с/г техніки' },
+    { co: 'СОС Дитячі Містечка Україна', t: 'Менеджер/ка з індивідуального фандрейзингу' }
+  ],
+  columns: [
+    { a: 'Вікторія Куликова', t: 'Рік легального лобіювання. Хто вже грає за правилами – і чого бракує решті' },
+    { a: 'Ганна Петькун', t: 'Європейська система GMP та її впровадження в Україні' },
+    { a: 'Світлана Михайловська', t: 'Рік закону про лобіювання: що показала практика і що варто змінити?' },
+    { a: 'Олександр Тихоненко', t: 'Фальсифіковані ЗЗР: скільки коштує «тінь» та чому це загроза для продбезпеки' }
+  ],
+  protectTabs: ['Успіхи', 'Прогреси', 'Листи', 'Зустрічі'],
+  protect: [
+    { d: '16.12.2026', com: 'Побутова електротехніка', type: 'Зустрічі', t: 'Засідання Комітету побутової електротехніки Асоціації: підсумкове засідання 16 грудня 2026 року' },
+    { d: '14.12.2026', com: 'Автомобільні питання', type: 'Успіхи', t: 'EBA підтримує детінізацію автомобільного ринку' },
+    { d: '08.12.2026', com: 'Побутова електротехніка', type: 'Успіхи', t: 'Держпродспоживслужба врахувала пропозиції Асоціації до Секторального плану державного ринкового нагляду на 2027 рік' },
+    { d: '03.12.2026', com: 'Одеса · Правові питання', type: 'Зустрічі', t: 'Як бізнесу працювати під час повітряних тривог: ЕВА провела вебінар спільно з Crowe Mikhailenko' },
+    { d: '02.12.2026', com: 'Імпорт та торгівля алкогольними напоями', type: 'Листи', t: 'Щодо проєкту Закону «Про внесення зміни до Закону України „Про виноград, вино та продукти виноградарства“»' },
+    { d: '30.11.2026', com: 'Охорона здоров’я', type: 'Зустрічі', t: 'Відбулося засідання Підкомітету з медичних виробів Європейської Бізнес Асоціації' },
+    { d: '13.11.2026', com: 'Логістичні питання', type: 'Успіхи', t: 'EBA підтримує доопрацювання законопроєкту №15584 про торговельне судно- та мореплавство' },
+    { d: '09.10.2026', com: 'Побутова електротехніка', type: 'Прогреси', t: 'Мінфін врахував пропозиції EBA щодо відтермінування вимог про зазначення IMEI у фіскальних чеках' }
+  ],
+  offices: [
+    { c: 'Київ', a: 'Creative State of Arsenal, вул. Князів Острозьких 8, 01029', tel: '+38 044 496 06 01', m: 'office@eba.com.ua' },
+    { c: 'Харків', a: '', tel: '+38 (067) 406 65 16', m: 'Kharkiv@eba.com.ua' },
+    { c: 'Львів', a: 'Nat Coworking, Futura Hub, вул. Кульпарківська 200а, 79071', tel: '+38 (067) 406 65 36', m: 'Lviv@eba.com.ua' },
+    { c: 'Одеса', a: 'пров. Топольського, 4А, офіс 126, 65023', tel: '+38 (048) 737 38 83', m: 'Odesa@eba.com.ua' },
+    { c: 'Дніпро', a: '', tel: '+38 (096) 505 13 11', m: 'Dnipro@eba.com.ua' }
+  ],
+  videos: [
+    { d: '08.12.2026', t: 'Друге життя ресурсів: електронні відходи, відповідальність бізнесу та циркулярна економіка' },
+    { d: '11.11.2026', t: 'Фінансові інструменти для розвитку бізнесу' },
+    { d: '10.11.2026', t: 'Дослідження «ESG під час війни»: як долучитися бізнесу та поділитися кейсом' },
+    { d: '03.11.2026', t: 'Практичні інструменти YouControl для оцінки ESG-ризиків і підготовки до залучення фінансування' }
+  ],
+  partnerTabs: ['Офіційні партнери', 'Партнери заходів', 'Партнери розвитку'],
+  tg: { t: 'Користуйтеся Telegram-ботом EBA, аби бути в курсі всіх подій Асоціації', n: '2051', s: 'людей вже використовують наш бот', cta: 'Стартуй в Telegram-боті' },
+  legal: '2026 © Європейська Бізнес Асоціація. При повному або частковому використанні матеріалів посилання на www.eba.com.ua обов’язкове.',
+  footLinks: ['Вакансії', 'Політика конфіденційності']
+};
+
+// Зображення підключено напряму з eba.com.ua (не копії)
+(function(){
+  var B='https://eba.com.ua/wp-content/uploads/';
+  var E=window.EBA;
+  E.heroImg=B+'2026/12/16x9_ua-1-1140x680.png';
+  E.mapImg=B+'2023/02/investment_map_tlo.png';
+  ['2026/09/Viktoriya-Kulykova-e1790153681668.jpg','2024/09/Hanna_Petkun.jpg','2021/12/Svitlana_Mykhailovska_2021_av.jpg','2023/01/Oleksandr_Tykhonenko.jpg'].forEach(function(u,i){E.columns[i].img=B+u;});
+  ['2026/12/maxresdefault-270x152.jpg','2026/11/16x9_eng-1-2-270x152.png','2026/11/impact_talks-youtube-2-270x152.png','2026/11/impact_talks-youtube--270x152.png'].forEach(function(u,i){E.videos[i].img=B+u;});
+  var L={kyivstar:['Kyivstar','2019/12/Kyivstar_logo.png'],ey:['EY','2017/09/EY_Logo_Beam_STFWC_Horizontal_Large_C_Spot_OffBlack_Yellow_EN.png'],bdo:['BDO','2024/03/BDO_logo_RGB_090723-1200px.png'],cchbc:['Coca-Cola HBC','2026/01/CCHBC-Logo-Ukraine_Color-Horizontal-2D-Ukraine-ENG.png'],metro:['METRO','2018/05/METRO_logotype_contained.jpg'],hyatt:['Hyatt Regency Kyiv','2026/04/Hyatt-Board_logo.jpg'],ids:['IDS Ukraine','2017/08/IDS_Ukraine_vert.png'],kyiavia:['Kiyavia','2026/09/KYJAVIA-Blue-1.png'],vgp:['VGP','2017/09/VGP-logo.svg'],looqme:['LOOQME','2025/03/66c5ab44ed651c78c04b319d_logo.svg'],ica:['ICA','2025/08/ICA_Logo_Primary.jpg'],figaro:['Figaro Catering','2018/09/Figaro_Catering_logo.png'],platforma:['Platforma','2025/07/logo_platforma.png'],forum:['Forum Group','2022/12/forum-group-e1670047743312.png'],vkp:['VKP','2023/05/VKP_ukr2.png'],printstore:['PrintStore','2019/12/PrintStore_logo.png'],racio:['Racio','2019/12/Racio-logo.png'],kuka:['Kuka','2023/12/1024h1024-bold-2.png']};
+  E.logos=Object.keys(L).map(function(k){return {id:k,n:L[k][0],src:B+L[k][1]};});
+})();
+</script>
+<script>
+/* Команда та запитання з eba.com.ua/about-us, 22.12.2026 */
+window.TEAM=[{"n": "Керівництво", "p": [["Анна Дерев’янко", "Виконавча директорка", "2017/10/Anna-Derevyanko.jpg"], ["Юлія Мельник", "Заступниця директорки з корпоративного розвитку", "2017/08/Yuliya_Melnyk.jpg"], ["Світлана Михайловська", "Заступниця директорки з представництва інтересів компаній-членів", "2021/11/Svitlana-Mykhailovska.png"], ["Ярослава Савастєєва", "Заступниця директорки, операційна діяльність", "2017/08/Iaroslava_Savastieieva.jpg"], ["Ірина Чуйко", "Керівниця напрямку комунікацій та досліджень", "2017/10/Iryna-Chuiko.jpg"], ["Тетяна Карельська", "Керівниця напрямку управління персоналом та корпоративної соціальної відповідальності", "2017/08/Tatiana_Karelska.jpg"], ["Юлія Краснова", "Керівниця напрямку регіонального розвитку", "2017/08/Yulia_Krasnova-1.jpg"]]}, {"n": "Виконавчий Консультативний Комітет", "p": [["Семен Лисенко", "Керівник департаменту з питань членства", "2017/10/Semen_Lysenko.jpg"], ["Вікторія Куликова", "Керівниця департаменту комітетів Європейської Бізнес Асоціації", "2017/08/Viktoriia_Kulykova.jpg"], ["Ольга Бабич", "Керівниця напрямку з питань офісних рішень, партнерства та безбар'єрності", "2017/10/Olha_Babych.jpg"], ["Антон Басистий", "Менеджер ІТ Комітету", "2018/09/Anton-Basystyii.jpg"], ["Анна Джевадова", "Керівниця дизайн-підрозділу", "2017/10/Anna_Dzhevadova.jpg"], ["Олена Еро", "Керівниця проєкту Unlimit Ukraine", "2018/04/Olena_Ayrault-1.jpg"], ["Тетяна Жеребецька", "Керівниця департаменту проєктів та подій", "2017/10/Tetyana_Zherebetska.jpg"], ["Андрій Закарлюка", "Керівник департаменту з розвитку бізнесу", "2017/11/Andriy_Zakarlyuka.png"], ["Марія Кобізь", "Керівниця Дніпровського офісу", "2021/01/Mariia_Kobiz.png"], ["Світлана Ковальська", "Керівниця Контрольно-правового департаменту", "2017/10/Svitlana_Kovalska.jpg"], ["Нікіта Козятник", "Керівник ІТ напряму", "2021/05/Nikita-Koziatnyk.jpg"], ["Ірина Коновалова", "Керівниця Харківського офісу", "2017/10/Iryna_Konovalova.jpg"], ["Мар’яна Луцишин", "Керівниця Західноукраїнського офісу", "2017/10/Maryana_Lutsyshyn.jpg"], ["Катерина Морозова", "Керівниця Південноукраїнського офісу", "2017/10/Kateryna_Morozova.png"], ["Ірина Шевчук", "Керівниця Центру професійного розвитку", "2017/10/Iryna_Shevchuk.jpg"], ["Катя Чайковська", "Керівниця з діджитал комунікацій", "2017/10/Katia_Chaikovska.jpg"]]}, {"n": "Захист бізнесу та Контрольно-правовий департамент", "p": [["Вікторія Куликова", "Керівниця департаменту комітетів Європейської Бізнес Асоціації", "2017/08/Viktoriia_Kulykova.jpg"], ["Нікіта Гавриленко", "Менеджер комітетів", "2023/07/Nikita-Havrylenko.jpg"], ["Тетяна Широченко", "Менеджерка комітетів", "2018/07/Tetiana_Shyrochenko.png"], ["Ірина Душник", "Виконавча директорка Комітету зернових та олійних культур", "2017/09/Irina-Dushnik.jpg"], ["Віктор Погорілий", "Керівник агрохімічного напрямку", "2017/10/Viktor_Pogorilyi.png"], ["Олександр Тихоненко", "Координатор підкомітету з поводження з тарою з-під засобів захисту рослин Агрохімічного комітету", "2023/01/Oleksandr_Tykhonenko.jpg"], ["Ірина Магдік", "Виконавча директорка Підкомітету з клінічних досліджень", "2018/11/Iryna-Magdik.jpg"], ["Анна Безрук", "Менеджерка Комітету з охорони здоров'я", "2025/03/Anna_Bezruk.jpg"], ["Тетяна Пужаєва", "Координаторка підкомітетів Комітету з охорони здоров’я (Реєстраційний, Медичні вироби)", "2025/06/Tetiana_Puzhaieva.jpg"], ["Наталія Редько", "Асистентка підкомітету з клінічних досліджень / Координаторка Харківського офісу", "2020/10/Nataliia_Redko.png"], ["Катерина Виноградова", "Асистентка Комітету з питань охорони здоровʼя", "2026/04/Kateryna_Vynohradova.jpg"], ["Вікторія Бурдейна", "Керівниця банківського та фінансового напрямку", "2020/05/Victoria_Burdeina_2024.jpg"], ["Антон Басистий", "Менеджер ІТ Комітету", "2018/09/Anton-Basystyii.jpg"], ["Ганна Петькун", "Менеджерка комітету здоров'я тварин", "2024/09/Hanna_Petkun.jpg"], ["Мар’яна Оганян", "Координаторка комітету надрокористування / Менеджерка комітетів Західноукраїнського офісу", "2022/08/Maryana-Oganian.jpg"], ["Віктор Дерев’янко", "Менеджер проектів з управління персоналом та корпоративної соціальної відповідальності", "2017/09/Victor-Derevyanko.png"], ["Альона Лебедка", "Секретарка адміністративна та фахівчиня з безбар’єрності та координаторка HR комітету", "2024/07/Olena_Lebedka.jpg"], ["Тетяна Сідляренко", "Старша менеджерка з питань членства / Менеджерка Хабу психології та добробуту", "2017/10/Tatiana_Hasanova.jpg"], ["Дар’я Січкар", "Менеджерка Комітету з логістики", "2017/10/Daria-Sichkar_.jpg"], ["Ксенія Вороніна", "Менеджерка комітетів", "2019/04/Kseniia_Voronina.png"], ["Юрій Андріїв", "Менеджер комітетів", "2024/09/Yurii_Andriiv.jpg"], ["Наталія Артемчук", "Менеджерка Податкового та Митного комітетів", "2018/06/Natasha_1.png"], ["Олександра Овчар", "Асистентка податкового та митного комітетів", "2025/04/Oleksandra_Ovchar.jpg"], ["Вікторія Карпець", "Менеджерка Комітету промислової екології та сталого розвитку", "2024/11/Victoria_Karpets.jpg"], ["Світлана Ковальська", "Керівниця Контрольно-правового департаменту", "2017/10/Svitlana_Kovalska.jpg"], ["Тетяна Саморай", "Заступниця керівниці контрольно-правового департаменту", "2020/02/Tetiana_Samorai-1.png"], ["Тетяна Санжарівська", "Молодша юристка Контрольно-правового департаменту", "2026/04/Tetiana_Sanzharivska.jpg"], ["Андрій Абрамцов", "Старший юрист Контрольно-правового департаменту", "2022/01/Andrii_Abramtsov.png"], ["Юлія Мірошниченко", "Молодша юристка Контрольно-правового департаменту", "2026/08/Yuliia_Miroshnychenko.jpg"]]}, {"n": "Комунікації, Дизайн та HR", "p": [["Валерія Дячок", "Координаторка з комунікацій та досліджень", "2023/04/Valeriia_Diachok.jpg"], ["Лілія Харченко", "Координаторка з комунікацій", "2024/10/Liliia-Kharchenko.jpg"], ["Марія Ястребінська", "Координаторка з діджитал комунікацій", "2024/10/Mariia_Yastrebinska.jpg"], ["Катя Чайковська", "Керівниця з діджитал комунікацій", "2017/10/Katia_Chaikovska.jpg"], ["Анна Джевадова", "Керівниця дизайн-підрозділу", "2017/10/Anna_Dzhevadova.jpg"], ["Антон Іскра", "Менеджер із цифрового дизайну та імейл кампаній", "2017/10/Iskra_Anton.jpg"], ["Віктор Дерев’янко", "Менеджер проектів з управління персоналом та корпоративної соціальної відповідальності", "2017/09/Victor-Derevyanko.png"], ["Дарина Задерко", "Молодша фахівчиня з управління персоналом та КСВ", "2026/06/Daryna_Zaderko.jpg"]]}, {"n": "Події та проєкти, Центр професійного розвитку, Unlimit Ukraine", "p": [["Тетяна Жеребецька", "Керівниця департаменту проєктів та подій", "2017/10/Tetyana_Zherebetska.jpg"], ["Ірина Криворучко", "Менеджерка департаменту проєктів та подій", "2025/03/Iryna-Kryvoruchko.jpg"], ["Анна Мудрик", "Координаторка департаменту проєктів та подій", "2023/06/Hanna_Mudryk.jpg"], ["Надія Фещина", "Молодша фахівчиня департаменту проєктів та подій", "2026/10/Nadiia_Feshchyna.jpg"], ["Ігор Яковенко", "Асистент Департаменту проєктів та подій", "2026/08/Ihor_Yakovenko.jpg"], ["Ірина Шевчук", "Керівниця Центру професійного розвитку", "2017/10/Iryna_Shevchuk.jpg"], ["Олена Мусієнко", "Менеджерка центру професійного розвитку", "2025/04/Olena_Musiienko.jpg"], ["Юлія Гришко", "Менеджерка Центру професійного розвитку", "2024/05/Yuliia-Hryshko.jpg"], ["Дар’я Чишкала", "Асистентка центру професійного розвитку", "2025/03/Daria_Chyshkala.jpg"], ["Анна Ситник", "Асистентка Центру професійного розвитку", "2026/03/Anna_Sytnyk.jpg"], ["Олена Еро", "Керівниця проєкту Unlimit Ukraine", "2018/04/Olena_Ayrault-1.jpg"]]}, {"n": "Розвиток бізнесу та Членство", "p": [["Семен Лисенко", "Керівник департаменту з питань членства", "2017/10/Semen_Lysenko.jpg"], ["Тетяна Сідляренко", "Старша менеджерка з питань членства / Менеджерка Хабу психології та добробуту", "2017/10/Tatiana_Hasanova.jpg"], ["Жанна Гавриленко", "Менеджерка по роботі з клієнтами", "2023/03/Zhanna_Kuzmenko.png"], ["Олена Мельченко", "Менеджерка по роботі з клієнтами", "2024/02/Olena_Melchenko.jpg"], ["Анна Солдатенко", "Менеджерка по роботі з клієнтами", "2024/11/Anna-Soldatenko.jpg"], ["Андрій Закарлюка", "Керівник департаменту з розвитку бізнесу", "2017/11/Andriy_Zakarlyuka.png"], ["Дмитро Гавриленко", "Менеджер департаменту з розвитку бізнесу", "2019/09/Dmytro-Gavrylenko.png"]]}, {"n": "Регіони", "p": [["Марія Кобізь", "Керівниця Дніпровського офісу", "2021/01/Mariia_Kobiz.png"], ["Алла Чуприна", "Старша менеджерка з комунікацій та подій Дніпровського офісу / Асистентка проєкту Unlimit Ukraine", "2020/11/Alla-Chupryna.png"], ["Катерина Морозова", "Керівниця Південноукраїнського офісу", "2017/10/Kateryna_Morozova.png"], ["Анастасія Ярмолюк", "Менеджерка з комунікацій Південноукраїнського офісу", "2019/11/Anastasiia-Yarmoliuk.png"], ["Дмитро Шаталюк", "Координатор комітетів Південноукраїнського офісу", "2023/06/Dmytro_Shatalyuk.jpg"], ["Катя Пічугіна", "Адміністративна асистентка Південноукраїнського офісу", "2026/06/Katya_Pichugina.jpg"], ["Ірина Коновалова", "Керівниця Харківського офісу", "2017/10/Iryna_Konovalova.jpg"], ["Наталія Редько", "Асистентка підкомітету з клінічних досліджень / Координаторка Харківського офісу", "2020/10/Nataliia_Redko.png"], ["Мар’яна Луцишин", "Керівниця Західноукраїнського офісу", "2017/10/Maryana_Lutsyshyn.jpg"], ["Оксана Кокоць", "Менеджерка з комунікацій Західноукраїнського Офісу", "2023/03/Oksana_Kokots.jpg"], ["Мар’яна Оганян", "Координаторка комітету надрокористування / Менеджерка комітетів Західноукраїнського офісу", "2022/08/Maryana-Oganian.jpg"], ["Роксолана-Катерина Хомцій", "Координаторка з організації заходів Західноукраїнського офісу", "2026/06/Roksolana-Kateryna_Khomtsii.jpg"], ["Анастасія Нечай", "Координаторка комітетів Західноукраїнського офісу", "2026/06/Anastasiia_Nechai.jpg"]]}, {"n": "Адміністративна підтримка та ІТ", "p": [["Ольга Бабич", "Керівниця напрямку з питань офісних рішень, партнерства та безбар'єрності", "2017/10/Olha_Babych.jpg"], ["Юліана Цвєткова", "Координаторка з адміністративних питань та організації ділових поїздок", "2022/10/Yuliana_Tsvietkova.png"], ["Альона Лебедка", "Секретарка адміністративна та фахівчиня з безбар’єрності та координаторка HR комітету", "2024/07/Olena_Lebedka.jpg"], ["Нікіта Козятник", "Керівник ІТ напряму", "2021/05/Nikita-Koziatnyk.jpg"], ["Валентина Поліщук", "Менеджерка з гостинності та порядку", "2017/10/Valentina_Polishchuk.jpg"]]}];
+window.FAQ=[{"t": "Членство", "q": [["Чому варто вступати до Європейської Бізнес Асоціації та які компанії вже є її членами?", ["Європейська Бізнес Асоціація – це найбільше об’єднання іноземного, європейського та вітчизняного бізнесу в Україні. До Асоціації входять представництва найбільших міжнародних, європейських підприємств, а також компанії українського походження.", "Ми з радістю станемо вашим радником та допоможемо захистити інтереси вашого бізнесу як в регуляторному, так і у правовому полі. Приєднавшись до Асоціації, Ви зможете знайти безліч нових ділових контактів та отримати можливості для розвитку співробітників і бізнесу в цілому."]], ["Що необхідно для вступу до Асоціації?", ["Для вступу до Асоціації необхідно надати два документи з підписом та печаткою: заяву на вступ та копію свідоцтва про державну реєстрацію.", "Вам буде виставлено рахунок на членський внесок, що підтверджується оригіналом і витягом засідання Правління Асоціації."]]], "m": "join@eba.com.ua"}, {"t": "Захист бізнесу", "q": [["Як моя компанія може долучитися до захисту бізнесу?", ["Кожна членська компанія має право захистити свої інтереси в регуляторному полі країни за допомогою Асоціації.", "Наша діяльність базується на системі комітетів. Кожен комітет спрямовує свої зусилля на вирішення певної проблеми індустрії чи галузі. Комітети Асоціації об’єднують представників членських компаній для обговорення питань, що стосуються сфери їx інтересів, а також визначення та просування спільної позиції для подолання перешкод у веденні бізнесу в Україні.", "Долучившись до відповідного комітету, компанія можете ініціювати та вести прямий діалог з українськими органами влади, обмінюватись знаннями та досвідом, отримувати інформацію про нові технології та тенденції розвитку бізнесу, продукти та послуги на відповідних ринках."]], ["Як приєднатися до Комітету?", ["В Асоціації існують відкриті та індустріальні комітети. Відкриті комітети об’єднують представників компаній Асоціації певної галузі та/або професійної приналежності для обговорення питань, що стосуються сфери їх інтересів, визначення та просування спільної позиції для подолання проблем ринку України.", "Доступ до відкритих комітетів мають абсолютно всі компанії Асоціації. Потрібно лише підписатися на розсилку відповідного відкритого комітету у персональному кабінеті на сайті.", "Індустріальні комітети - це група представників компаній Асоціації, які ведуть бізнес в рамках певної індустрії або сектору ринку. Членство в індустріальних комітетах є чітко регламентованим з визначеними критеріями та умовами вступу. Воно можливе тільки за згодою існуючих компаній-членів та сплати членського внеску відповідного комітету."]], ["Чи можна надсилати індивідуальні звернення компанії?", ["Так, звичайно. Якщо вам цікаво дізнатися про досвід інших компаній щодо вирішення подібної проблеми, ви можете ініціювати розгляд будь-якого питання на засіданні комітету, щоб безпосередньо обговорити його з представниками компаній-членів Асоціації.", "Крім того, ви можете звернутися до офісу Асоціації для отримання консультації щодо можливих наявних інструментів для допомоги у вирішення певного питання або написати офіційний лист-запит з описом ситуації, що склалася."]]], "m": "committees@eba.com.ua"}, {"t": "Події", "q": [["Які події організовує Асоціація і де можна переглянути інформацію про них?", ["Всю інформацію про формати заходів, найцікавіші фото, анонси майбутніх подій можна переглянути в календарі на сайті Асоціації, а також на нашій сторінці в Facebook."]], ["Хто може брати участь у події?", ["Всі співробітники компаній-членів можуть зареєструватися через календар на сайті, або за лінком у запрошенні.", "Будь ласка, зверніть увагу, що зареєструватися можна лише у випадку авторизації у персональному кабінеті."]], ["Чи можу я реєструватися на всі заходи Асоціації?", ["Події Асоціації є відкритими для всіх працівників членських компаній, окрім деяких зустрічей, що проводяться лише для керівників компаній.", "Реєстрація може швидко закриватися через велику кількість зацікавлених, тому, будь ласка, не зволікайте."]]], "m": "events@eba.com.ua"}, {"t": "Розвиток", "q": [["Які програми розвитку проводить Асоціація та хто може брати в них участь?", ["Центр професійного розвитку – потужна платформа для кар'єрного та особистого розвитку.", "Наші програми відкриті для всіх співробітників членських компаній Асоціації. Ми проводимо: програми розвитку, відкриті лекції, тренінги, бізнес-ігри, візити у компанії."]], ["Як я можу дізнаватись про події та програми Management Development Centre?", ["В персональному кабінеті на сайті ви можете підписатися на майбутні анонси.", "Також майбутні події можна переглянути в календарі на сайті Асоціації, або на Facebook сторінці Management Development Centre."]], ["Як можна зареєструватись на подію?", ["Перед тим, як здійснювати реєстрацію, будь ласка, перевірте, чи здійснили ви вхід у персональний кабінет на сайті. Реєстрація відбувається через посилання в анонсі події або в календарі."]]], "m": "development@eba.com.ua"}, {"t": "Регіони", "q": [["В яких регіонах представлена Асоціація?", ["Окрім Києва Асоціація має регіональні офіси у Дніпрі, Львові, Одесі та Харкові."]], ["Як можна отримувати інформацію про діяльність регіонів?", ["Для отримання інформації про події в регіональному офісі, будь ласка, увійдіть до персонального кабінету на сайті та оберіть новини цікавого для Вас регіону.", "Пропонуємо також зустрітись з представниками наших офісів на місцях та познайомитись з їх діяльністю ближче."]], ["Як можна долучитися до лобінгової діяльності в регіонах?", ["У регіонах діють лише відкриті комітети. Кожен комітет спрямовує свої зусилля на вирішення певної проблеми галузі тієї чи іншої області України, а також визначення спільної позиції для подолання перешкод для бізнесу в Україні.", "Долучившись до відповідного Комітету у певному регіоні, ви та ваша компанія можете ініціювати та вести прямий діалог з органами влади відповідного регіону України, обмінюватись знаннями та досвідом."]]], "m": "regions@eba.com.ua"}, {"t": "Медіа", "q": [["Що може надсилати компанія для розміщення на сайті Асоціації?", ["Ділитися досвідом та корисною інформацією дуже просто! Ми шукаємо яскравих трендсетерів від бізнесу, які можуть легко та невимушено пояснити складні речі доступною мовою та розказати про свою компанію, поділитися яскравими подіями та останніми новинами в рубриці \"Новини компаній\"."]], ["Чи дає інформаційна підтримка партнерських заходів знижки для компаній-членів Асоціації?", ["Ви можете отримати знижки на участь у цікавих для вас форумах, конференціях, якщо ваша компанія є членом Асоціації. Слідкуйте за анонсами партнерських заходів, які ми підтримуємо, на нашому сайті."]], ["Я відповідаю за маркетинг та/або комунікації. Чи проводить цікаві для мене заходи Асоціація?", ["В Асоціації є Communications Hub – клуб піарників та маркетологів кращих компаній України, в рамках якого вони обговорюють найсвіжіші тренди на ринку, діляться практичними кейсами та дискутують з кращими профі індустрії. Для, того, аби стати членом клубу, додавайтесь до Комітету маркетингу та комунікацій."]]], "m": "pr@eba.com.ua"}, {"t": "Партнерство", "q": [["Що собою представляє партнерство з Європейською Бізнес Асоціацією?", ["Партнерство з Асоціацією – це унікальна можливість проявити себе серед членів Асоціації за допомогою індивідуального пакету інструментів, що розробляється у відповідності з цілями кожного партнера."]], ["Які види партнерства існують?", ["Існують 5 типів партнерства: Офіційний партнер, Партнер розвитку, Партнер події, Юридичний партнер та Регіональний партнер. Окремо ми виділяємо співпрацю за Корпоративним спонсорством."]], ["Чи може компанія НЕ член Асоціації бути партнером?", ["На жаль, ні, адже партнерство з Асоціацією - довготривала (від 1 року) співпраця, тому партнерство можливе тільки з компаніями-членами Асоціації. Виключення – партнер конкретної події."]]], "m": "membership@eba.com.ua"}];
+</script>
+<script>
+/* Спільне для всіх сторінок: іконки, шапка, футер, поява блоків */
+var E=window.EBA,h=window.$h;
+// сторінки, які вже зверстано; решта пунктів меню поки без посилань
+var PAGES={'Про нас':'about.html','Події':'events.html'};
+function link(n){return PAGES[n]?` href="${PAGES[n]}"`:''}
+var EYE='<span class="ico"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></svg></span>';
+var SEARCH='<span class="ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg></span>';
+var ARR='<span class="arr"><svg viewBox="0 0 48 48"><path d="M4 24h38M28 9l15 15-15 15"/></svg></span>';
+var W='https://upload.wikimedia.org/wikipedia/commons/';
+var COA=[W+'1/1a/COA_of_Kyiv_Kurovskyi.svg',W+'7/71/Coat_of_arms_of_Kharkiv.svg',W+'7/79/Coat_of_arms_of_Lviv.svg',W+'4/49/Coat_of_Arms_of_Odesa.svg',W+'2/21/Coat_of_arms_of_Dnipro.svg'];
+function img(src,alt){return src?`<img src="${src}" alt="${alt||''}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}
+function lg(l){return `<div class="lg" title="${l.n}">${img(l.src,l.n)}</div>`}
+function btn(t,c){return `<a class="btn ${c||''}"><span>${t}</span></a>`}
+function HEADER(active){return `<div class="util" id="util"><span>Місто: <b>Київ ▾</b></span><div class="r">${h(E.util,u=>`<a>${u}</a>`)}<a title="Пошук">${SEARCH}</a><a title="Налаштування версії сайту">${EYE}</a><span><b>Укр</b> / <a>Eng</a></span></div></div>
+<nav id="nav"><a class="brand" href="./"><span class="logo">EBA</span><span class="desc">European<br>Business<br>Association</span></a>${h(E.nav,(n,i)=>`<a class="l${i==8?' star':''}${n===active?' on':''}"${link(n)}>${n}</a>`)}${btn('Приєднатися до EBA')}<button class="burger" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 28 28"><path d="M3 9h22M3 19h22"/></svg></button></nav>
+<div class="menu" id="menu" hidden>${h(E.nav,n=>`<a class="fl"${link(n)}>${n}</a>`)}${btn('Приєднатися до EBA')}</div>`}
+function FOOTER(){return `<footer><div class="g">
+  <div class="span2"><div class="brand big"><span class="logo">EBA</span><span class="desc">European<br>Business<br>Association</span></div></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px"><div class="fnav">${h(E.nav.slice(0,4),n=>`<a${link(n)}>${n}</a>`)}</div><div class="fnav">${h(E.nav.slice(4,8),n=>`<a${link(n)}>${n}</a>`)}<a style="color:var(--sky)">Приєднатися до EBA</a></div></div>
+</div>
+<div class="offs">${h(E.offices,o=>`<div><b>${o.c}</b>${o.a?o.a+'<br>':''}${o.tel}<br>${o.m}</div>`)}</div>
+<div class="legal"><span>Концепт редизайну, не офіційний сайт Асоціації. ${E.legal}</span><span class="fl2">${h(E.footLinks,l=>`<a>${l}</a>`)}</span></div>
+</footer>`}
+function SHELL(){
+  var calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var nav=document.getElementById('nav'),util=document.getElementById('util'),bg=document.getElementById('burger'),menu=document.getElementById('menu');
+  function hh(){document.documentElement.style.setProperty('--hh',(util.offsetHeight+nav.offsetHeight)+'px')}
+  hh();addEventListener('resize',hh);if(document.fonts)document.fonts.ready.then(hh);
+  function stick(){nav.classList.toggle('stuck',nav.getBoundingClientRect().top<=0&&scrollY>60)}
+  addEventListener('scroll',stick,{passive:true});stick();
+  function toggle(open){menu.hidden=!open;bg.setAttribute('aria-expanded',open);document.documentElement.style.overflow=open?'hidden':'';
+    if(open)menu.style.top=nav.getBoundingClientRect().bottom+'px';bg.querySelector('path').setAttribute('d',open?'M5 5l18 18M23 5L5 23':'M3 9h22M3 19h22')}
+  bg.onclick=function(){toggle(menu.hidden)};
+  addEventListener('keydown',function(e){if(e.key==='Escape'&&!menu.hidden){toggle(false);bg.focus()}});
+  matchMedia('(min-width:901px)').addEventListener('change',function(e){if(e.matches)toggle(false)});
+  function count(el){
+    var n=+el.dataset.count,t0=performance.now();
+    (function step(t){var k=Math.min(1,(t-t0)/1400);k=1-Math.pow(1-k,3);el.textContent=Math.round(n*k);if(k<1)requestAnimationFrame(step)})(t0);
+  }
+  if(calm||!('IntersectionObserver' in window)){document.querySelectorAll('.rv').forEach(function(e){e.classList.add('in')});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target);
+    e.target.querySelectorAll('[data-count]').forEach(count);if(e.target.dataset.count)count(e.target)})},{threshold:.06});
+  document.querySelectorAll('.rv').forEach(function(e){io.observe(e)});
+}
+</script>
+<script>
+var U='https://eba.com.ua/wp-content/uploads/';
+var PLUS='<svg viewBox="0 0 20 20"><path d="M2 10h16"/><path class="v" d="M10 2v16"/></svg>';
+var ACT=['Захист інтересів іноземних та вітчизняних інвесторів на найвищому державному рівні','Сприяння співпраці компаній-членів і налагодження тісних контактів між ними','Допомога підприємствам у розвитку на українському ринку, включаючи можливості PR','Забезпечення компаній-членів комплексною інформацією про те, що відбувається в країні та її регуляторному полі'];
+// [назва, теза, пункти, тло, колір, світле тло]
+var VAL=[
+ ['Турбота про наших членів','Ми допомагаємо голосу бізнесу звучати ще гучніше в Україні',['Захист як колективних, так і індивідуальних інтересів членських компаній','Діалог найвищого рівня з представниками влади','Якісні події та зустрічі, в тому числі і в регіонах','Ефективні комунікації','B2B підтримка','Нетворкінг'],'--blue','--sky'],
+ ['Глобальний підхід','Ми розкриваємо Україну світові як привабливе місце для ведення бізнесу',['Сприяння міжнародній співпраці та партнерству','Широке медіа охоплення','Просування українського експорту в рамках топових світових подій'],'--sky','--blue',1],
+ ['Сприяння сталому розвитку','Ми створюємо, просуваємо, впроваджуємо та підтримуємо проєкти зі сталого розвитку',['Агро Варта','UNLIMIT Ukraine (підтримка малого бізнесу)','Різноманіття та інклюзія'],'--g1','--g2'],
+ ['Майстерня знань','Ми створюємо можливості для професійної освіти',['Освітні програми для співробітників членських компаній','Надихаючі лекції з визнаними експертами та лідерами думок','Програми для формування навичок майбутнього'],'--rose','--bord',1],
+ ['Потужний бренд роботодавця','У нас працюють найкращі таланти, аби надавати сервіс найвищого рівня для мемберів',['Планування розвитку персоналу та підвищення кваліфікації','Цікаві комунікаційні кампанії'],'--bord','--rose']
+];
+var BRD=[
+ ['Хокан Йюде','Президент Асоціації','Scania Ukraine','2023/11/Scania-2-scaled-e1700241173503.jpg'],
+ ['Олена Волошина','Віцепрезидентка','International Finance Corporation','2018/11/International-Finance-Corporation-Olena-Voloshyna-Head-of-IFC-Operations-in-Ukrain-300x300.jpg'],
+ ['Роман Янович','Віцепрезидент','Nestle Ukraine','2026/04/Roman_Ianovych_01042026.png'],
+ ['Олександр Фаркош','','JTI Ukraine','2026/03/Olexander_Farkosh.jpg-e1774881685402.webp'],
+ ['Маркіян Мальський','','ARZINGER','2025/11/Markian-Malskyy-scaled-e1764276646394-300x300.jpg'],
+ ['Олівер Гірліхс','','Bayer Ukraine','2020/12/Oliver-Gierlichs-scaled-e1629374220435-300x300.jpg'],
+ ['Томаш Фіала','','Dragon Capital','2019/10/Tomas-Fiala.png'],
+ ['Олександр Комаров','','Kyivstar','2024/11/Oleksandr_Komarov-e1731535182627.jpg'],
+ ['Катаріна Матернова','Почесна членкиня','Delegation of the EU to Ukraine','2023/11/Katarina-Mathernova-photo-e1700250729655.jpg'],
+ ['Ганна Мікулицька','','SAP Ukraine','2024/11/Ganna_Mikulytska.png'],
+ ['Тетяна Лукинюк','','Google Ukraine','2024/09/Tetiana_Lukyniuk.png'],
+ ['Олена Вдовиченко','','METRO Cash and Carry Ukraine','2021/05/Olena_Vdovychenko.png'],
+ ['Мауро Лонгобардо','','ArcelorMittal Kryvyi Rih','2020/11/Mauro_Longobardo-1.png'],
+ ['Наталія Гуріна','','Raiffeisen Bank','2026/01/Natalia_Gurina-e1767617049580.png'],
+ ['Тарас Кицмей','','SoftServe','2018/11/SoftServe-Ltd.-Taras-Kytsmey-President.jpg'],
+ ['Богдан Ярмоленко','','EY Ukraine','2021/12/Yarmolenko-Bogdan_new-e1629373978416-300x300.jpg']
+];
+var PRS=[
+ ['Бруно Кар’є','EdF',[[1999,2001]],'2017/08/Bruno.jpg'],['Алард Таувен','Philips',[[2001,2003]],'2017/08/Alard-Tauvel.jpg'],['Бьорн Маркстедт','Avis',[[2003,2006]],'2017/08/Bjorn-Markstedt_-Avis.jpg'],['Фредрік Свінхуфвуд','Tetra Pak',[[2006,2007]],'2017/08/Frederik-Svinhufvud_-Tetra-Pak.jpg'],['Андреа Раффаседер','Siemens',[[2007,2008]],'2017/08/Andrea-Raffaseder_-Siemens.jpg'],['Тронд Мое','Telenor',[[2008,2010]],'2017/08/trond-moe.jpg'],['Томаш Фіала','Dragon Capital',[[2010,2015],[2016,2021]],'2019/10/Tomas-Fiala.png'],['Кшиштоф Сідлєцкі','Astellas Pharma Europe BV',[[2015,2016]],'2017/08/Krzysztof_Siedlecki_Astellas_Pharma_Europe_BV-130x130.jpg'],['Тіберіу Діма','BASF',[[2021,2025]],'2020/11/Tiberiu-Dima.png'],['Хокан Йюде','Scania Ukraine',[[2025,2027]],'2023/11/Scania-2-scaled-e1700241173503.jpg']
+];
+var JOB=[
+ ['Чому працювати в ЕВA','Асоціація пропонує офіційне працевлаштування, своєчасну виплату заробітної плати, медичне страхування, систему винагородження, індивідуальний план розвитку, супер-команду та дружню корпоративну культуру.'],
+ ['Профайл працівника','Якщо ініціативність, проактивність, готовність постійно навчатися та розвиватися, фокус на людей – це про вас, тоді ми очікуємо на ваше резюме! Адже Асоціації важливо, аби співробітникам були дійсно близькі місія, цінності та культура спільноти.'],
+ ['Робота зі студентами та школярами','З 2011 року студенти 3–5 курсів ВУЗів України мають можливість проходити практику в Асоціації. Чверть наших практикантів успішно працює в ЕВА. Якщо ви бажаєте проходити практику в нас, напишіть нам: career@eba.com.ua. Асоціація також має навчальні програми для студентів («Успішний старт») та школярів (Coaching teens project “My future profession”).'],
+ ['ЕВА Alumni','Наш девіз: «Один раз в ЕВА, назавжди з ЕВА». З колишніми працівниками ми залишаємось на зв’язку незалежно від географії завдяки платформі ЕВА Alumni. А ще надаємо можливість відвідувати засідання комітетів, загальні зустрічі Асоціації та освітні програми для дорослих та дітей.']
+];
+var REP=[['2026','Піврічний звіт','--blue','--sky'],['2025','Річний звіт','--sky','--blue'],['2024','Річний звіт','--g1','--g2'],['2023','Річний звіт','--g2','--g1'],['2022','Річний звіт','--bord','--rose'],['2021','Піврічний звіт','--rose','--bord',U+'2022/05/EBA-Annual-Activity-Chart-2021.pdf']];
+var COD=[['Кодекс поведінки','2025/12/EBA_CODE_Conduct_UKR.pdf'],['Кодекс стандартів та етики зв’язків з громадськістю','2025/12/EBA_CODE_PR_UKR.pdf'],['Антикорупційна політика','2025/12/EBA_-Anti-corruption_Policy_UKR.pdf']];
+var ANC=[['Цінності','val'],['Правління','board'],['Команда','team'],['Кар’єра','job'],['Звіти','rep'],['Запитання','faq'],['Контакти','offices']];
+var ext=' target="_blank" rel="noopener"';
+function bar(p){return h(p[2],(y,i)=>{var l=(y[0]-1999)/28*100,w=(y[1]-y[0])/28*100,now=y[1]===2027,t=now?'2025 – до сьогодні':y[0]+' – '+y[1],last=i===p[2].length-1;
+  return `<span style="left:${l}%;width:calc(${w}% - 2px)"></span>`+(last?(l+w>60?`<em style="right:calc(${100-(p[2][0][0]-1999)/28*100}% + 10px)">`:`<em style="left:calc(${l+w}% + 10px)">`)+(p[2].length>1?p[2].map(v=>v.join(' – ')).join(', '):t)+'</em>':'')})}
+
+document.getElementById('app').innerHTML=`
+${HEADER('Про нас')}
+<header class="top"><h1 class="fl rv">Нас надихають<br>європейські цінності</h1>
+ <div class="hd rv"><div class="pills">${h(ANC,a=>`<a href="#${a[1]}"><span>${a[0]}</span></a>`)}</div><p>Ми покращуємо умови ведення бізнесу в Україні.</p></div>
+ <a class="film rv" href="https://www.youtube.com/watch?v=4RY5oqzNYF8"${ext}><span class="a"><small>Відео про Асоціацію</small><b class="fl">Work with Ukraine.<br>Invest in Ukraine.<br>Stand with Ukraine.</b></span><span class="b"><small>Дивитися на YouTube</small><i></i></span></a></header>
+
+<section class="sec about" style="border:0"><div class="g rv"><div class="meta"><h2>Асоціація</h2></div><div class="span2">
+ <p class="big fl">Асоціація була заснована в 1999 році за підтримки Європейської Комісії в Україні. З того часу ми виросли до одного з найбільш впливових та чисельних об’єднань бізнесу в Україні. Сьогодні це понад 900 компаній.</p>
+ <p>Ми працюємо для того, аби дати своїм компаніям можливість спільними зусиллями вирішити важливі для інвестиційного клімату України питання та покращити його на користь індустрії, суспільства, економіки та країни в цілому.</p>
+ <p>Європейська Бізнес Асоціація та її команда – це досвідчений та якісний GR-радник для вашої компанії, це допомога у налагодженні партнерських відносин з урядом, це шлях до встановлення ділових зв’язків з кращими міжнародними та українськими компаніями. Серед наших членів – компанії-лідери, які розділяють кращі європейські цінності ведення бізнесу.</p>
+ <h3>Наші активності та сфери діяльності</h3><ul>${h(ACT,a=>`<li>${a}</li>`)}</ul>
+ <p>Ми допомагаємо бізнесу охопити всю країну завдяки зв’язкам між офісами, що розташовані в Дніпрі, Києві, Львові, Одесі та Харкові, та активно сприяємо розвитку співробітництва між Україною та ЄС.</p>
+ <p>Серед наших переваг – можливості першокласного розвитку вас і ваших співробітників: найкращі тренери та ментори допоможуть розвивати професійні таланти та зростати в кар’єрі.</p></div></div></section>
+
+<section class="sec" id="val"><h2 class="ttl fl rv">Цінності Асоціації</h2><div class="val rv">${h(VAL,v=>`<article class="${v[5]?'dk':''}" style="background:var(${v[3]});color:var(${v[4]})"><h3 class="fl">${v[0]}</h3><p>${v[1]}</p><ul>${h(v[2],x=>`<li>${x}</li>`)}</ul></article>`)}
+ <article class="dk" style="background:var(--g2);color:var(--k)"><h3 class="fl">Книга корпоративної культури</h3><p>Ми багато часу приділили тому, щоб сформувати книгу культури Асоціації. Пропонуємо вам ознайомитись з нашими ключовими цінностями, які нас надихають та спонукають до нових прагнень.</p><a class="btn" href="${U}2023/07/EBA_Culture_Book.pdf"${ext}><span>Читати (PDF)</span></a></article></div></section>
+
+<section class="sec" id="board"><div class="g rv" style="margin-bottom:36px;align-items:end"><h2 class="ttl fl span2" style="margin:0">Правління</h2><p>Несе загальну відповідальність за стратегію. На засіданнях раз на місяць затверджує прийняття нових членів та обговорює інші рішення щодо діяльності Асоціації.</p></div>
+ <ul class="brd rv">${h(BRD,(b,i)=>`<li class="${i?'':'one'}"><div class="pt">${img(U+b[3],b[0])}</div><h3 class="fl">${b[0]}</h3><p>${b[1]?b[1]+'<br>':''}${b[2]}</p></li>`)}<li class="note"><p>Вибори Правління та Президента відбуваються на щорічних Загальних зборах членів Асоціації.</p></li></ul></section>
+
+<section class="sec prs"><h2 class="fl rv">Президенти Асоціації</h2><ul class="rv">${h(PRS,p=>`<li><div class="av">${img(U+p[3],p[0])}</div><div><b class="fl">${p[0]}</b><small>${p[1]}</small></div><div class="ax">${bar(p)}</div></li>`)}</ul></section>
+
+<section class="sec" id="team" style="border:0"><h2 class="ttl fl rv">Команда</h2><div class="tabs" id="tt" role="group" aria-label="Підрозділ"></div><ul class="tm" id="tl"></ul></section>
+
+<section class="sec job" id="job"><div class="two rv"><div><h2 class="fl">Кар’єра в Асоціації</h2><p>Європейська Бізнес Асоціація об’єднує професіоналів з різних сфер та індустрій. Працівники Асоціації є дуже різними і водночас дуже схожими, адже всіх нас об’єднує бажання допомагати бізнес-спільноті зробити Україну кращою державою для ведення бізнесу.</p><p>Ми – команда, яка підтримує, допомагає та розуміє. Ми проактивні, працюємо на результат та отримуємо задоволення від робочого процесу.</p><p><b style="font-weight:600">Переможець рейтингу ТОП-25 у 2023 році</b></p></div>
+ <div>${h(JOB,j=>`<details name="job"><summary>${j[0]}${PLUS}</summary><p>${j[1]}</p></details>`)}</div></div>
+ <div class="vac rv"><span class="d fl">11.08</span><b>Координатор/ка з розвитку бізнесу у м. Львів</b>${btn('Переглянути вакансію')}</div></section>
+
+<section class="sec" id="rep" style="border:0"><h2 class="ttl fl rv">Річні звіти</h2><div class="rep rv">${h(REP,r=>`<a style="background:var(${r[2]});color:var(${r[3]})"${r[4]?` href="${r[4]}"${ext}`:''}><b class="fl">${r[0]}</b><span>${r[1]}</span></a>`)}</div></section>
+
+<section class="sec cod"><div class="g rv"><div class="meta"><h2>Кодекс роботи</h2><a>Всі кодекси →</a></div><div class="span2"><p>Обов’язковою умовою членства в Європейській Бізнес Асоціації є дотримання трьох документів.</p><ul>${h(COD,c=>`<li><a class="fl" href="${U+c[1]}"${ext}>${c[0]}<small>PDF</small></a></li>`)}</ul></div></div></section>
+
+<section class="sec faq" id="faq"><h2 class="ttl fl rv">Запитання та відповіді</h2><div class="tabs" id="ft" role="group" aria-label="Тема запитань"></div><div id="fl"></div></section>
+
+<section class="sec off" id="offices"><h2 class="fl rv">Контакти</h2><div class="five rv">${h(E.offices,(o,i)=>`<div><img class="coa" src="${COA[i]}" alt="Герб: ${o.c}" loading="lazy" onerror="this.remove()"><h3 class="fl">${o.c}</h3><p>${o.a?o.a+'<br>':''}<a href="tel:${o.tel.replace(/[^+\d]/g,'')}">${o.tel}</a><br><a href="mailto:${o.m}">${o.m}</a></p></div>`)}</div>
+ <p class="note">Для листування: а/с №94, м. Київ, 01010. Поштомат Нової Пошти №4813, відділення №31, вул. Князів Острозьких, 5/2а, Київ.</p></section>
+${FOOTER()}`;
+
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  // одна логіка для вкладок команди й запитань
+  function tabs(box,names,show){
+    box.innerHTML=names.map(function(n,i){return '<button type="button" aria-pressed="'+!i+'">'+n+'</button>'}).join('');
+    var bs=[].slice.call(box.children);
+    bs.forEach(function(b,i){b.onclick=function(){bs.forEach(function(x){x.setAttribute('aria-pressed',x===b)});show(i)}});show(0);
+  }
+  tabs($('tt'),TEAM.map(function(t){return t.n+' <small>'+t.p.length+'</small>'}),function(i){
+    $('tl').className='tm'+(i?'':' few');
+    $('tl').innerHTML=TEAM[i].p.map(function(p){return '<li><div class="bust">'+img(p[2].indexOf('http')?U+p[2]:p[2],p[0])+'</div><h3 class="fl">'+p[0]+'</h3><p>'+p[1]+'</p></li>'}).join('');
+  });
+  var link=function(s){return s.replace(/[\w.]+@[\w.]+\w/g,'<a href="mailto:$&">$&</a>')};
+  tabs($('ft'),FAQ.map(function(f){return f.t}),function(i){
+    $('fl').innerHTML=FAQ[i].q.map(function(q,k){return '<details name="faq"'+(k?'':' open')+'><summary>'+q[0]+PLUS+'</summary>'+q[1].map(function(a){return '<p>'+a+'</p>'}).join('')+'</details>'}).join('')+'<p class="to">Інші запитання: '+link(FAQ[i].m)+'</p>';
+  });
+})();
+SHELL();
+</script>
+</body>
+</html>
