@@ -98,7 +98,7 @@ nav a.l.on:after{transform:none}
 .hero h1{font-size:var(--h);line-height:1.02;margin:18px 0 26px;white-space:nowrap}
 .poster{flex:1;min-height:0;display:grid;grid-template-columns:1.55fr 1fr;container-type:size;overflow:hidden}
 .poster>div{padding:5cqh 4.5cqh;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;min-width:0}
-.poster .l{background:var(--navy);color:var(--yel)}
+.poster .l{background:var(--navy);color:#fff}
 .poster .l small{font-size:max(11px,3.2cqh);color:#fff;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
 .poster .l b{font-size:min(19cqh,8.4cqw);line-height:.92;font-weight:600}
 .poster .r{background:var(--yel);color:var(--navy)}
@@ -150,12 +150,12 @@ nav a.l.on:after{transform:none}
 .map .pin:after{content:"";position:absolute;inset:-9px;border-radius:50%;border:1px solid var(--yel);animation:pulse 2.6s var(--ease) infinite}
 @keyframes pulse{0%{transform:scale(.4);opacity:1}100%{transform:scale(1.6);opacity:0}}
 .map h2{font-size:var(--h);line-height:1.02;max-width:13ch}
-.map .btn{background:var(--yel);color:var(--navy)}
-.map .btn:hover{background:#fff}
+.map .btn{background:#fff;color:var(--navy)}
+.map .btn:hover{background:#d5dcef}
 .map .g{position:relative;z-index:4;width:100%}
 
 /* 5 приєднання */
-.join{background:var(--yel);color:var(--navy);border:0;padding-top:110px;padding-bottom:110px}
+.join{background:var(--pale);color:var(--navy);border:0;padding-top:110px;padding-bottom:110px}
 .join h2{font-size:var(--h);line-height:1.02;max-width:20ch}
 .join h2 span{opacity:.25;transition:opacity .25s linear}
 .join .btn{background:var(--navy);color:#fff}
@@ -172,6 +172,7 @@ nav a.l.on:after{transform:none}
 .lg{flex:none;width:190px;height:96px;display:flex;align-items:center;justify-content:center;padding:22px 30px}
 .lg img{max-width:100%;max-height:100%;object-fit:contain;filter:url(#ink)}
 .logos{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.lg img{max-height:52px}.logos .lg img{max-height:66px}
 .logos .lg{width:auto;height:110px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
 
 /* 7–8 */
@@ -220,7 +221,7 @@ nav a.l.on:after{transform:none}
 .tg .n{font-size:84px;line-height:.9}
 .tg .btn{background:#fff;color:var(--k)}
 .tg .btn:hover{background:var(--k);color:#fff}
-.tg .meta{color:var(--yel)}
+.tg .meta{color:rgba(255,255,255,.75)}
 
 footer{background:var(--k);color:#fff;padding:64px 40px 32px}
 footer .fnav{display:flex;flex-direction:column;gap:6px;font-size:14px}
@@ -277,14 +278,14 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .osm{position:absolute;left:26px;bottom:12px;font-size:11px;color:rgba(17,17,17,.7)}.osm:hover{color:var(--k)}
 .of{background:var(--navy);color:#fff;padding:26px 28px 28px;display:flex;flex-direction:column;min-height:560px}
 .of .hh{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:22px}
-.of .hh b{font-size:clamp(44px,5vw,72px);line-height:.95;color:var(--yel);font-weight:500}
+.of .hh b{font-size:clamp(44px,5vw,72px);line-height:.95;color:#fff;font-weight:500}
 .of .hh img{height:66px;width:auto}
 .of h2{font-size:17px;font-weight:600;line-height:1.25;margin-bottom:8px}.of p{font-size:15px;line-height:1.45}
 .of .kl{margin:auto 0;padding:24px 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:end}
 .of .kl b{font-size:clamp(64px,6.4vw,92px);line-height:.76;letter-spacing:-.03em;font-weight:600}.of .kl span{font-size:13px;line-height:1.35}.of .kl a{text-decoration:underline;text-underline-offset:3px}
 .of dl{margin-top:auto}.of .kl+dl{margin-top:0}
 .of dl div{display:grid;grid-template-columns:86px minmax(0,1fr);gap:12px;padding:11px 0;border-top:1px solid rgba(255,255,255,.25);font-size:15px;line-height:1.35}
-.of dt{font-size:13px;color:var(--yel);padding-top:1px}.of dd{overflow-wrap:anywhere}.of a:hover{color:var(--yel)}
+.of dt{font-size:13px;color:rgba(255,255,255,.75);padding-top:1px}.of dd{overflow-wrap:anywhere}.of a:hover{color:var(--yel)}
 
 .sh{display:flex;justify-content:space-between;align-items:baseline;gap:24px;margin-bottom:28px}
 .hub li{display:grid;grid-template-columns:130px minmax(0,1fr) minmax(0,280px) auto;gap:24px;align-items:center;padding:20px 0;border-top:1px solid var(--line)}
@@ -334,7 +335,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 .ask{background:var(--navy);color:#fff;border:0;margin:0 40px 40px;padding:48px 40px}
 .ask .two{display:grid;grid-template-columns:1fr 1fr;gap:64px}
-.ask h2{color:var(--yel);margin-bottom:20px}.ask .two>div>p{font-size:16px;max-width:44ch}
+.ask h2{color:#fff;margin-bottom:20px}.ask .two>div>p{font-size:16px;max-width:44ch}
 .who{display:grid;grid-template-columns:120px 1fr;gap:18px;align-items:center;margin-top:48px}
 .who .av{width:120px;height:120px;overflow:hidden}.who .av img{width:100%;height:100%;object-fit:cover}
 .who b{display:block;font-size:18px;font-weight:600}.who span{font-size:14px}.who a:hover{color:var(--yel)}
@@ -470,7 +471,7 @@ window.EBA = {
 /* Спільне для всіх сторінок: іконки, шапка, футер, поява блоків */
 var E=window.EBA,h=window.$h;
 // сторінки, які вже зверстано; решта пунктів меню поки без посилань
-var PAGES={'Про нас':'about.html','Захист бізнесу':'advocacy.html','Події':'events.html','Розвиток':'development.html','Малий бізнес':'small-business.html','Дослідження':'research.html','Офіси':'offices.html'};
+var PAGES={'Про нас':'about.html','Захист бізнесу':'advocacy.html','Події':'events.html','Розвиток':'development.html','Малий бізнес':'small-business.html','Дослідження':'research.html','Офіси':'offices.html','Членам':'members.html'};
 function link(n){return PAGES[n]?` href="${PAGES[n]}"`:''}
 var EYE='<span class="ico"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></svg></span>';
 var SEARCH='<span class="ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg></span>';
@@ -562,7 +563,7 @@ ${HEADER('Офіси')}
 
 <section class="sec"><div class="sh"><h2 class="ttl fl">Фотогалерея</h2><a class="more">Дивитися всі →</a></div><div class="gal rv">${h(GAL,g=>`<a><div class="ph">${img(U+g[2],g[1])}</div><span class="tag">${g[0]}</span><b>${g[1]}</b></a>`)}</div></section>
 
-<section class="sec"><div class="sh"><h2 class="ttl fl">Відео</h2><a class="more">Дивитися всі →</a></div><div class="vid rv">${h(VID,(v,i)=>`<a><div class="vc" style="${i%2?'background:#d5dcef;color:var(--navy)':'background:var(--navy);color:var(--yel)'}"><b class="fl">${v[1]}</b><i class="play"></i></div><span class="tag" style="display:block;margin-top:12px">${v[0]}</span><b>${v[2]}</b></a>`)}</div></section>
+<section class="sec"><div class="sh"><h2 class="ttl fl">Відео</h2><a class="more">Дивитися всі →</a></div><div class="vid rv">${h(VID,(v,i)=>`<a><div class="vc" style="${i%2?'background:#d5dcef;color:var(--navy)':'background:var(--navy);color:#fff'}"><b class="fl">${v[1]}</b><i class="play"></i></div><span class="tag" style="display:block;margin-top:12px">${v[0]}</span><b>${v[2]}</b></a>`)}</div></section>
 
 <section class="sec"><div class="meta" style="margin-bottom:24px"><h2>Партнери подій</h2></div><div class="logos rv" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">${h(PRT,p=>lg({n:p[0],src:U+p[1]}))}</div></section>
 

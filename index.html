@@ -98,7 +98,7 @@ nav a.l.on:after{transform:none}
 .hero h1{font-size:var(--h);line-height:1.02;margin:18px 0 26px;white-space:nowrap}
 .poster{flex:1;min-height:0;display:grid;grid-template-columns:1.55fr 1fr;container-type:size;overflow:hidden}
 .poster>div{padding:5cqh 4.5cqh;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;min-width:0}
-.poster .l{background:var(--navy);color:var(--yel)}
+.poster .l{background:var(--navy);color:#fff}
 .poster .l small{font-size:max(11px,3.2cqh);color:#fff;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
 .poster .l b{font-size:min(19cqh,8.4cqw);line-height:.92;font-weight:600}
 .poster .r{background:var(--yel);color:var(--navy)}
@@ -150,12 +150,12 @@ nav a.l.on:after{transform:none}
 .map .pin:after{content:"";position:absolute;inset:-9px;border-radius:50%;border:1px solid var(--yel);animation:pulse 2.6s var(--ease) infinite}
 @keyframes pulse{0%{transform:scale(.4);opacity:1}100%{transform:scale(1.6);opacity:0}}
 .map h2{font-size:var(--h);line-height:1.02;max-width:13ch}
-.map .btn{background:var(--yel);color:var(--navy)}
-.map .btn:hover{background:#fff}
+.map .btn{background:#fff;color:var(--navy)}
+.map .btn:hover{background:#d5dcef}
 .map .g{position:relative;z-index:4;width:100%}
 
 /* 5 приєднання */
-.join{background:var(--yel);color:var(--navy);border:0;padding-top:110px;padding-bottom:110px}
+.join{background:var(--pale);color:var(--navy);border:0;padding-top:110px;padding-bottom:110px}
 .join h2{font-size:var(--h);line-height:1.02;max-width:20ch}
 .join h2 span{opacity:.25;transition:opacity .25s linear}
 .join .btn{background:var(--navy);color:#fff}
@@ -172,6 +172,7 @@ nav a.l.on:after{transform:none}
 .lg{flex:none;width:190px;height:96px;display:flex;align-items:center;justify-content:center;padding:22px 30px}
 .lg img{max-width:100%;max-height:100%;object-fit:contain;filter:url(#ink)}
 .logos{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.lg img{max-height:52px}.logos .lg img{max-height:66px}
 .logos .lg{width:auto;height:110px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
 
 /* 7–8 */
@@ -220,7 +221,7 @@ nav a.l.on:after{transform:none}
 .tg .n{font-size:84px;line-height:.9}
 .tg .btn{background:#fff;color:var(--k)}
 .tg .btn:hover{background:var(--k);color:#fff}
-.tg .meta{color:var(--yel)}
+.tg .meta{color:rgba(255,255,255,.75)}
 
 footer{background:var(--k);color:#fff;padding:64px 40px 32px}
 footer .fnav{display:flex;flex-direction:column;gap:6px;font-size:14px}
@@ -367,7 +368,7 @@ window.EBA = {
 /* Спільне для всіх сторінок: іконки, шапка, футер, поява блоків */
 var E=window.EBA,h=window.$h;
 // сторінки, які вже зверстано; решта пунктів меню поки без посилань
-var PAGES={'Про нас':'about.html','Захист бізнесу':'advocacy.html','Події':'events.html','Розвиток':'development.html','Малий бізнес':'small-business.html','Дослідження':'research.html','Офіси':'offices.html'};
+var PAGES={'Про нас':'about.html','Захист бізнесу':'advocacy.html','Події':'events.html','Розвиток':'development.html','Малий бізнес':'small-business.html','Дослідження':'research.html','Офіси':'offices.html','Членам':'members.html'};
 function link(n){return PAGES[n]?` href="${PAGES[n]}"`:''}
 var EYE='<span class="ico"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></svg></span>';
 var SEARCH='<span class="ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg></span>';
@@ -411,8 +412,8 @@ function SHELL(){
 </script>
 <script>
 var TC={'Успіхи':'var(--g1)','Прогреси':'var(--blue)','Листи':'var(--bord)','Зустрічі':'var(--red)'};
-var EP=[['var(--navy)','var(--yel)','var(--navy)','Код<br>ресурсу'],['var(--yel)','var(--navy)','var(--yel)','URC<br>2027'],['#d5dcef','var(--navy)','#fff','Інно-<br>вації'],['var(--navy)','#fff','var(--navy)','Регіони<br>в дії'],['var(--yel)','var(--navy)','var(--yel)','Тиждень<br>з AI']];
-var VC=[['var(--navy)','var(--yel)','Друге життя ресурсів'],['#d5dcef','var(--navy)','Фінансові інструменти'],['var(--navy)','var(--yel)','ESG під час війни'],['#d5dcef','var(--navy)','ESG-ризики']];
+var EP=[['var(--navy)','#fff','var(--navy)','Код<br>ресурсу'],['var(--yel)','var(--navy)','var(--yel)','URC<br>2027'],['#d5dcef','var(--navy)','#fff','Інно-<br>вації'],['var(--navy)','#fff','var(--navy)','Регіони<br>в дії'],['#d5dcef','var(--navy)','#fff','Тиждень<br>з AI']];
+var VC=[['var(--navy)','#fff','Друге життя ресурсів'],['#d5dcef','var(--navy)','Фінансові інструменти'],['var(--navy)','#fff','ESG під час війни'],['#d5dcef','var(--navy)','ESG-ризики']];
 var co=E.logos.slice(0,8), days=E.cal.filter(d=>d.items.length);
 
 document.getElementById('app').innerHTML=`

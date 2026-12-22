@@ -98,7 +98,7 @@ nav a.l.on:after{transform:none}
 .hero h1{font-size:var(--h);line-height:1.02;margin:18px 0 26px;white-space:nowrap}
 .poster{flex:1;min-height:0;display:grid;grid-template-columns:1.55fr 1fr;container-type:size;overflow:hidden}
 .poster>div{padding:5cqh 4.5cqh;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;min-width:0}
-.poster .l{background:var(--navy);color:var(--yel)}
+.poster .l{background:var(--navy);color:#fff}
 .poster .l small{font-size:max(11px,3.2cqh);color:#fff;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
 .poster .l b{font-size:min(19cqh,8.4cqw);line-height:.92;font-weight:600}
 .poster .r{background:var(--yel);color:var(--navy)}
@@ -150,12 +150,12 @@ nav a.l.on:after{transform:none}
 .map .pin:after{content:"";position:absolute;inset:-9px;border-radius:50%;border:1px solid var(--yel);animation:pulse 2.6s var(--ease) infinite}
 @keyframes pulse{0%{transform:scale(.4);opacity:1}100%{transform:scale(1.6);opacity:0}}
 .map h2{font-size:var(--h);line-height:1.02;max-width:13ch}
-.map .btn{background:var(--yel);color:var(--navy)}
-.map .btn:hover{background:#fff}
+.map .btn{background:#fff;color:var(--navy)}
+.map .btn:hover{background:#d5dcef}
 .map .g{position:relative;z-index:4;width:100%}
 
 /* 5 приєднання */
-.join{background:var(--yel);color:var(--navy);border:0;padding-top:110px;padding-bottom:110px}
+.join{background:var(--pale);color:var(--navy);border:0;padding-top:110px;padding-bottom:110px}
 .join h2{font-size:var(--h);line-height:1.02;max-width:20ch}
 .join h2 span{opacity:.25;transition:opacity .25s linear}
 .join .btn{background:var(--navy);color:#fff}
@@ -172,6 +172,7 @@ nav a.l.on:after{transform:none}
 .lg{flex:none;width:190px;height:96px;display:flex;align-items:center;justify-content:center;padding:22px 30px}
 .lg img{max-width:100%;max-height:100%;object-fit:contain;filter:url(#ink)}
 .logos{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.lg img{max-height:52px}.logos .lg img{max-height:66px}
 .logos .lg{width:auto;height:110px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
 
 /* 7–8 */
@@ -220,7 +221,7 @@ nav a.l.on:after{transform:none}
 .tg .n{font-size:84px;line-height:.9}
 .tg .btn{background:#fff;color:var(--k)}
 .tg .btn:hover{background:var(--k);color:#fff}
-.tg .meta{color:var(--yel)}
+.tg .meta{color:rgba(255,255,255,.75)}
 
 footer{background:var(--k);color:#fff;padding:64px 40px 32px}
 footer .fnav{display:flex;flex-direction:column;gap:6px;font-size:14px}
@@ -266,7 +267,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* ініціативи 2026: один квадрат = одна ініціатива */
 .score{display:grid;grid-template-columns:23fr 6.7fr;gap:16px}
 .score>div{padding:22px 24px 24px;display:flex;flex-direction:column;gap:28px;justify-content:space-between}
-.score .c{background:var(--navy);color:var(--yel)}.score .i{background:var(--yel);color:var(--navy)}
+.score .c{background:var(--navy);color:#fff}.score .i{background:var(--yel);color:var(--navy)}
 .score .h{display:flex;justify-content:space-between;gap:24px;align-items:flex-start}
 .score .h b{display:block;font-size:clamp(52px,6.6vw,96px);line-height:.8;font-weight:600;letter-spacing:-.02em}
 .score .h span{display:block;font-size:14px;line-height:1.35;color:#fff;margin-top:14px;max-width:26ch}.score .i .h span{color:var(--navy)}
@@ -286,7 +287,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .tool h2{font-size:13px;font-weight:500;color:var(--navy);margin-bottom:24px}
 .tool p{font-size:var(--h);line-height:1.12}
 .tool p span{transition:color .25s}.tool p span:hover{color:var(--blue)}
-.tool p i{font-style:normal;color:var(--yel)}
+.tool p i{font-style:normal;color:#9fb0de}
 
 /* комітети */
 .kom .hh2{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:end;margin-bottom:28px}
@@ -303,7 +304,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .kl button:hover{color:var(--blue)}
 .kl button[aria-expanded=true]{color:var(--blue);padding-left:14px}
 .kc{position:sticky;top:90px;background:var(--pale);display:grid;grid-template-rows:auto auto}
-.kc .u{background:var(--navy);color:var(--yel);padding:24px 26px 28px;min-height:270px;display:flex;flex-direction:column;justify-content:space-between;gap:32px}
+.kc .u{background:var(--navy);color:#fff;padding:24px 26px 28px;min-height:270px;display:flex;flex-direction:column;justify-content:space-between;gap:32px}
 .kc .u small{font-size:13px;color:#fff;font-weight:500}
 .kc .u b{font-size:44px;line-height:1;font-weight:600;overflow-wrap:break-word}
 .kc .d{padding:24px 26px 28px}
@@ -329,7 +330,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 .ask{background:var(--navy);color:#fff;border:0;margin:0 40px 40px;padding:48px 40px}
 .ask .two{display:grid;grid-template-columns:1fr 1fr;gap:64px}
-.ask h2{color:var(--yel)}
+.ask h2{color:#fff}
 .ask .who{margin-top:48px;grid-template-columns:120px 1fr}
 .ask .who .av{width:120px;height:120px;background:var(--pale)}
 .ask .who b{font-size:18px}.ask .who a:hover{color:var(--yel)}
@@ -513,7 +514,7 @@ window.REG=[
 /* Спільне для всіх сторінок: іконки, шапка, футер, поява блоків */
 var E=window.EBA,h=window.$h;
 // сторінки, які вже зверстано; решта пунктів меню поки без посилань
-var PAGES={'Про нас':'about.html','Захист бізнесу':'advocacy.html','Події':'events.html','Розвиток':'development.html','Малий бізнес':'small-business.html','Дослідження':'research.html','Офіси':'offices.html'};
+var PAGES={'Про нас':'about.html','Захист бізнесу':'advocacy.html','Події':'events.html','Розвиток':'development.html','Малий бізнес':'small-business.html','Дослідження':'research.html','Офіси':'offices.html','Членам':'members.html'};
 function link(n){return PAGES[n]?` href="${PAGES[n]}"`:''}
 var EYE='<span class="ico"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></svg></span>';
 var SEARCH='<span class="ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg></span>';
