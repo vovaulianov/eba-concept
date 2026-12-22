@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EBA — конструктор постів</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--k:#111;--w:#fff;--blue:#4a6fe6;--line:rgba(17,17,17,.14);--mute:rgba(17,17,17,.62)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:14px/1.4 "Inter",sans-serif;color:var(--k);background:var(--w);height:100dvh;display:grid;grid-template:auto 1fr/1fr 380px;overflow:hidden}
+button,textarea,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+header{grid-column:1/-1;display:flex;align-items:center;gap:9px;padding:14px 28px;border-bottom:1px solid var(--line)}
+.logo{font:600 36px/1 "EBA Flare",sans-serif;letter-spacing:.015em;text-box:trim-both cap alphabetic}
+.desc{font-size:8.6px;line-height:1.135;font-weight:600;letter-spacing:.08em;text-transform:uppercase;text-box:trim-both cap alphabetic}
+header h1{font-size:15px;font-weight:500;margin-left:auto}
+.stage{min-height:0;min-width:0;padding:32px;background:#f1f2f0;display:flex;align-items:center;justify-content:center;container-type:size}
+canvas{display:block;box-shadow:0 20px 50px -30px rgba(0,0,0,.45)}
+.side{border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+.ctl{overflow:auto;flex:1;padding:4px 24px 28px}
+fieldset{border:0;padding-top:22px;min-width:0}
+legend,.lb{float:left;width:100%;font-weight:500;margin-bottom:10px}
+legend+*{clear:both}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.pill{height:36px;padding:0 15px;border-radius:99px;box-shadow:inset 0 0 0 1px var(--line);transition:background .2s,color .2s}
+.pill:hover{box-shadow:inset 0 0 0 1px var(--k)}
+.pill[aria-pressed=true]{background:var(--k);color:#fff;box-shadow:none}
+.lay{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.lay button{padding:10px 4px 9px;border-radius:10px;box-shadow:inset 0 0 0 1px var(--line);font-size:12px;display:flex;flex-direction:column;align-items:center;gap:7px}
+.lay button:hover{box-shadow:inset 0 0 0 1px var(--k)}
+.lay button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--k)}
+.lay svg{width:38px;height:28px;display:block}
+.pal{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.pal button{height:44px;border-radius:10px;overflow:hidden;display:flex;box-shadow:0 0 0 1px var(--line)}
+.pal button i{flex:1;height:100%}
+.pal button i:first-child{flex:1.55}
+.pal button[aria-pressed=true]{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--k)}
+label.f{display:block;margin-bottom:14px}
+label.f>span{display:block;color:var(--mute);font-size:12px;margin-bottom:5px}
+textarea,input[type=text]{display:block;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:15px;resize:vertical}
+textarea:hover,input[type=text]:hover{border-color:var(--k)}
+input[type=range]{width:100%;accent-color:var(--k);display:block;height:24px}
+details{margin-top:14px}
+summary{cursor:pointer;color:var(--mute)}summary:hover{color:var(--k)}
+.sw{display:flex;align-items:center;margin-top:10px;gap:2px}
+.sw span{flex:1;font-size:12px;color:var(--mute)}
+.sw button{width:26px;height:26px;display:grid;place-items:center}
+.sw button i{width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(17,17,17,.2)}
+.sw button[aria-pressed=true] i{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--k)}
+.out{border-top:1px solid var(--line);padding:16px 24px 18px}
+.out .row{flex-wrap:nowrap}
+.btn{height:46px;border-radius:99px;padding:0 20px;font-weight:500;white-space:nowrap;box-shadow:inset 0 0 0 1px var(--k)}
+.btn:hover{background:var(--k);color:#fff}
+.btn.p{background:var(--blue);color:#fff;box-shadow:none;flex:1}.btn.p:hover{background:var(--k)}
+#msg{font-size:12px;color:var(--mute);margin-top:10px;min-height:17px}
+@media(max-width:860px){
+ body{display:block;height:auto;overflow:visible}
+ header{padding:14px 20px}
+ .stage{position:sticky;top:0;z-index:2;height:46dvh;padding:16px}
+ .side{border:0}.ctl{overflow:visible;padding:0 20px 24px}
+ .out{position:sticky;bottom:0;background:#fff;padding:12px 20px 10px;z-index:3}
+ textarea,input[type=text]{font-size:16px}
+}
+</style>
+</head>
+<body>
+<header><span class="logo">EBA</span><span class="desc">European<br>Business<br>Association</span><h1>Конструктор постів</h1></header>
+<main class="stage"><canvas id="c" role="img"></canvas></main>
+<aside class="side">
+ <div class="ctl">
+  <fieldset><legend>Почати з прикладу</legend><div class="row" id="tpl"></div></fieldset>
+  <fieldset><legend>Формат</legend><div class="row" id="fmt"></div></fieldset>
+  <fieldset><legend>Композиція</legend><div class="lay" id="lay"></div>
+   <div id="ratioBox" style="padding-top:14px"><label class="f" style="margin:0"><span>Розмір головного блоку</span><input type="range" id="ratio" min="45" max="75"></label></div>
+   <div class="row" style="padding-top:8px"><button class="pill" id="flip">Поміняти блоки місцями</button></div>
+  </fieldset>
+  <fieldset><legend>Тексти</legend><div>
+   <label class="f"><span>Заголовок. Enter переносить рядок</span><textarea id="title" rows="3"></textarea></label>
+   <label class="f"><span>Розмір заголовка</span><input type="range" id="scale" min="35" max="100"></label>
+   <label class="f"><span>Акцент: дата, рік або цифра</span><input type="text" id="accent"></label>
+   <label class="f"><span>Текст у рамці</span><input type="text" id="cta"></label>
+   <span class="lb" style="color:var(--mute);font-size:12px;font-weight:400;margin-bottom:6px">Підпис угорі</span>
+   <div class="row" id="sign" style="clear:both;margin-bottom:10px"></div>
+   <input type="text" id="label" aria-label="Текст підпису">
+  </div></fieldset>
+  <fieldset><legend>Кольори</legend><div class="pal" id="pal"></div>
+   <details><summary>Налаштувати окремо</summary><div id="sw"></div></details>
+  </fieldset>
+ </div>
+ <div class="out"><div class="row"><button class="btn p" id="save">Завантажити PNG</button><button class="btn" id="copy">Копіювати</button></div><p id="msg" role="status"></p></div>
+</aside>
+<script>
+const $=i=>document.getElementById(i), cv=$('c'), x=cv.getContext('2d');
+const C={blue:['#4a6fe6','Синій'],sky:['#a6d3e4','Блакитний'],g1:['#4a7a2c','Зелений'],g2:['#b7d96b','Салатовий'],bord:['#5b1e36','Бордовий'],red:['#c8482c','Червоний'],rose:['#f39478','Світло-червоний'],w:['#ffffff','Білий'],k:['#111111','Чорний']};
+const FMT={sq:['Квадрат 1:1',1080,1080],pt:['Пост 4:5',1080,1350],st:['Сторіз 9:16',1080,1920],ls:['Банер 16:9',1920,1080]};
+const LAY={cols:['Колонки','<path d="M0 0h23v28H0z"/><path opacity=".35" d="M23 0h15v28H23z"/>'],rows:['Смуги','<path d="M0 0h38v17H0z"/><path opacity=".35" d="M0 17h38v11H0z"/>'],three:['Три блоки','<path d="M0 0h38v17H0z"/><path opacity=".35" d="M0 17h19v11H0z"/><path opacity=".6" d="M19 17h19v11H19z"/>'],solid:['Суцільний','<path d="M0 0h38v28H0z"/>']};
+// [фон A, текст A, фон B, текст B, фон C, текст C]
+const PAL=[['blue','sky','sky','blue','k','w'],['bord','rose','rose','bord','red','w'],['g1','g2','g2','g1','k','g2'],['red','w','rose','k','bord','rose'],['sky','blue','blue','sky','w','k'],['g2','k','g1','g2','w','k'],['k','sky','sky','k','blue','w'],['w','k','blue','w','sky','k']];
+const SLOT=['Головний блок','Текст на ньому','Другий блок','Текст на ньому','Третій блок','Текст на ньому'];
+const TPL={
+ 'Опитування':{title:'Податковий\nІндекс',accent:'2026',cta:'Пройти опитування →',pal:0,lay:'cols'},
+ 'Подія':{title:'Інвестиції\nзадля стійкості\nУкраїни',accent:'27.01',cta:'Таллінн, 13:30',pal:1,lay:'rows'},
+ 'Лекція':{title:'Продавець 2027:\nробочий тиждень\nз AI',accent:'10.02',cta:'Zoom, 11:00',pal:6,lay:'three'},
+ 'Цифра':{title:'Компаній\nв Асоціації',accent:'949',cta:'Долучитися →',pal:2,lay:'rows'},
+ 'Новина':{title:'EBA підтримує\nдетінізацію\nавтомобільного\nринку',accent:'',cta:'Читати на eba.com.ua',pal:3,lay:'solid'}
+};
+const base={fmt:'sq',lay:'cols',ratio:61,flip:false,scale:100,sign:'text',label:'Європейська Бізнес Асоціація',title:'',accent:'',cta:'',col:PAL[0]};
+let S=load()||{...base,...pick('Опитування')};
+function pick(n){const {pal,...t}=TPL[n];return {...t,col:[...PAL[pal]],scale:100,flip:false}}
+function load(){try{const s=JSON.parse(localStorage.getItem('eba-posts'));return s&&FMT[s.fmt]&&LAY[s.lay]&&s.col&&s.col.every(c=>C[c])?{...base,...s}:null}catch(e){return null}}
+function store(){try{localStorage.setItem('eba-posts',JSON.stringify(S))}catch(e){}}
+
+// canvas не вміє font-variation-settings, тож беремо в Google готовий зріз FLAR=100 і даємо йому власну назву
+const flare=fetch('https://fonts.googleapis.com/css2?family=Commissioner:FLAR,wght@100,600&display=swap').then(r=>r.text()).then(t=>{const e=document.createElement('style');e.textContent=t.replaceAll("'Commissioner'","'EBA Flare'");document.head.append(e)}).catch(()=>{});
+
+/* ---------- малювання ---------- */
+const FL='"EBA Flare",sans-serif', GO='"Inter",sans-serif', col=i=>C[S.col[i]][0];
+const font=(s,f)=>{x.font=`600 ${s}px ${f}`};
+const wd=(t,tr=0)=>x.measureText(t).width+tr*t.length;
+function put(t,X,Y,tr=0){ if(!tr)return x.fillText(t,X,Y); for(const ch of t){x.fillText(ch,X,Y);X+=x.measureText(ch).width+tr} }
+function wrap(t,w,tr=0){
+  const out=[];
+  for(const p of t.split('\n')){let l='';for(const k of p.split(/\s+/)){const n=l?l+' '+k:k;if(l&&wd(n,tr)>w){out.push(l);l=k}else l=n}out.push(l)}
+  while(out.length&&!out[out.length-1])out.pop();
+  return out;
+}
+const cap=()=>x.measureText('Н').actualBoundingBoxAscent;
+// найбільший кегль, за якого текст вміщується в прямокутник без розриву слів
+function fit(t,w,h,max,lh){
+  // ручні переноси поважаємо, поки заголовок не стає через них надто дрібним
+  const a=t.includes('\n')?search(t,w,h,max,lh,false):0,b=search(t,w,h,max,lh,true);return a>=b*.6?a:b;
+}
+function search(t,w,h,max,lh,soft){
+  let lo=8,hi=Math.max(8,max),best=null;
+  for(let i=0;i<22;i++){const s=(lo+hi)/2;font(s,FL);const L=wrap(t,w);
+    const ok=(soft||L.length<=t.trimEnd().split('\n').length)&&L.every(l=>wd(l)<=w)&&cap()+(L.length-1)*s*lh<=h; if(ok){best=s;lo=s}else hi=s}
+  return best||8;
+}
+function big(t,b,max,lh,scale,color,bottom){
+  if(!t.trim()||b.h<=0)return 0;
+  let s=fit(t,b.w,b.h,max,lh)*scale;font(s,FL);const L=wrap(t,b.w),c=cap(),H=c+(L.length-1)*s*lh;
+  x.fillStyle=color;let y=(bottom?b.y+b.h-H:b.y)+c;
+  for(const l of L){put(l,b.x-s*.035,y);y+=s*lh}
+  return H;
+}
+function sign(b,u,color){
+  x.fillStyle=color;
+  if(S.sign==='none')return 0;
+  if(S.sign==='logo'){
+    const s=u*8.6;font(s,FL);const c=cap();put('EBA',b.x-s*.05,b.y+c,s*.015);const w=wd('EBA',s*.015);
+    const d=s*.2386;font(d,GO);const dc=cap(),st=(c-dc)/2;
+    ['EUROPEAN','BUSINESS','ASSOCIATION'].forEach((l,i)=>put(l,b.x-s*.05+w+s*.17,b.y+dc+st*i,d*.08));
+    return c;
+  }
+  const t=S.label.trim().toUpperCase();if(!t)return 0;
+  const s=u*2.7,tr=s*.08;font(s,GO);const c=cap(),L=wrap(t,b.w,tr);
+  L.forEach((l,i)=>put(l,b.x,b.y+c+i*s*1.3,tr));return c+(L.length-1)*s*1.3;
+}
+function cta(b,u,color){
+  const t=S.cta.trim();if(!t)return 0;
+  let s=u*3.7;const px=.75,py=.72;font(s,GO);
+  while(s>u*2.6&&wd(t)>b.w-2*s*px){s*=.97;font(s,GO)}
+  const L=wrap(t,b.w-2*s*px),c=cap(),H=c+(L.length-1)*s*1.12+2*s*py,W=Math.max(...L.map(l=>wd(l)))+2*s*px,lw=u*.38;
+  x.strokeStyle=x.fillStyle=color;x.lineWidth=lw;x.strokeRect(b.x+lw/2,b.y+b.h-H+lw/2,W-lw,H-lw);
+  L.forEach((l,i)=>put(l,b.x+s*px,b.y+b.h-H+s*py+c+i*s*1.12));return H;
+}
+function draw(){
+  const [,W,H]=FMT[S.fmt];if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
+  const u=Math.min(W,H)/100,p=5.4*u,gap=6*u,r=S.ratio/100;
+  // у сторіз верх і низ перекриває інтерфейс Instagram
+  const top=S.fmt==='st'?230:0,bot=S.fmt==='st'?250:0;
+  x.textBaseline='alphabetic';x.textAlign='left';
+  const box=(X,Y,w,h,i)=>{x.fillStyle=col(i);x.fillRect(Math.round(X),Math.round(Y),Math.ceil(w),Math.ceil(h));
+    const t=Y<1?top:0,b=Y+h>H-1?bot:0;return {x:X+p,y:Y+p+t,w:w-2*p,h:h-2*p-t-b}};
+  const main=b=>{const h=sign(b,u,light(S.col[0])?C.k[0]:C.w[0]);
+    const y=h?h+gap:0;big(S.title,{x:b.x,y:b.y+y,w:b.w,h:b.h-y},Math.min(W,H)*.3,.94,S.scale/100,col(1),true)};
+  const acc=(b,i,c)=>{const h=c?cta(b,u,light(S.col[i-1])?C.k[0]:C.w[0]):0,y=h?h+gap:0;big(S.accent,{x:b.x,y:b.y,w:b.w,h:b.h-y},Math.min(W,H)*.42,.94,1,col(i),false)};
+  const f=S.flip;
+  if(S.lay==='solid'){
+    const b=box(0,0,W,H,0);const c=light(S.col[0])?C.k[0]:C.w[0];
+    let a=sign(b,u,c),z=cta(b,u,c);a=a?a+gap:0;z=z?z+gap:0;
+    const inn={x:b.x,y:b.y+a,w:b.w,h:b.h-a-z},hasA=S.accent.trim();
+    const ah=hasA?inn.h*.34:0;
+    if(hasA)big(S.accent,{...inn,h:ah},Math.min(W,H)*.42,.94,1,S.col[2]===S.col[0]?col(1):col(2),false);
+    const y=hasA?ah+gap:0;big(S.title,{x:inn.x,y:inn.y+y,w:inn.w,h:inn.h-y},Math.min(W,H)*.3,.94,S.scale/100,col(1),true);
+  }else if(S.lay==='cols'){
+    const w=Math.round(W*r),a=box(f?W-w:0,0,w,H,0),b=box(f?0:w,0,W-w,H,2);main(a);acc(b,3,true);
+  }else if(S.lay==='rows'){
+    const h=Math.round(H*r),a=box(0,f?H-h:0,W,h,0),b=box(0,f?0:h,W,H-h,2);main(a);acc(b,3,true);
+  }else{
+    const h=Math.round(H*r),w=Math.round(W/2),y=f?0:h,a=box(0,f?H-h:0,W,h,0),b=box(0,y,w,H-h,2),c=box(w,y,W-w,H-h,4);
+    main(a);acc(b,3,false);cta(c,u,col(5));
+  }
+  cv.setAttribute('aria-label','Пост: '+[S.title.replace(/\n/g,' '),S.accent,S.cta].filter(Boolean).join('. '));
+  size();
+}
+function light(k){const n=parseInt(C[k][0].slice(1),16),l=v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4};return .2126*l(n>>16)+.7152*l(n>>8&255)+.0722*l(n&255)>.3}
+function size(){const s=cv.parentElement,cs=getComputedStyle(s),w=s.clientWidth-2*parseFloat(cs.paddingLeft),h=s.clientHeight-2*parseFloat(cs.paddingTop),k=Math.min(w/cv.width,h/cv.height);cv.style.width=cv.width*k+'px';cv.style.height=cv.height*k+'px'}
+// Google Fonts віддає шрифт частинами за абетками: просимо саме ті, що є в тексті
+function fonts(){const t='EBA НAa0'+S.title+S.accent+S.cta+S.label+S.label.toUpperCase();return flare.then(()=>Promise.all([document.fonts.load('600 40px "EBA Flare"',t),document.fonts.load('600 40px "Inter"',t)])).catch(()=>{})}
+
+/* ---------- панель ---------- */
+const hit=(b,v)=>b.setAttribute('aria-pressed',v);
+function list(id,o,html,on){for(const k of Object.keys(o)){const b=document.createElement('button');b.type='button';b.dataset.k=k;html(b,o[k],k);b.onclick=()=>{on(k);upd()};$(id).append(b)}}
+const pill=(b,v,k)=>{b.className='pill';b.textContent=Array.isArray(v)?v[0]:typeof v==='string'?v:k};
+list('tpl',TPL,pill,k=>{Object.assign(S,pick(k));adapt()});
+list('fmt',FMT,pill,k=>{S.fmt=k;adapt()});
+list('lay',LAY,(b,v)=>b.innerHTML=`<svg viewBox="0 0 38 28">${v[1]}</svg>${v[0]}`,k=>S.lay=k);
+list('sign',{text:'Текст',logo:'Логотип',none:'Без підпису'},pill,k=>S.sign=k);
+PAL.forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',C[p[0]][1]+' і '+C[p[2]][1].toLowerCase());b.innerHTML=`<i style="background:${C[p[0]][0]}"></i><i style="background:${C[p[2]][0]}"></i>`;b.onclick=()=>{S.col=[...p];upd()};$('pal').append(b)});
+SLOT.forEach((n,i)=>{const r=document.createElement('div');r.className='sw';r.innerHTML=`<span>${n}</span>`;for(const k in C){const b=document.createElement('button');b.type='button';b.dataset.k=k;b.title=C[k][1];b.setAttribute('aria-label',n+': '+C[k][1]);b.innerHTML=`<i style="background:${C[k][0]}"></i>`;
+  b.onclick=()=>{const o=i^1;if(S.col[o]===k)S.col[o]=S.col[i];S.col[i]=k;upd()};r.append(b)}$('sw').append(r)});
+// вузькі колонки у вертикальному кадрі не читаються, смуги в банері теж
+function adapt(){if(S.fmt==='st'||S.fmt==='pt'){if(S.lay==='cols')S.lay='rows'}else if(S.fmt==='ls'&&S.lay==='rows')S.lay='cols'}
+for(const id of ['title','accent','cta','label'])$(id).oninput=e=>{S[id]=e.target.value;upd()};
+for(const id of ['ratio','scale'])$(id).oninput=e=>{S[id]=+e.target.value;upd()};
+$('flip').onclick=()=>{S.flip=!S.flip;upd()};
+function upd(){
+  for(const id of ['title','accent','cta','label','ratio','scale'])if($(id).value!=S[id])$(id).value=S[id];
+  for(const id of ['fmt','lay','sign'])for(const b of $(id).children)hit(b,b.dataset.k===S[id]);
+  [...$('pal').children].forEach((b,i)=>hit(b,PAL[i].join()===S.col.join()));
+  [...$('sw').children].forEach((r,i)=>{r.querySelectorAll('button').forEach(b=>hit(b,b.dataset.k===S.col[i]));r.style.display=i>3&&S.lay!=='three'?'none':''});
+  $('label').style.display=S.sign==='text'?'':'none';
+  $('ratioBox').style.display=$('flip').style.display=S.lay==='solid'?'none':'';
+  $('msg').textContent=`${FMT[S.fmt][1]}×${FMT[S.fmt][2]} px`;
+  store();draw();fonts().then(draw);
+}
+const blob=()=>fonts().then(()=>{draw();return new Promise((r,j)=>cv.toBlob(b=>b?r(b):j(),'image/png'))});
+$('save').onclick=async()=>{const b=await blob(),a=document.createElement('a');a.href=URL.createObjectURL(b);
+  a.download=`EBA_${(S.title||'post').trim().replace(/[^\p{L}\p{N}]+/gu,'-').slice(0,40)}_${cv.width}x${cv.height}.png`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);$('msg').textContent='Файл збережено в завантаження'};
+$('copy').onclick=async()=>{try{await navigator.clipboard.write([new ClipboardItem({'image/png':blob()})]);$('msg').textContent='Зображення скопійовано'}catch(e){$('msg').textContent='Браузер не дозволив копіювання. Завантажте PNG'}};
+new ResizeObserver(size).observe(cv.parentElement);
+upd();
+</script>
+</body>
+</html>

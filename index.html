@@ -7,7 +7,7 @@
 <title>EBA — концепт A · Археологія</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght,FLAR@300..700,0..100&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght,FLAR@300..700,0..100&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --k:#111111;--w:#ffffff;
@@ -19,7 +19,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:"Golos Text",system-ui,sans-serif;background:var(--w);color:var(--k);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+body{font-family:"Inter",system-ui,sans-serif;background:var(--w);color:var(--k);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none;cursor:pointer}
 ul{list-style:none}
 img{display:block;max-width:100%}
@@ -216,7 +216,7 @@ footer .offs b{display:block;font-size:14px;font-weight:500;margin-bottom:6px;co
 footer .legal{margin-top:40px;font-size:12px;color:rgba(255,255,255,.55);display:flex;gap:24px;justify-content:space-between}
 
 @media(max-width:900px){
- .hero{height:auto}.hero .hg{grid-template-columns:1fr}.hero h1{white-space:normal}.poster{min-height:260px}.ep{display:none}
+ .hero{height:auto}.hero .hg{grid-template-columns:1fr}.hero h1{white-space:normal}.poster{min-height:260px}.poster .r span{font-size:11.5px;padding:.5em .55em}.ep{display:none}
  .g,.duo,.cols4,.off .five,.vid,footer .offs,.cards,.cal .day{grid-template-columns:1fr}
  .feat li a{grid-template-columns:1fr 40px}.feat .arr{grid-column:2;grid-row:1;width:36px;height:36px}.feat li a>div{grid-column:1}
  .span2{grid-column:auto}
@@ -367,7 +367,7 @@ document.getElementById('app').innerHTML=`
 <section class="hero"><div class="hg">
   <div class="lead rv"><div><span class="chip"><i style="background:var(--blue)"></i><span>${E.news[0].dl} · Новини Асоціації</span></span></div>
     <h1 class="fl">${E.news[0].t.replace(' «','<br>«')}</h1>
-    <div class="poster"><div class="l"><small>Європейська Бізнес Асоціація</small><b class="fl">Податковий<br>Індекс</b></div><div class="r"><b class="fl">2026</b><span>Пройти опитування →</span></div></div></div>
+    <div class="poster"><div class="l"><small>Європейська Бізнес Асоціація</small><b class="fl">Податковий<br>Індекс</b></div><div class="r"><b class="fl">2026</b><span>Пройти опитування&nbsp;→</span></div></div></div>
   <div class="list rv"><ul>${h(E.news.slice(1),n=>`<li><a><span class="tag">${n.d}</span><b>${n.t}</b></a></li>`)}</ul>
     <p style="margin-top:18px"><a class="more">Усі новини Асоціації →</a></p></div>
 </div></section>
