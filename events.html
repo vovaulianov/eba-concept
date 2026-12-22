@@ -11,7 +11,7 @@
 <style>
 :root{
   --k:#111111;--w:#ffffff;
-  --navy:#1c2a5c;--blue:#4a6fe6;--sky:#a6d3e4;
+  --navy:#1c2a5c;--yel:#f6c544;--pale:#eaeef8;--blue:#4a6fe6;--sky:#a6d3e4;
   --g1:#4a7a2c;--g2:#b7d96b;
   --bord:#5b1e36;--red:#c8482c;--rose:#f39478;
   --line:rgba(17,17,17,.14);--mute:rgba(17,17,17,.58);
@@ -43,7 +43,7 @@ img{display:block;max-width:100%}
 .chip>span,.btn>span,.pills a>span{display:block;text-box:trim-both cap alphabetic}
 .chip{height:28px;padding:0 12px;font-size:12px;border:1px solid var(--line);gap:7px}
 .chip i{width:7px;height:7px;border-radius:50%;background:var(--k)}
-.btn{height:46px;padding:0 24px;font-size:14px;background:var(--blue);color:#fff;transition:background .25s,color .25s,transform .25s var(--ease)}
+.btn{height:46px;padding:0 24px;font-size:14px;background:var(--navy);color:#fff;transition:background .25s,color .25s,transform .25s var(--ease)}
 .btn:hover{background:var(--k)}
 .btn.o{background:transparent;color:inherit;box-shadow:inset 0 0 0 1px currentColor}
 .btn.o:hover{background:var(--k);color:#fff;box-shadow:none}
@@ -84,7 +84,7 @@ nav.stuck{border-color:var(--line);padding-top:10px;padding-bottom:10px}
 nav a.l{position:relative;padding:4px 0}
 nav a.l:after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
 nav a.l:hover:after{transform:scaleX(1)}
-nav .star{color:var(--red)}
+nav .star{color:var(--blue)}
 nav a.l.on:after{transform:none}
 .menu{position:fixed;left:0;right:0;bottom:0;z-index:19;background:#fff;padding:20px 20px 32px;display:flex;flex-direction:column;align-items:flex-start;overflow:auto}
 .menu[hidden]{display:none}
@@ -98,12 +98,12 @@ nav a.l.on:after{transform:none}
 .hero h1{font-size:var(--h);line-height:1.02;margin:18px 0 26px;white-space:nowrap}
 .poster{flex:1;min-height:0;display:grid;grid-template-columns:1.55fr 1fr;container-type:size;overflow:hidden}
 .poster>div{padding:5cqh 4.5cqh;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;min-width:0}
-.poster .l{background:var(--blue);color:var(--sky)}
+.poster .l{background:var(--navy);color:var(--yel)}
 .poster .l small{font-size:max(11px,3.2cqh);color:#fff;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
 .poster .l b{font-size:min(19cqh,8.4cqw);line-height:.92;font-weight:600}
-.poster .r{background:var(--sky);color:var(--blue)}
+.poster .r{background:var(--yel);color:var(--navy)}
 .poster .r b{font-size:min(34cqh,15cqw);line-height:.78;font-weight:600;letter-spacing:-.02em}
-.poster .r span{font-size:max(13px,4.4cqh);font-weight:600;color:var(--k);border:2px solid var(--k);padding:.45em .7em;line-height:1}
+.poster .r span{font-size:max(13px,4.4cqh);font-weight:600;color:var(--navy);border:2px solid var(--navy);padding:.45em .7em;line-height:1}
 .hero .list li a{padding:14px 0;border-top:1px solid var(--line);display:block}
 .hero .list .tag{display:block;margin-bottom:4px}
 .hero .list li:last-child a{border-bottom:1px solid var(--line)}
@@ -111,7 +111,7 @@ nav a.l.on:after{transform:none}
 .hero .list a:hover b{color:var(--blue)}
 
 /* 2 основні заходи */
-.feat{background:var(--sky);border:0;margin-top:40px}
+.feat{background:var(--pale);border:0;margin-top:40px}
 .feat li a{position:relative;display:grid;grid-template-columns:1fr 2.6fr 2fr 48px;gap:32px;padding:24px 0;border-top:1px solid var(--line);align-items:start;transition:padding .35s var(--ease)}
 .feat li:last-child a{border-bottom:1px solid var(--line)}
 .feat .date{font-size:44px;line-height:1}
@@ -135,36 +135,36 @@ nav a.l.on:after{transform:none}
 .cal .day p span{color:var(--mute)}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
 .cards a{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px;min-height:200px;display:flex;flex-direction:column;justify-content:space-between;transition:background .3s,color .3s}
-.cards .date{font-size:30px;line-height:1;color:var(--blue);transition:color .3s;margin-bottom:8px}
+.cards .date{font-size:30px;line-height:1;color:var(--navy);transition:color .3s;margin-bottom:8px}
 .cards h4{font-size:15px;font-weight:500;line-height:1.3}
-.cards a:hover{background:var(--blue);color:#fff}
+.cards a:hover{background:var(--navy);color:#fff}
 .cards a:hover .date,.cards a:hover .tag{color:#fff}
 
 /* 4 карта */
-.map{background:#356712;color:var(--g2);border:0;position:relative;overflow:hidden;min-height:480px;display:flex;align-items:flex-end}
-.map .art{position:absolute;right:0;top:0;bottom:0;width:58%;background:var(--g1);isolation:isolate}
+.map{background:var(--navy);color:#fff;border:0;position:relative;overflow:hidden;min-height:480px;display:flex;align-items:flex-end}
+.map .art{position:absolute;right:0;top:0;bottom:0;width:58%;background:#324164;isolation:isolate}
 .map .art img{position:absolute;inset:8% 6%;width:88%;height:84%;object-fit:contain;filter:brightness(0) invert(1)}
-.map .art:before{content:"";position:absolute;inset:0;z-index:1;background:var(--g2);mix-blend-mode:multiply}
-.map .art:after{content:"";position:absolute;inset:0;z-index:2;background:radial-gradient(circle,transparent 2.6px,#356712 3px) 0 0/10px 10px}
-.map .pin{position:absolute;z-index:3;width:12px;height:12px;border-radius:50%;background:#fff}
-.map .pin:after{content:"";position:absolute;inset:-9px;border-radius:50%;border:1px solid #fff;animation:pulse 2.6s var(--ease) infinite}
+.map .art:before{content:"";position:absolute;inset:0;z-index:1;background:#8fa6ea;mix-blend-mode:multiply}
+.map .art:after{content:"";position:absolute;inset:0;z-index:2;background:radial-gradient(circle,transparent 2.6px,#1c2a5c 3px) 0 0/10px 10px}
+.map .pin{position:absolute;z-index:3;width:12px;height:12px;border-radius:50%;background:var(--yel)}
+.map .pin:after{content:"";position:absolute;inset:-9px;border-radius:50%;border:1px solid var(--yel);animation:pulse 2.6s var(--ease) infinite}
 @keyframes pulse{0%{transform:scale(.4);opacity:1}100%{transform:scale(1.6);opacity:0}}
 .map h2{font-size:var(--h);line-height:1.02;max-width:13ch}
-.map .btn{background:var(--g2);color:var(--k)}
+.map .btn{background:var(--yel);color:var(--navy)}
 .map .btn:hover{background:#fff}
 .map .g{position:relative;z-index:4;width:100%}
 
 /* 5 приєднання */
-.join{background:var(--bord);color:var(--rose);border:0;padding-top:110px;padding-bottom:110px}
+.join{background:var(--yel);color:var(--navy);border:0;padding-top:110px;padding-bottom:110px}
 .join h2{font-size:var(--h);line-height:1.02;max-width:20ch}
 .join h2 span{opacity:.25;transition:opacity .25s linear}
-.join .btn{background:var(--rose);color:var(--k)}
-.join .btn:hover{background:#fff}
-.join .btn.o{background:transparent;color:var(--rose)}
-.join .btn.o:hover{background:var(--rose);color:var(--k)}
+.join .btn{background:var(--navy);color:#fff}
+.join .btn:hover{background:var(--k);color:#fff}
+.join .btn.o{background:transparent;color:var(--navy)}
+.join .btn.o:hover{background:var(--navy);color:#fff}
 
 /* 6 компанії */
-.co .n{font-size:190px;line-height:.82;color:var(--blue)}
+.co .n{font-size:190px;line-height:.82;color:var(--navy)}
 .marq{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:56px;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .marq .tr{display:flex;width:max-content;animation:marq 50s linear infinite}
 .marq:hover .tr{animation-play-state:paused}
@@ -199,7 +199,7 @@ nav a.l.on:after{transform:none}
 .tbl .chip{justify-self:start}
 
 /* 11 офіси */
-.off{background:var(--g2);border:0;margin:0 40px}
+.off{background:var(--pale);border:0;margin:0 40px}
 .off .coa{height:68px;width:auto;margin-bottom:22px}
 .off .five{display:grid;grid-template-columns:repeat(5,1fr);gap:24px}
 .off h3{font-size:40px;line-height:1;margin-bottom:16px}
@@ -215,16 +215,16 @@ nav a.l.on:after{transform:none}
 .vid b{display:block;font-weight:500;line-height:1.3;margin-top:4px}
 
 /* 14 телеграм */
-.tg{background:var(--blue);color:#fff;border:0}
+.tg{background:var(--navy);color:#fff;border:0}
 .tg h2{font-size:var(--h);line-height:1.02;max-width:22ch}
 .tg .n{font-size:84px;line-height:.9}
 .tg .btn{background:#fff;color:var(--k)}
 .tg .btn:hover{background:var(--k);color:#fff}
-.tg .meta{color:var(--sky)}
+.tg .meta{color:var(--yel)}
 
 footer{background:var(--k);color:#fff;padding:64px 40px 32px}
 footer .fnav{display:flex;flex-direction:column;gap:6px;font-size:14px}
-footer .fnav a:hover{color:var(--sky)}
+footer .fnav a:hover{color:var(--yel)}
 footer .offs{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;margin-top:56px;padding-top:28px;border-top:1px solid rgba(255,255,255,.2);font-size:12px;line-height:1.55;color:rgba(255,255,255,.75)}
 footer .offs b{display:block;font-size:14px;font-weight:500;margin-bottom:6px;color:#fff}
 footer .legal{margin-top:40px;font-size:12px;color:rgba(255,255,255,.55);display:flex;gap:24px;justify-content:space-between}
@@ -315,10 +315,10 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .more2:hover{background:var(--k);color:#fff}
 
 /* напрями */
-.dir{background:var(--bord);color:var(--rose);border:0}
+.dir{background:var(--navy);color:#fff;border:0}
 .dir h2.m{font-size:13px;font-weight:500;color:#fff}
-.dir details{border-top:1px solid rgba(243,148,120,.35)}
-.dir details:last-child{border-bottom:1px solid rgba(243,148,120,.35)}
+.dir details{border-top:1px solid rgba(255,255,255,.25)}
+.dir details:last-child{border-bottom:1px solid rgba(255,255,255,.25)}
 .dir summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:15px 0;font-size:40px;line-height:1.05;transition:color .2s,padding .35s var(--ease)}
 .dir summary::-webkit-details-marker{display:none}
 .dir summary:hover{color:#fff;padding-left:12px}
@@ -326,7 +326,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .dir details[open] summary .v{display:none}
 .dir details[open] summary{color:#fff}
 .dir details p{max-width:62ch;font-size:16px;color:#fff;margin-bottom:12px}
-.dir details .btn{background:var(--rose);color:var(--k);margin:10px 0 28px}.dir details .btn:hover{background:#fff}
+.dir details .btn{background:var(--yel);color:var(--navy);margin:10px 0 28px}.dir details .btn:hover{background:#fff}
 
 /* галерея */
 .gal{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:16px}
@@ -341,19 +341,19 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .gal a:first-child b{font-size:17px}
 
 /* питання й підписка */
-.ask{background:var(--g2);border:0;margin:0 40px 40px;padding:48px 40px}
+.ask{background:var(--yel);color:var(--navy);border:0;margin:0 40px 40px;padding:48px 40px}
 .ask .two{display:grid;grid-template-columns:3fr 2fr;gap:96px}
 .ask h2{font-size:var(--h);line-height:1.02;margin-bottom:20px}
 .ask form{display:flex;gap:8px;margin-top:20px}
 .ask input{flex:1;min-width:0;height:46px;border:1px solid var(--k);border-radius:99px;background:transparent;padding:0 20px;font:inherit;color:var(--k)}
 .ask input::placeholder{color:rgba(17,17,17,.65)}
-.ask button.btn{background:var(--k)}.ask button.btn:hover{background:var(--g1)}
+.ask button.btn{background:var(--navy)}.ask button.btn:hover{background:var(--k)}
 .ask h3{font-size:15px;font-weight:600;line-height:1.3;padding-top:10px;margin-bottom:20px}
 .ask .who{display:grid;grid-template-columns:104px minmax(0,1fr);gap:18px;align-items:start;font-size:14px}
 .ask .who b{font-size:17px;font-weight:600;line-height:1.2}.ask .who p{margin-top:3px}
 .ask .av{width:104px;height:120px;overflow:hidden}.ask .av img{width:100%;height:100%;object-fit:cover}
 .ask .c a{border-bottom:1px solid currentColor}
-.ask .c a:hover{color:var(--g1)}
+.ask .c a:hover{color:var(--k)}
 .pt{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 
 @media(max-width:900px){
@@ -488,7 +488,7 @@ window.EV=[{"c":"Комітети","t":"ESG в Україні: результа�
 /* Спільне для всіх сторінок: іконки, шапка, футер, поява блоків */
 var E=window.EBA,h=window.$h;
 // сторінки, які вже зверстано; решта пунктів меню поки без посилань
-var PAGES={'Про нас':'about.html','Захист бізнесу':'advocacy.html','Події':'events.html','Розвиток':'development.html','Малий бізнес':'small-business.html','Дослідження':'research.html'};
+var PAGES={'Про нас':'about.html','Захист бізнесу':'advocacy.html','Події':'events.html','Розвиток':'development.html','Малий бізнес':'small-business.html','Дослідження':'research.html','Офіси':'offices.html'};
 function link(n){return PAGES[n]?` href="${PAGES[n]}"`:''}
 var EYE='<span class="ico"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></svg></span>';
 var SEARCH='<span class="ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg></span>';
@@ -503,7 +503,7 @@ function HEADER(active){return `<div class="util" id="util"><span>Місто: <b
 <div class="menu" id="menu" hidden>${h(E.nav,n=>`<a class="fl"${link(n)}>${n}</a>`)}${btn('Приєднатися до EBA')}</div>`}
 function FOOTER(){return `<footer><div class="g">
   <div class="span2"><div class="brand big"><span class="logo">EBA</span><span class="desc">European<br>Business<br>Association</span></div></div>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px"><div class="fnav">${h(E.nav.slice(0,4),n=>`<a${link(n)}>${n}</a>`)}</div><div class="fnav">${h(E.nav.slice(4,8),n=>`<a${link(n)}>${n}</a>`)}<a style="color:var(--sky)">Приєднатися до EBA</a></div></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px"><div class="fnav">${h(E.nav.slice(0,4),n=>`<a${link(n)}>${n}</a>`)}</div><div class="fnav">${h(E.nav.slice(4,8),n=>`<a${link(n)}>${n}</a>`)}<a style="color:var(--yel)">Приєднатися до EBA</a></div></div>
 </div>
 <div class="offs">${h(E.offices,o=>`<div><b>${o.c}</b>${o.a?o.a+'<br>':''}${o.tel}<br>${o.m}</div>`)}</div>
 <div class="legal"><span>Концепт редизайну, не офіційний сайт Асоціації. ${E.legal}</span><span class="fl2">${h(E.footLinks,l=>`<a>${l}</a>`)}</span></div>
@@ -551,9 +551,9 @@ document.getElementById('app').innerHTML=`
 ${HEADER('Події')}
 <header class="top"><div class="hd rv"><h1 class="fl">Події</h1><p>Форуми, зустрічі з високопосадовцями, засідання комітетів, відкриті лекції та програми розвитку.</p></div>
  <div class="bill rv">
-  <a class="w" href="#d-2027-01-27"><div style="background:var(--blue);color:var(--sky)"><small>Side Event URC 2027</small><b class="n fl">Інвестиції<br>задля стійкості<br>України</b></div><div style="background:var(--sky);color:var(--blue)"><b class="d fl">27.01</b><span class="b">Таллінн, 13:30</span></div></a>
-  <a class="t" href="#d-2027-01-22"><div style="background:var(--navy);color:var(--sky)"><small>Бізнес</small><b class="n fl">Ключові висновки ВЕФ для бізнесу</b></div><div style="background:var(--sky);color:var(--navy)"><b class="d fl">22.01</b><span class="b">Початок 13:00</span></div></a>
-  <a class="t" href="#d-2027-01-12"><div style="background:var(--navy);color:var(--sky)"><small>Комітети</small><b class="n fl">Щорічна зустріч Комітету з охорони здоров’я</b></div><div style="background:var(--sky);color:var(--navy)"><b class="d fl">12.01</b><span class="b">Початок 16:00</span></div></a>
+  <a class="w" href="#d-2027-01-27"><div style="background:var(--navy);color:var(--yel)"><small>Side Event URC 2027</small><b class="n fl">Інвестиції<br>задля стійкості<br>України</b></div><div style="background:var(--yel);color:var(--navy)"><b class="d fl">27.01</b><span class="b">Таллінн, 13:30</span></div></a>
+  <a class="t" href="#d-2027-01-22"><div style="background:var(--navy);color:#fff"><small>Бізнес</small><b class="n fl">Ключові висновки ВЕФ для бізнесу</b></div><div style="background:#d5dcef;color:var(--navy)"><b class="d fl">22.01</b><span class="b">Початок 13:00</span></div></a>
+  <a class="t" href="#d-2027-01-12"><div style="background:var(--navy);color:#fff"><small>Комітети</small><b class="n fl">Щорічна зустріч Комітету з охорони здоров’я</b></div><div style="background:#d5dcef;color:var(--navy)"><b class="d fl">12.01</b><span class="b">Початок 16:00</span></div></a>
  </div></header>
 
 <section class="sec" id="schedule"><div class="flt" id="flt" role="group" aria-label="Категорія події"></div>
